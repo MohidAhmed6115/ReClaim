@@ -26,7 +26,7 @@ public:
         }catch(const alreadyExists& e) {
             return "Register Number already exists";
         }catch(const std::exception& e) {
-            return "Error Occured";
+            return QString::fromStdString(e.what());
         }
 
         return "";

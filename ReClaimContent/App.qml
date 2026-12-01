@@ -10,8 +10,6 @@ Window {
     StackView {
         id: stackView
         anchors.fill: parent
-        anchors.rightMargin: -639
-        anchors.bottomMargin: -361
 
         initialItem: Login {
             id: loginScreen
@@ -25,6 +23,24 @@ Window {
             stackView.push(registerPage)
         }
     }
+
+    Connections {
+        target: loginScreen.dashboardButton
+
+        function onClicked() {
+            var regNo = Number(loginScreen.regNo.text);
+            var password = loginScreen.password.text;
+
+            var result = auth.loginFunc(regNo,password)
+
+            if (result){
+                stackView.replace(dashboardPage);
+            } else {
+                loginScreen.error.text = "Invalid Credentials";
+            }
+        }
+    }
+
     Component {
         id: registerPage
 
@@ -47,17 +63,109 @@ Window {
                     var name = registerScreen.fullName.text
                     var password = registerScreen.password.text
 
-                    var result = auth.registerationFunc(regNo, name, password)
+                    var result = auth.registrationFunc(regNo, name, password)
 
                     if (result === ""){
                         stackView.pop();
                     } else {
-                        screen.error.text = result;
+                        registerScreen.error.text = result;
                     }
+                }
+            }
+        }
+    }
+
+    Component {
+        id: dashboardPage
+
+        Dashboard {
+            id: dashboardScreen
+
+            Connections {
+                target: dashboardScreen.logoutButton
+
+                function onClicked() {
+                    auth.logoutFunc();
+                    stackView.push(loginScreen);
+                }
+            }
+
+            Connections {
+                target: dashboardScreen.foundItemReport
+
+                function onClicked() {
+                    stackView.push(foundItemPage)
+                }
+            }
+
+            Connections {
+                target: dashboardScreen.lostItemReport
+
+                function onClicked() {
+                    stackView.push(lostItemPage);
+                }
+            }
+
+            Connections {
+                target: dashboardScreen.myReports
+
+                function onclicked() {
+                    stackView.push(myReportsPage);
                 }
             }
 
         }
     }
-}
 
+    Component {
+        id: lostItemPage
+
+        ReportLostItem {
+            id:lostScreen
+
+            Connections {
+
+                target: lostScreen.backButton;
+
+                function onClicked() {
+                    stackView.pop();
+                }
+            }
+        }
+    }
+
+    Component {
+        id: foundItemPage
+
+        ReportFoundItem {
+            id:foundScreen
+
+            Connections {
+
+                target: foundScreen.backButton;
+
+                function onClicked() {
+                    stackView.pop();
+                }
+            }
+
+        }
+    }
+
+    Component {
+        id: myReportsPage
+
+        MyReports {
+            id: myReportsScreen
+
+            Connections {
+
+                target: myReportsScreen.backButton;
+
+                function onClicked() {
+                    stackView.pop();
+                }
+            }
+        }
+    }
+}

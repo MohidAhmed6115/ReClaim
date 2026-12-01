@@ -8,7 +8,7 @@
 void saveLastInternalID(int lastID)
 {
     // saving last id to the txt file
-    std::fstream file("./data/metadata.txt");
+    std::fstream file("../ReClaim/data/metadata.txt");
 
     if (!file.is_open())
         throw std::runtime_error("Error Opening the file");
@@ -19,9 +19,9 @@ void saveLastInternalID(int lastID)
 int loadLastInternalID() 
 {
     // getting last id from the txt file
-    std::fstream file("./data/metadata.txt");
+    std::fstream file("../ReClaim/data/metadata.txt");
 
-    if (!std::filesystem::exists("./data/metadata.txt"))
+    if (!std::filesystem::exists("../ReClaim/data/metadata.txt"))
         return 0;
     
     int lastID;
@@ -36,7 +36,7 @@ int loadLastInternalID()
 void saveUser(int internalID, int regNo, std::string name, std::string passwordHash, uint64_t salt, Role role) 
 {
     // For Saving users to the txt file
-    std::ofstream outFile("./data/Users.txt", std::ios::app);
+    std::ofstream outFile("../ReClaim/data/Users.txt", std::ios::app);
 
     if (!outFile.is_open()) {
         throw std::runtime_error("Error Opening File");
@@ -57,7 +57,7 @@ void loadUsers(DynamicArray<User> &arrUser)
 {
     // For Loading users from the txt file
     
-    std::ifstream inFile("./data/Users.txt");
+    std::ifstream inFile("../ReClaim/data/Users.txt");
 
     std::string line;
 

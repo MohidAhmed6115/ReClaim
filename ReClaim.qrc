@@ -7,8 +7,12 @@
         <file>ReClaim/EventListSimulator.qml</file>
         <file>ReClaim/qmldir</file>
         <file>ReClaimContent/App.qml</file>
+        <file>ReClaimContent/Dashboard.ui.qml</file>
         <file>ReClaimContent/Login.ui.qml</file>
+        <file>ReClaimContent/MyReports.ui.qml</file>
         <file>ReClaimContent/Register.ui.qml</file>
+        <file>ReClaimContent/ReportFoundItem.ui.qml</file>
+        <file>ReClaimContent/ReportLostItem.qml</file>
         <file>ReClaimContent/Screen01.ui.qml</file>
     </qresource>
 </RCC>

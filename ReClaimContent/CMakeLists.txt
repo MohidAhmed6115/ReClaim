@@ -13,6 +13,10 @@ qt6_add_qml_module(ReClaimContent
         "Login.ui.qml"
         "Register.ui.qml"
         "Screen01.ui.qml"
+        "Dashboard.ui.qml"
+        "ReportFoundItem.ui.qml"
+        "ReportLostItem.qml"
+        "MyReports.ui.qml"
 )
 
 

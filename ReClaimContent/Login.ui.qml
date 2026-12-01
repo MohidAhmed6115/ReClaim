@@ -18,6 +18,10 @@ Rectangle {
     color: Constants.backgroundColor
 
     property alias registerButton: registerButton
+    property alias dashboardButton: dashbaordButton
+    property alias regNo: regNo
+    property alias password: password
+    property alias error: error
 
     TextField {
         id: regNo
@@ -38,9 +42,9 @@ Rectangle {
     }
 
     RoundButton {
-        id: loginButton
+        id: dashbaordButton
         x: 932
-        y: 549
+        y: 575
         width: 243
         height: 63
         text: "Login"
@@ -48,11 +52,19 @@ Rectangle {
 
     Button {
         id: registerButton
-        x: 771
-        y: 505
+        x: 773
+        y: 524
         width: 187
         height: 19
         text: qsTr("Don't have an account? Sign Up")
+    }
+
+    Label {
+        id: error
+        x: 781
+        y: 505
+        width: 528
+        height: 16
     }
     states: [
         State {

@@ -27,8 +27,7 @@ Rectangle {
         y: 324
         width: 358
         height: 56
-        text: "Enter Your Register Number"
-        placeholderText: qsTr("Text Field")
+        placeholderText: qsTr("Register Number")
     }
 
     TextField {
@@ -37,8 +36,7 @@ Rectangle {
         y: 396
         width: 358
         height: 56
-        text: "Enter Your Full Name"
-        placeholderText: qsTr("Text Field")
+        placeholderText: qsTr("Name")
     }
 
     TextField {
@@ -47,8 +45,7 @@ Rectangle {
         y: 479
         width: 358
         height: 56
-        text: "Enter Your Password"
-        placeholderText: qsTr("Text Field")
+        placeholderText: qsTr("Password")
     }
 
     RoundButton {
