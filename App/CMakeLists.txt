@@ -16,15 +16,23 @@ target_sources(${CMAKE_PROJECT_NAME} PUBLIC
     "../ReClaim/structures/SinglyLinkedList.h"
 
     # Algorithms
+    "../ReClaim/algorithms/BinarySearch.c++"
     "../ReClaim/algorithms/BinarySearch.h"
+    "../ReClaim/algorithms/SelectionSort.c++"
     "../ReClaim/algorithms/SelectionSort.h"
 
     # Utilities
+    "../ReClaim/util/FileManager.c++"
     "../ReClaim/util/FileManager.h"
+    "../ReClaim/util/password.c++"
     "../ReClaim/util/password.h"
 
     # Bridge
     "../ReClaim/bridge/AuthenticationBridge.h"
+    
+
+
+
 )
 
 target_compile_features(${CMAKE_PROJECT_NAME} PRIVATE cxx_std_17)

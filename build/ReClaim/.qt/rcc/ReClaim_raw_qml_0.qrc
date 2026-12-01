@@ -1,8 +1,0 @@
-<RCC>
-  <qresource prefix="/qt/qml/ReClaim/">
-    <file alias="Constants.qml">C:/Users/tdrag/OneDrive/Desktop/ReClaim/ReClaim/Constants.qml</file>
-    <file alias="EventListModel.qml">C:/Users/tdrag/OneDrive/Desktop/ReClaim/ReClaim/EventListModel.qml</file>
-    <file alias="EventListSimulator.qml">C:/Users/tdrag/OneDrive/Desktop/ReClaim/ReClaim/EventListSimulator.qml</file>
-  </qresource>
-</RCC>
-

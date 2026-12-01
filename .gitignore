@@ -1,7 +1,55 @@
-# C++ objects and libs
+
+# ========================================
+# ReClaim - Runtime Data
+# ========================================
+# Ignore runtime data directories at every level
+**/data/
+
+# ========================================
+# Build Directories
+# ========================================
+build/
+build-*/
+*build-*/
+cmake-build-*/
+out/
+debug/
+release/
+Debug/
+Release/
+
+# ========================================
+# CMake
+# ========================================
+CMakeFiles/
+CMakeCache.txt
+CMakeUserPresets.json
+cmake_install.cmake
+CTestTestfile.cmake
+CPackConfig.cmake
+CPackSourceConfig.cmake
+install_manifest.txt
+compile_commands.json
+Testing/
+.cmake/
+
+# ========================================
+# Ninja
+# ========================================
+.ninja_deps
+.ninja_log
+.ninja_*
+build.ninja
+rules.ninja
+*.ninja
+
+# ========================================
+# C++ Compiled Objects and Libraries
+# ========================================
 *.slo
 *.lo
 *.o
+*.obj
 *.a
 *.la
 *.lai
@@ -9,17 +57,34 @@
 *.so.*
 *.dll
 *.dylib
+*.lib
 
-# Qt-es
+# ========================================
+# Executables and Debug Symbols
+# ========================================
+*.exe
+*.out
+*.app
+*.pdb
+*.ilk
+*.exp
+*.dmp
+*.debug
+
+# ========================================
+# Qt Generated Files
+# ========================================
+.qt/
+.qtc_clangd/
+*_autogen/
+*_qmlcache/
+*_qmlcache.qrc
+*_qmltyperegistrations.cpp
+*_plugin_import.cpp
 object_script.*.Release
 object_script.*.Debug
-*_plugin_import.cpp
-/.qmake.cache
-/.qmake.stash
-*.pro.user
-*.pro.user.*
-*.qbs.user
-*.qbs.user.*
+.qmake.cache
+.qmake.stash
 *.moc
 moc_*.cpp
 moc_*.h
@@ -27,28 +92,57 @@ qrc_*.cpp
 ui_*.h
 *.qmlc
 *.jsc
-Makefile*
-*build-*
 *.qm
 *.prl
+Makefile
+Makefile.Debug
+Makefile.Release
 
-# Qt unit tests
-target_wrapper.*
-
-# QtCreator
-*.autosave
-
-# QtCreator Qml
+# ========================================
+# Qt Creator Local Configuration
+# ========================================
+*.pro.user
+*.pro.user.*
+*.qbs.user
+*.qbs.user.*
 *.qmlproject.user
 *.qmlproject.user.*
-
-# QtCreator CMake
 CMakeLists.txt.user*
-
-# QtCreator 4.8< compilation database
-compile_commands.json
-
-# QtCreator local machine specific files for imported projects
 *creator.user*
+*.autosave
+target_wrapper.*
+.qtcreator/
+.qtcreator.*
 
-*_qmlcache.qrc
+# ========================================
+# IDE Configuration
+# ========================================
+.vscode/
+.idea/
+.vs/
+.cache/
+.clangd/
+
+# ========================================
+# Environment and Secrets
+# ========================================
+.env
+.env.*
+!.env.example
+
+# ========================================
+# Logs and Temporary Files
+# ========================================
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# ========================================
+# Operating System Files
+# ========================================
+.DS_Store
+Thumbs.db
+Desktop.ini

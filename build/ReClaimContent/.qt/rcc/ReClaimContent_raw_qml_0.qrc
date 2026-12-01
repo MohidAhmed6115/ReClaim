@@ -1,9 +1,0 @@
-<RCC>
-  <qresource prefix="/qt/qml/ReClaimContent/">
-    <file alias="App.qml">C:/Users/tdrag/OneDrive/Desktop/ReClaim/ReClaimContent/App.qml</file>
-    <file alias="Login.ui.qml">C:/Users/tdrag/OneDrive/Desktop/ReClaim/ReClaimContent/Login.ui.qml</file>
-    <file alias="Register.ui.qml">C:/Users/tdrag/OneDrive/Desktop/ReClaim/ReClaimContent/Register.ui.qml</file>
-    <file alias="Screen01.ui.qml">C:/Users/tdrag/OneDrive/Desktop/ReClaim/ReClaimContent/Screen01.ui.qml</file>
-  </qresource>
-</RCC>
-

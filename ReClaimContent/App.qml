@@ -3,8 +3,8 @@ import QtQuick.Controls
 import ReClaim
 
 Window {
-    width: 1280
-    height: 720
+    width: 1920
+    height: 1080
     visible: true
     title: "ReClaim"
     StackView {
@@ -43,11 +43,11 @@ Window {
                 target: registerScreen.signUpButton
 
                 function onClicked() {
-                    var regNo = Number(screen.regNo.text)
-                    var name = screen.fullName.text
-                    var password = screen.password.text
+                    var regNo = Number(registerScreen.regNo.text)
+                    var name = registerScreen.fullName.text
+                    var password = registerScreen.password.text
 
-                    var result = registerFunc(regNo, name, password)
+                    var result = auth.registerationFunc(regNo, name, password)
 
                     if (result === ""){
                         stackView.pop();

@@ -1,7 +1,0 @@
---resource
-C:/Users/tdrag/OneDrive/Desktop/ReClaim/build/ReClaim/.qt/rcc/qmake_ReClaim.qrc
---resource
-C:/Users/tdrag/OneDrive/Desktop/ReClaim/build/ReClaim/.qt/rcc/ReClaim_raw_qml_0.qrc
-/qt/qml/ReClaim/Constants.qml
-/qt/qml/ReClaim/EventListModel.qml
-/qt/qml/ReClaim/EventListSimulator.qml
