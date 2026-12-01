@@ -1,0 +1,16 @@
+-I
+C:/Users/tdrag/OneDrive/Desktop/ReClaim/build/qml
+-I
+C:/Users/tdrag/OneDrive/Desktop/ReClaim/build/qml/QtQuickUltralite/Layers
+-I
+C:/Users/tdrag/OneDrive/Desktop/ReClaim/build/qml
+-I
+C:/Qt/6.12.0/mingw_64/qml
+--resource
+C:/Users/tdrag/OneDrive/Desktop/ReClaim/build/Dependencies/Components/imports/compat/Layers/.qt/rcc/qmake_QtQuickUltralite_Layers.qrc
+--resource
+C:/Users/tdrag/OneDrive/Desktop/ReClaim/build/Dependencies/Components/imports/compat/Layers/.qt/rcc/QuickUltraLiteStudioLayers_raw_qml_0.qrc
+--resource
+C:/Users/tdrag/OneDrive/Desktop/ReClaim/build/Dependencies/Components/imports/compat/Layers/.qt/rcc/QuickUltraLiteStudioLayers_raw_qml_0_extra_qmldirs.qrc
+--module
+QtQuickUltralite.Layers

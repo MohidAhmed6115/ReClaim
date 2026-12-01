@@ -1,0 +1,11 @@
+module ReClaimContent
+linktarget ReClaimContentplugin
+optional plugin ReClaimContentplugin
+classname ReClaimContentPlugin
+typeinfo ReClaimContent.qmltypes
+prefer :/qt/qml/ReClaimContent/
+App 1.0 App.qml
+Login 1.0 Login.ui.qml
+Register 1.0 Register.ui.qml
+Screen01 1.0 Screen01.ui.qml
+

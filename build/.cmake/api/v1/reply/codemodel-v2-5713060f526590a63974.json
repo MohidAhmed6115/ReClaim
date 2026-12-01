@@ -1,0 +1,3068 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1,
+						2,
+						3,
+						4
+					],
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-Debug-95e6fc23ff775a5d406c.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						239,
+						240,
+						241,
+						242,
+						278,
+						285,
+						286,
+						287,
+						288,
+						289,
+						290,
+						291,
+						292,
+						293,
+						294,
+						295
+					]
+				},
+				{
+					"build" : "ReClaim",
+					"jsonFile" : "directory-ReClaim-Debug-6b441fc6eeb36c3cf1d7.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "ReClaim",
+					"targetIndexes" : 
+					[
+						238,
+						261,
+						262,
+						263,
+						264,
+						265,
+						266,
+						267,
+						268,
+						269,
+						270,
+						271,
+						272,
+						273,
+						274,
+						275,
+						276,
+						277,
+						279,
+						280,
+						281,
+						282,
+						283,
+						284
+					]
+				},
+				{
+					"build" : "ReClaimContent",
+					"jsonFile" : "directory-ReClaimContent-Debug-3f3cb37818a9b3498842.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "ReClaimContent",
+					"targetIndexes" : 
+					[
+						243,
+						244,
+						245,
+						246,
+						247,
+						248,
+						249,
+						250,
+						251,
+						252,
+						253,
+						254,
+						255,
+						256,
+						257,
+						258,
+						259,
+						260
+					]
+				},
+				{
+					"build" : "App",
+					"jsonFile" : "directory-App-Debug-9910e6dded6739cc0f00.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "App"
+				},
+				{
+					"build" : "Dependencies",
+					"childIndexes" : 
+					[
+						5
+					],
+					"jsonFile" : "directory-Dependencies-Debug-308b0f68eeb58b5b548d.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "Dependencies"
+				},
+				{
+					"build" : "Dependencies/Components",
+					"childIndexes" : 
+					[
+						6
+					],
+					"jsonFile" : "directory-Dependencies.Components-Debug-d0599874ec697a7d47fe.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 4,
+					"projectIndex" : 0,
+					"source" : "Dependencies/Components"
+				},
+				{
+					"build" : "Dependencies/Components/imports",
+					"childIndexes" : 
+					[
+						7,
+						8,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18,
+						19,
+						22
+					],
+					"jsonFile" : "directory-Dependencies.Components.imports-Debug-37db942ff8bc4dbc3d3d.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 5,
+					"projectIndex" : 0,
+					"source" : "Dependencies/Components/imports"
+				},
+				{
+					"build" : "Dependencies/Components/imports/application",
+					"jsonFile" : "directory-Dependencies.Components.imports.application-Debug-b206cd19dbea59bfcb1d.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 6,
+					"projectIndex" : 0,
+					"source" : "Dependencies/Components/imports/application",
+					"targetIndexes" : 
+					[
+						15,
+						16,
+						17,
+						18,
+						19,
+						20,
+						21,
+						22,
+						23,
+						24,
+						25,
+						26,
+						27,
+						28,
+						29,
+						30,
+						31
+					]
+				},
+				{
+					"build" : "Dependencies/Components/imports/compat",
+					"childIndexes" : 
+					[
+						9,
+						10,
+						11,
+						12
+					],
+					"jsonFile" : "directory-Dependencies.Components.imports.compat-Debug-7dd6340afa888e2aa281.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 6,
+					"projectIndex" : 0,
+					"source" : "Dependencies/Components/imports/compat"
+				},
+				{
+					"build" : "Dependencies/Components/imports/compat/Components",
+					"jsonFile" : "directory-Dependencies.Components.imports.compat.Components-Debug-0e5bb87674efef508591.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 8,
+					"projectIndex" : 0,
+					"source" : "Dependencies/Components/imports/compat/Components",
+					"targetIndexes" : 
+					[
+						165,
+						166,
+						167,
+						168,
+						169,
+						170,
+						171,
+						172,
+						173,
+						174,
+						175,
+						176,
+						177,
+						178,
+						179,
+						180,
+						181,
+						182
+					]
+				},
+				{
+					"build" : "Dependencies/Components/imports/compat/Extras",
+					"jsonFile" : "directory-Dependencies.Components.imports.compat.Extras-Debug-36288661f5999896370b.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 8,
+					"projectIndex" : 0,
+					"source" : "Dependencies/Components/imports/compat/Extras",
+					"targetIndexes" : 
+					[
+						183,
+						184,
+						185,
+						186,
+						187,
+						188,
+						189,
+						190,
+						191,
+						192,
+						193,
+						194,
+						195,
+						196,
+						197,
+						198,
+						199,
+						200
+					]
+				},
+				{
+					"build" : "Dependencies/Components/imports/compat/Layers",
+					"jsonFile" : "directory-Dependencies.Components.imports.compat.Layers-Debug-2ec23229aa4aad20625b.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 8,
+					"projectIndex" : 0,
+					"source" : "Dependencies/Components/imports/compat/Layers",
+					"targetIndexes" : 
+					[
+						201,
+						202,
+						203,
+						204,
+						205,
+						206,
+						207,
+						208,
+						209,
+						210,
+						211,
+						212,
+						213,
+						214,
+						215,
+						216,
+						217,
+						218,
+						219
+					]
+				},
+				{
+					"build" : "Dependencies/Components/imports/compat/Profiling",
+					"jsonFile" : "directory-Dependencies.Components.imports.compat.Profiling-Debug-98e32f63bf6a995f8bb7.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 8,
+					"projectIndex" : 0,
+					"source" : "Dependencies/Components/imports/compat/Profiling",
+					"targetIndexes" : 
+					[
+						220,
+						221,
+						222,
+						223,
+						224,
+						225,
+						226,
+						227,
+						228,
+						229,
+						230,
+						231,
+						232,
+						233,
+						234,
+						235,
+						236,
+						237
+					]
+				},
+				{
+					"build" : "Dependencies/Components/imports/components",
+					"jsonFile" : "directory-Dependencies.Components.imports.components-Debug-4a59a0fe3a63bac7d5df.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 6,
+					"projectIndex" : 0,
+					"source" : "Dependencies/Components/imports/components",
+					"targetIndexes" : 
+					[
+						32,
+						33,
+						34,
+						35,
+						36,
+						37,
+						38,
+						39,
+						40,
+						41,
+						42,
+						43,
+						44,
+						45,
+						46,
+						47,
+						48,
+						49
+					]
+				},
+				{
+					"build" : "Dependencies/Components/imports/designeffects",
+					"jsonFile" : "directory-Dependencies.Components.imports.designeffects-Debug-56b539a3bfdf6140aa10.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 6,
+					"projectIndex" : 0,
+					"source" : "Dependencies/Components/imports/designeffects",
+					"targetIndexes" : 
+					[
+						50,
+						51,
+						52,
+						53,
+						54,
+						55,
+						56,
+						57,
+						58,
+						59,
+						60,
+						61,
+						62,
+						63,
+						64,
+						65,
+						66,
+						67,
+						68
+					]
+				},
+				{
+					"build" : "Dependencies/Components/imports/effects_qt6",
+					"jsonFile" : "directory-Dependencies.Components.imports.effects_qt6-Debug-6b3520c345565862a0a6.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 6,
+					"projectIndex" : 0,
+					"source" : "Dependencies/Components/imports/effects_qt6",
+					"targetIndexes" : 
+					[
+						69,
+						70,
+						71,
+						72,
+						73,
+						74,
+						75,
+						76,
+						77,
+						78,
+						79,
+						80,
+						81,
+						82,
+						83
+					]
+				},
+				{
+					"build" : "Dependencies/Components/imports/flowview",
+					"jsonFile" : "directory-Dependencies.Components.imports.flowview-Debug-237a7e22a2b366972132.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 6,
+					"projectIndex" : 0,
+					"source" : "Dependencies/Components/imports/flowview",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14
+					]
+				},
+				{
+					"build" : "Dependencies/Components/imports/logichelper",
+					"jsonFile" : "directory-Dependencies.Components.imports.logichelper-Debug-9c148964e12d975e4c09.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 6,
+					"projectIndex" : 0,
+					"source" : "Dependencies/Components/imports/logichelper",
+					"targetIndexes" : 
+					[
+						114,
+						115,
+						116,
+						117,
+						118,
+						119,
+						120,
+						121,
+						122,
+						123,
+						124,
+						125,
+						126,
+						127,
+						128,
+						129,
+						130,
+						131
+					]
+				},
+				{
+					"build" : "Dependencies/Components/imports/multitext",
+					"jsonFile" : "directory-Dependencies.Components.imports.multitext-Debug-8b8bf0ffaf8ea843c036.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 6,
+					"projectIndex" : 0,
+					"source" : "Dependencies/Components/imports/multitext",
+					"targetIndexes" : 
+					[
+						132,
+						133,
+						134,
+						135,
+						136,
+						137,
+						138,
+						139,
+						140,
+						141,
+						142,
+						143,
+						144,
+						145,
+						146
+					]
+				},
+				{
+					"build" : "Dependencies/Components/imports/tools",
+					"childIndexes" : 
+					[
+						20,
+						21
+					],
+					"jsonFile" : "directory-Dependencies.Components.imports.tools-Debug-a4c8c790094743ad0057.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 6,
+					"projectIndex" : 0,
+					"source" : "Dependencies/Components/imports/tools"
+				},
+				{
+					"build" : "Dependencies/Components/imports/tools/eventsimulator",
+					"jsonFile" : "directory-Dependencies.Components.imports.tools.eventsimulator-Debug-8c415f636b3b34acc544.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 19,
+					"projectIndex" : 0,
+					"source" : "Dependencies/Components/imports/tools/eventsimulator",
+					"targetIndexes" : 
+					[
+						84,
+						85,
+						86,
+						87,
+						88,
+						89,
+						90,
+						91,
+						92,
+						93,
+						94,
+						95,
+						96,
+						97,
+						98
+					]
+				},
+				{
+					"build" : "Dependencies/Components/imports/tools/eventsystem",
+					"jsonFile" : "directory-Dependencies.Components.imports.tools.eventsystem-Debug-773fbfeb3862555c3f54.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 19,
+					"projectIndex" : 0,
+					"source" : "Dependencies/Components/imports/tools/eventsystem",
+					"targetIndexes" : 
+					[
+						99,
+						100,
+						101,
+						102,
+						103,
+						104,
+						105,
+						106,
+						107,
+						108,
+						109,
+						110,
+						111,
+						112,
+						113
+					]
+				},
+				{
+					"build" : "Dependencies/Components/imports/utils",
+					"jsonFile" : "directory-Dependencies.Components.imports.utils-Debug-e455e30e8c27cb782d4a.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 6,
+					"projectIndex" : 0,
+					"source" : "Dependencies/Components/imports/utils",
+					"targetIndexes" : 
+					[
+						147,
+						148,
+						149,
+						150,
+						151,
+						152,
+						153,
+						154,
+						155,
+						156,
+						157,
+						158,
+						159,
+						160,
+						161,
+						162,
+						163,
+						164
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18,
+						19,
+						20,
+						21,
+						22
+					],
+					"name" : "ReClaimApp",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18,
+						19,
+						20,
+						21,
+						22,
+						23,
+						24,
+						25,
+						26,
+						27,
+						28,
+						29,
+						30,
+						31,
+						32,
+						33,
+						34,
+						35,
+						36,
+						37,
+						38,
+						39,
+						40,
+						41,
+						42,
+						43,
+						44,
+						45,
+						46,
+						47,
+						48,
+						49,
+						50,
+						51,
+						52,
+						53,
+						54,
+						55,
+						56,
+						57,
+						58,
+						59,
+						60,
+						61,
+						62,
+						63,
+						64,
+						65,
+						66,
+						67,
+						68,
+						69,
+						70,
+						71,
+						72,
+						73,
+						74,
+						75,
+						76,
+						77,
+						78,
+						79,
+						80,
+						81,
+						82,
+						83,
+						84,
+						85,
+						86,
+						87,
+						88,
+						89,
+						90,
+						91,
+						92,
+						93,
+						94,
+						95,
+						96,
+						97,
+						98,
+						99,
+						100,
+						101,
+						102,
+						103,
+						104,
+						105,
+						106,
+						107,
+						108,
+						109,
+						110,
+						111,
+						112,
+						113,
+						114,
+						115,
+						116,
+						117,
+						118,
+						119,
+						120,
+						121,
+						122,
+						123,
+						124,
+						125,
+						126,
+						127,
+						128,
+						129,
+						130,
+						131,
+						132,
+						133,
+						134,
+						135,
+						136,
+						137,
+						138,
+						139,
+						140,
+						141,
+						142,
+						143,
+						144,
+						145,
+						146,
+						147,
+						148,
+						149,
+						150,
+						151,
+						152,
+						153,
+						154,
+						155,
+						156,
+						157,
+						158,
+						159,
+						160,
+						161,
+						162,
+						163,
+						164,
+						165,
+						166,
+						167,
+						168,
+						169,
+						170,
+						171,
+						172,
+						173,
+						174,
+						175,
+						176,
+						177,
+						178,
+						179,
+						180,
+						181,
+						182,
+						183,
+						184,
+						185,
+						186,
+						187,
+						188,
+						189,
+						190,
+						191,
+						192,
+						193,
+						194,
+						195,
+						196,
+						197,
+						198,
+						199,
+						200,
+						201,
+						202,
+						203,
+						204,
+						205,
+						206,
+						207,
+						208,
+						209,
+						210,
+						211,
+						212,
+						213,
+						214,
+						215,
+						216,
+						217,
+						218,
+						219,
+						220,
+						221,
+						222,
+						223,
+						224,
+						225,
+						226,
+						227,
+						228,
+						229,
+						230,
+						231,
+						232,
+						233,
+						234,
+						235,
+						236,
+						237,
+						238,
+						239,
+						240,
+						241,
+						242,
+						243,
+						244,
+						245,
+						246,
+						247,
+						248,
+						249,
+						250,
+						251,
+						252,
+						253,
+						254,
+						255,
+						256,
+						257,
+						258,
+						259,
+						260,
+						261,
+						262,
+						263,
+						264,
+						265,
+						266,
+						267,
+						268,
+						269,
+						270,
+						271,
+						272,
+						273,
+						274,
+						275,
+						276,
+						277,
+						278,
+						279,
+						280,
+						281,
+						282,
+						283,
+						284,
+						285,
+						286,
+						287,
+						288,
+						289,
+						290,
+						291,
+						292,
+						293,
+						294,
+						295
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 16,
+					"id" : "FlowView::@f8214a2e873271944316",
+					"jsonFile" : "target-FlowView-Debug-c83376ce61f4dabedbec.json",
+					"name" : "FlowView",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 16,
+					"id" : "FlowView_autogen::@f8214a2e873271944316",
+					"jsonFile" : "target-FlowView_autogen-Debug-c7f1f1e492e69c60a9a5.json",
+					"name" : "FlowView_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 16,
+					"id" : "FlowView_autogen_timestamp_deps::@f8214a2e873271944316",
+					"jsonFile" : "target-FlowView_autogen_timestamp_deps-Debug-21638f1e6920106de49c.json",
+					"name" : "FlowView_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 16,
+					"id" : "FlowView_copy_qml::@f8214a2e873271944316",
+					"jsonFile" : "target-FlowView_copy_qml-Debug-3ab1cc3c673b5c496613.json",
+					"name" : "FlowView_copy_qml",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 16,
+					"id" : "FlowView_copy_res::@f8214a2e873271944316",
+					"jsonFile" : "target-FlowView_copy_res-Debug-9d49dc4e18023319d5b0.json",
+					"name" : "FlowView_copy_res",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 16,
+					"id" : "FlowView_generate_qmlls_ini_file::@f8214a2e873271944316",
+					"jsonFile" : "target-FlowView_generate_qmlls_ini_file-Debug-9c0c38ef375f7caac8f4.json",
+					"name" : "FlowView_generate_qmlls_ini_file",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 16,
+					"id" : "FlowView_qmltyperegistration::@f8214a2e873271944316",
+					"jsonFile" : "target-FlowView_qmltyperegistration-Debug-5ff8e33d47eec3c3e621.json",
+					"name" : "FlowView_qmltyperegistration",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 16,
+					"id" : "FlowView_resources_1::@f8214a2e873271944316",
+					"jsonFile" : "target-FlowView_resources_1-Debug-7a78dfb36a2b4e85e2ee.json",
+					"name" : "FlowView_resources_1",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 16,
+					"id" : "FlowView_resources_2::@f8214a2e873271944316",
+					"jsonFile" : "target-FlowView_resources_2-Debug-453ff672277115b1c18b.json",
+					"name" : "FlowView_resources_2",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 16,
+					"id" : "FlowViewplugin::@f8214a2e873271944316",
+					"jsonFile" : "target-FlowViewplugin-Debug-4e52bded8b792a97ea6b.json",
+					"name" : "FlowViewplugin",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 16,
+					"id" : "FlowViewplugin_autogen::@f8214a2e873271944316",
+					"jsonFile" : "target-FlowViewplugin_autogen-Debug-ccb844174d91fd1b7da5.json",
+					"name" : "FlowViewplugin_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 16,
+					"id" : "FlowViewplugin_autogen_timestamp_deps::@f8214a2e873271944316",
+					"jsonFile" : "target-FlowViewplugin_autogen_timestamp_deps-Debug-6105fc4618e1368dec34.json",
+					"name" : "FlowViewplugin_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 16,
+					"id" : "FlowViewplugin_init::@f8214a2e873271944316",
+					"jsonFile" : "target-FlowViewplugin_init-Debug-df6fcbd980a2761afcfd.json",
+					"name" : "FlowViewplugin_init",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 16,
+					"id" : "FlowViewplugin_init_autogen::@f8214a2e873271944316",
+					"jsonFile" : "target-FlowViewplugin_init_autogen-Debug-39b0bf994dd85b2b863d.json",
+					"name" : "FlowViewplugin_init_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 16,
+					"id" : "FlowViewplugin_init_autogen_timestamp_deps::@f8214a2e873271944316",
+					"jsonFile" : "target-FlowViewplugin_init_autogen_timestamp_deps-Debug-763ce8edba6b105cae76.json",
+					"name" : "FlowViewplugin_init_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 7,
+					"id" : "QuickStudioApplication::@96628f3d7b199c5571df",
+					"jsonFile" : "target-QuickStudioApplication-Debug-b1f09013924423a2628e.json",
+					"name" : "QuickStudioApplication",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 7,
+					"id" : "QuickStudioApplication_autogen::@96628f3d7b199c5571df",
+					"jsonFile" : "target-QuickStudioApplication_autogen-Debug-c8222a0c7d8d1b910d32.json",
+					"name" : "QuickStudioApplication_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 7,
+					"id" : "QuickStudioApplication_autogen_timestamp_deps::@96628f3d7b199c5571df",
+					"jsonFile" : "target-QuickStudioApplication_autogen_timestamp_deps-Debug-95d2d97886a1b8567527.json",
+					"name" : "QuickStudioApplication_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 7,
+					"id" : "QuickStudioApplication_copy_qml::@96628f3d7b199c5571df",
+					"jsonFile" : "target-QuickStudioApplication_copy_qml-Debug-2884350438b4b4338180.json",
+					"name" : "QuickStudioApplication_copy_qml",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 7,
+					"id" : "QuickStudioApplication_copy_res::@96628f3d7b199c5571df",
+					"jsonFile" : "target-QuickStudioApplication_copy_res-Debug-cd0c8e90e8c5651fa1ed.json",
+					"name" : "QuickStudioApplication_copy_res",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 7,
+					"id" : "QuickStudioApplication_generate_qmlls_ini_file::@96628f3d7b199c5571df",
+					"jsonFile" : "target-QuickStudioApplication_generate_qmlls_ini_file-Debug-ceca06b078e248939107.json",
+					"name" : "QuickStudioApplication_generate_qmlls_ini_file",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 7,
+					"id" : "QuickStudioApplication_qmllint::@96628f3d7b199c5571df",
+					"jsonFile" : "target-QuickStudioApplication_qmllint-Debug-f2429eebd81bf14b5c6b.json",
+					"name" : "QuickStudioApplication_qmllint",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 7,
+					"id" : "QuickStudioApplication_qmllint_json::@96628f3d7b199c5571df",
+					"jsonFile" : "target-QuickStudioApplication_qmllint_json-Debug-eb48563eddf93dd40a39.json",
+					"name" : "QuickStudioApplication_qmllint_json",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 7,
+					"id" : "QuickStudioApplication_qmllint_module::@96628f3d7b199c5571df",
+					"jsonFile" : "target-QuickStudioApplication_qmllint_module-Debug-e06ee4dd81fdc15d7950.json",
+					"name" : "QuickStudioApplication_qmllint_module",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 7,
+					"id" : "QuickStudioApplication_qmltyperegistration::@96628f3d7b199c5571df",
+					"jsonFile" : "target-QuickStudioApplication_qmltyperegistration-Debug-9a9820015c28bea60c74.json",
+					"name" : "QuickStudioApplication_qmltyperegistration",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 7,
+					"id" : "QuickStudioApplication_resources_1::@96628f3d7b199c5571df",
+					"jsonFile" : "target-QuickStudioApplication_resources_1-Debug-1b45ae730e0c552199c3.json",
+					"name" : "QuickStudioApplication_resources_1",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 7,
+					"id" : "QuickStudioApplicationplugin::@96628f3d7b199c5571df",
+					"jsonFile" : "target-QuickStudioApplicationplugin-Debug-d762cfca92bb986ea032.json",
+					"name" : "QuickStudioApplicationplugin",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 7,
+					"id" : "QuickStudioApplicationplugin_autogen::@96628f3d7b199c5571df",
+					"jsonFile" : "target-QuickStudioApplicationplugin_autogen-Debug-9219d82672ebca232212.json",
+					"name" : "QuickStudioApplicationplugin_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 7,
+					"id" : "QuickStudioApplicationplugin_autogen_timestamp_deps::@96628f3d7b199c5571df",
+					"jsonFile" : "target-QuickStudioApplicationplugin_autogen_timestamp_deps-Debug-172a01b5d8d07be14be3.json",
+					"name" : "QuickStudioApplicationplugin_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 7,
+					"id" : "QuickStudioApplicationplugin_init::@96628f3d7b199c5571df",
+					"jsonFile" : "target-QuickStudioApplicationplugin_init-Debug-450eb92986c66764e81a.json",
+					"name" : "QuickStudioApplicationplugin_init",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 7,
+					"id" : "QuickStudioApplicationplugin_init_autogen::@96628f3d7b199c5571df",
+					"jsonFile" : "target-QuickStudioApplicationplugin_init_autogen-Debug-323ed8af8f6ff3775056.json",
+					"name" : "QuickStudioApplicationplugin_init_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 7,
+					"id" : "QuickStudioApplicationplugin_init_autogen_timestamp_deps::@96628f3d7b199c5571df",
+					"jsonFile" : "target-QuickStudioApplicationplugin_init_autogen_timestamp_deps-Debug-78c087a6435855600cb1.json",
+					"name" : "QuickStudioApplicationplugin_init_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 13,
+					"id" : "QuickStudioComponents::@749c3276d580d9ca25a1",
+					"jsonFile" : "target-QuickStudioComponents-Debug-aa7ade616a816877bdcf.json",
+					"name" : "QuickStudioComponents",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 13,
+					"id" : "QuickStudioComponents_autogen::@749c3276d580d9ca25a1",
+					"jsonFile" : "target-QuickStudioComponents_autogen-Debug-4063640ef606ea609688.json",
+					"name" : "QuickStudioComponents_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 13,
+					"id" : "QuickStudioComponents_autogen_timestamp_deps::@749c3276d580d9ca25a1",
+					"jsonFile" : "target-QuickStudioComponents_autogen_timestamp_deps-Debug-56337e0d754342201fd7.json",
+					"name" : "QuickStudioComponents_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 13,
+					"id" : "QuickStudioComponents_copy_qml::@749c3276d580d9ca25a1",
+					"jsonFile" : "target-QuickStudioComponents_copy_qml-Debug-0ec2f195d5a4d72934a9.json",
+					"name" : "QuickStudioComponents_copy_qml",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 13,
+					"id" : "QuickStudioComponents_copy_res::@749c3276d580d9ca25a1",
+					"jsonFile" : "target-QuickStudioComponents_copy_res-Debug-174740960bedd3102288.json",
+					"name" : "QuickStudioComponents_copy_res",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 13,
+					"id" : "QuickStudioComponents_generate_qmlls_ini_file::@749c3276d580d9ca25a1",
+					"jsonFile" : "target-QuickStudioComponents_generate_qmlls_ini_file-Debug-0b1d6db0e1540250e9b0.json",
+					"name" : "QuickStudioComponents_generate_qmlls_ini_file",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 13,
+					"id" : "QuickStudioComponents_qmllint::@749c3276d580d9ca25a1",
+					"jsonFile" : "target-QuickStudioComponents_qmllint-Debug-f14774b22d0534dadc87.json",
+					"name" : "QuickStudioComponents_qmllint",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 13,
+					"id" : "QuickStudioComponents_qmllint_json::@749c3276d580d9ca25a1",
+					"jsonFile" : "target-QuickStudioComponents_qmllint_json-Debug-d296acec82cd01035fa2.json",
+					"name" : "QuickStudioComponents_qmllint_json",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 13,
+					"id" : "QuickStudioComponents_qmllint_module::@749c3276d580d9ca25a1",
+					"jsonFile" : "target-QuickStudioComponents_qmllint_module-Debug-d22313fadd43ad18a20d.json",
+					"name" : "QuickStudioComponents_qmllint_module",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 13,
+					"id" : "QuickStudioComponents_qmltyperegistration::@749c3276d580d9ca25a1",
+					"jsonFile" : "target-QuickStudioComponents_qmltyperegistration-Debug-99fcdb5dce2af49b8157.json",
+					"name" : "QuickStudioComponents_qmltyperegistration",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 13,
+					"id" : "QuickStudioComponents_resources_1::@749c3276d580d9ca25a1",
+					"jsonFile" : "target-QuickStudioComponents_resources_1-Debug-de74f25b75382a8e0467.json",
+					"name" : "QuickStudioComponents_resources_1",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 13,
+					"id" : "QuickStudioComponents_resources_2::@749c3276d580d9ca25a1",
+					"jsonFile" : "target-QuickStudioComponents_resources_2-Debug-b3663e8ae1d979c6c09c.json",
+					"name" : "QuickStudioComponents_resources_2",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 13,
+					"id" : "QuickStudioComponentsplugin::@749c3276d580d9ca25a1",
+					"jsonFile" : "target-QuickStudioComponentsplugin-Debug-76cc7c85a96879c945e9.json",
+					"name" : "QuickStudioComponentsplugin",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 13,
+					"id" : "QuickStudioComponentsplugin_autogen::@749c3276d580d9ca25a1",
+					"jsonFile" : "target-QuickStudioComponentsplugin_autogen-Debug-2608535cfa7335488af2.json",
+					"name" : "QuickStudioComponentsplugin_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 13,
+					"id" : "QuickStudioComponentsplugin_autogen_timestamp_deps::@749c3276d580d9ca25a1",
+					"jsonFile" : "target-QuickStudioComponentsplugin_autogen_timestamp_deps-Debug-7da19fe15b91ef03c62f.json",
+					"name" : "QuickStudioComponentsplugin_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 13,
+					"id" : "QuickStudioComponentsplugin_init::@749c3276d580d9ca25a1",
+					"jsonFile" : "target-QuickStudioComponentsplugin_init-Debug-feb487cecf6204fdb641.json",
+					"name" : "QuickStudioComponentsplugin_init",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 13,
+					"id" : "QuickStudioComponentsplugin_init_autogen::@749c3276d580d9ca25a1",
+					"jsonFile" : "target-QuickStudioComponentsplugin_init_autogen-Debug-ec383111b2f2e5a4e195.json",
+					"name" : "QuickStudioComponentsplugin_init_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 13,
+					"id" : "QuickStudioComponentsplugin_init_autogen_timestamp_deps::@749c3276d580d9ca25a1",
+					"jsonFile" : "target-QuickStudioComponentsplugin_init_autogen_timestamp_deps-Debug-a2be1c53c13ad7116a9f.json",
+					"name" : "QuickStudioComponentsplugin_init_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 14,
+					"id" : "QuickStudioDesignEffects::@30d88e5628b3a63ca79b",
+					"jsonFile" : "target-QuickStudioDesignEffects-Debug-fd1844835035b67b74f2.json",
+					"name" : "QuickStudioDesignEffects",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 14,
+					"id" : "QuickStudioDesignEffects_autogen::@30d88e5628b3a63ca79b",
+					"jsonFile" : "target-QuickStudioDesignEffects_autogen-Debug-62af7744168b8a401f38.json",
+					"name" : "QuickStudioDesignEffects_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 14,
+					"id" : "QuickStudioDesignEffects_autogen_timestamp_deps::@30d88e5628b3a63ca79b",
+					"jsonFile" : "target-QuickStudioDesignEffects_autogen_timestamp_deps-Debug-3c96f26e5a3afd30c756.json",
+					"name" : "QuickStudioDesignEffects_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 14,
+					"id" : "QuickStudioDesignEffects_copy_qml::@30d88e5628b3a63ca79b",
+					"jsonFile" : "target-QuickStudioDesignEffects_copy_qml-Debug-0cfe39da6c3b2479f0f7.json",
+					"name" : "QuickStudioDesignEffects_copy_qml",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 14,
+					"id" : "QuickStudioDesignEffects_copy_res::@30d88e5628b3a63ca79b",
+					"jsonFile" : "target-QuickStudioDesignEffects_copy_res-Debug-882f3b15c302a671758a.json",
+					"name" : "QuickStudioDesignEffects_copy_res",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 14,
+					"id" : "QuickStudioDesignEffects_generate_qmlls_ini_file::@30d88e5628b3a63ca79b",
+					"jsonFile" : "target-QuickStudioDesignEffects_generate_qmlls_ini_file-Debug-fed0081ef79ba7e7bafc.json",
+					"name" : "QuickStudioDesignEffects_generate_qmlls_ini_file",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 14,
+					"id" : "QuickStudioDesignEffects_qmllint::@30d88e5628b3a63ca79b",
+					"jsonFile" : "target-QuickStudioDesignEffects_qmllint-Debug-7bdfc0bb43367b651139.json",
+					"name" : "QuickStudioDesignEffects_qmllint",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 14,
+					"id" : "QuickStudioDesignEffects_qmllint_json::@30d88e5628b3a63ca79b",
+					"jsonFile" : "target-QuickStudioDesignEffects_qmllint_json-Debug-6c191f682c8a6232cd9d.json",
+					"name" : "QuickStudioDesignEffects_qmllint_json",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 14,
+					"id" : "QuickStudioDesignEffects_qmllint_module::@30d88e5628b3a63ca79b",
+					"jsonFile" : "target-QuickStudioDesignEffects_qmllint_module-Debug-09d9041494790c2e767a.json",
+					"name" : "QuickStudioDesignEffects_qmllint_module",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 14,
+					"id" : "QuickStudioDesignEffects_qmltyperegistration::@30d88e5628b3a63ca79b",
+					"jsonFile" : "target-QuickStudioDesignEffects_qmltyperegistration-Debug-954309523d91ae2b5857.json",
+					"name" : "QuickStudioDesignEffects_qmltyperegistration",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 14,
+					"id" : "QuickStudioDesignEffects_resources_1::@30d88e5628b3a63ca79b",
+					"jsonFile" : "target-QuickStudioDesignEffects_resources_1-Debug-8a8511cad82e8651d46d.json",
+					"name" : "QuickStudioDesignEffects_resources_1",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 14,
+					"id" : "QuickStudioDesignEffects_resources_2::@30d88e5628b3a63ca79b",
+					"jsonFile" : "target-QuickStudioDesignEffects_resources_2-Debug-e31c64c8a7128572ecbb.json",
+					"name" : "QuickStudioDesignEffects_resources_2",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 14,
+					"id" : "QuickStudioDesignEffects_resources_3::@30d88e5628b3a63ca79b",
+					"jsonFile" : "target-QuickStudioDesignEffects_resources_3-Debug-b9a56989a7d05d4ee40d.json",
+					"name" : "QuickStudioDesignEffects_resources_3",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 14,
+					"id" : "QuickStudioDesignEffectsplugin::@30d88e5628b3a63ca79b",
+					"jsonFile" : "target-QuickStudioDesignEffectsplugin-Debug-68e7f6996caa061afe24.json",
+					"name" : "QuickStudioDesignEffectsplugin",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 14,
+					"id" : "QuickStudioDesignEffectsplugin_autogen::@30d88e5628b3a63ca79b",
+					"jsonFile" : "target-QuickStudioDesignEffectsplugin_autogen-Debug-674b269637426100a2f4.json",
+					"name" : "QuickStudioDesignEffectsplugin_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 14,
+					"id" : "QuickStudioDesignEffectsplugin_autogen_timestamp_deps::@30d88e5628b3a63ca79b",
+					"jsonFile" : "target-QuickStudioDesignEffectsplugin_autogen_timestamp_deps-Debug-e1c8069996f5b59edce4.json",
+					"name" : "QuickStudioDesignEffectsplugin_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 14,
+					"id" : "QuickStudioDesignEffectsplugin_init::@30d88e5628b3a63ca79b",
+					"jsonFile" : "target-QuickStudioDesignEffectsplugin_init-Debug-0a341cbd0183ca0cc6a2.json",
+					"name" : "QuickStudioDesignEffectsplugin_init",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 14,
+					"id" : "QuickStudioDesignEffectsplugin_init_autogen::@30d88e5628b3a63ca79b",
+					"jsonFile" : "target-QuickStudioDesignEffectsplugin_init_autogen-Debug-a45cef2f366c46e43a01.json",
+					"name" : "QuickStudioDesignEffectsplugin_init_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 14,
+					"id" : "QuickStudioDesignEffectsplugin_init_autogen_timestamp_deps::@30d88e5628b3a63ca79b",
+					"jsonFile" : "target-QuickStudioDesignEffectsplugin_init_autogen_timestamp_deps-Debug-68d95c21d84930b3d8fb.json",
+					"name" : "QuickStudioDesignEffectsplugin_init_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 15,
+					"id" : "QuickStudioEffects::@473bcec785945019a901",
+					"jsonFile" : "target-QuickStudioEffects-Debug-d6825ba0aa673dbd4cba.json",
+					"name" : "QuickStudioEffects",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 15,
+					"id" : "QuickStudioEffects_autogen::@473bcec785945019a901",
+					"jsonFile" : "target-QuickStudioEffects_autogen-Debug-7140a1613bed65e22841.json",
+					"name" : "QuickStudioEffects_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 15,
+					"id" : "QuickStudioEffects_autogen_timestamp_deps::@473bcec785945019a901",
+					"jsonFile" : "target-QuickStudioEffects_autogen_timestamp_deps-Debug-1b6e04123f20ba906c71.json",
+					"name" : "QuickStudioEffects_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 15,
+					"id" : "QuickStudioEffects_copy_qml::@473bcec785945019a901",
+					"jsonFile" : "target-QuickStudioEffects_copy_qml-Debug-1bed9c35fd088dfa17ba.json",
+					"name" : "QuickStudioEffects_copy_qml",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 15,
+					"id" : "QuickStudioEffects_copy_res::@473bcec785945019a901",
+					"jsonFile" : "target-QuickStudioEffects_copy_res-Debug-35611f4042d9faa3b541.json",
+					"name" : "QuickStudioEffects_copy_res",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 15,
+					"id" : "QuickStudioEffects_generate_qmlls_ini_file::@473bcec785945019a901",
+					"jsonFile" : "target-QuickStudioEffects_generate_qmlls_ini_file-Debug-d077f167d07993553b5f.json",
+					"name" : "QuickStudioEffects_generate_qmlls_ini_file",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 15,
+					"id" : "QuickStudioEffects_qmltyperegistration::@473bcec785945019a901",
+					"jsonFile" : "target-QuickStudioEffects_qmltyperegistration-Debug-cc6df147b8448575f8e7.json",
+					"name" : "QuickStudioEffects_qmltyperegistration",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 15,
+					"id" : "QuickStudioEffects_resources_1::@473bcec785945019a901",
+					"jsonFile" : "target-QuickStudioEffects_resources_1-Debug-a83bfac40a577c1c3cab.json",
+					"name" : "QuickStudioEffects_resources_1",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 15,
+					"id" : "QuickStudioEffects_resources_2::@473bcec785945019a901",
+					"jsonFile" : "target-QuickStudioEffects_resources_2-Debug-f816ecdf8b73f8ca0808.json",
+					"name" : "QuickStudioEffects_resources_2",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 15,
+					"id" : "QuickStudioEffectsplugin::@473bcec785945019a901",
+					"jsonFile" : "target-QuickStudioEffectsplugin-Debug-16311b12d5a9578f79cd.json",
+					"name" : "QuickStudioEffectsplugin",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 15,
+					"id" : "QuickStudioEffectsplugin_autogen::@473bcec785945019a901",
+					"jsonFile" : "target-QuickStudioEffectsplugin_autogen-Debug-37ddbb60448990d4c3bc.json",
+					"name" : "QuickStudioEffectsplugin_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 15,
+					"id" : "QuickStudioEffectsplugin_autogen_timestamp_deps::@473bcec785945019a901",
+					"jsonFile" : "target-QuickStudioEffectsplugin_autogen_timestamp_deps-Debug-9206c9ca549af0ac7149.json",
+					"name" : "QuickStudioEffectsplugin_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 15,
+					"id" : "QuickStudioEffectsplugin_init::@473bcec785945019a901",
+					"jsonFile" : "target-QuickStudioEffectsplugin_init-Debug-011145c5aab7fa723d04.json",
+					"name" : "QuickStudioEffectsplugin_init",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 15,
+					"id" : "QuickStudioEffectsplugin_init_autogen::@473bcec785945019a901",
+					"jsonFile" : "target-QuickStudioEffectsplugin_init_autogen-Debug-310c564f22a7cb5d9f49.json",
+					"name" : "QuickStudioEffectsplugin_init_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 15,
+					"id" : "QuickStudioEffectsplugin_init_autogen_timestamp_deps::@473bcec785945019a901",
+					"jsonFile" : "target-QuickStudioEffectsplugin_init_autogen_timestamp_deps-Debug-47f6b7f41217777c5c8a.json",
+					"name" : "QuickStudioEffectsplugin_init_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 20,
+					"id" : "QuickStudioEventSimulator::@ffe67900f9ff583b4a15",
+					"jsonFile" : "target-QuickStudioEventSimulator-Debug-02496964cfb635bd14c3.json",
+					"name" : "QuickStudioEventSimulator",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 20,
+					"id" : "QuickStudioEventSimulator_autogen::@ffe67900f9ff583b4a15",
+					"jsonFile" : "target-QuickStudioEventSimulator_autogen-Debug-f13a4934a9a3b3d28f95.json",
+					"name" : "QuickStudioEventSimulator_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 20,
+					"id" : "QuickStudioEventSimulator_autogen_timestamp_deps::@ffe67900f9ff583b4a15",
+					"jsonFile" : "target-QuickStudioEventSimulator_autogen_timestamp_deps-Debug-cd02da7c99ef3b9553dc.json",
+					"name" : "QuickStudioEventSimulator_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 20,
+					"id" : "QuickStudioEventSimulator_copy_qml::@ffe67900f9ff583b4a15",
+					"jsonFile" : "target-QuickStudioEventSimulator_copy_qml-Debug-bd9de9ac7aba9662b3ef.json",
+					"name" : "QuickStudioEventSimulator_copy_qml",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 20,
+					"id" : "QuickStudioEventSimulator_copy_res::@ffe67900f9ff583b4a15",
+					"jsonFile" : "target-QuickStudioEventSimulator_copy_res-Debug-76588815bd675823fee5.json",
+					"name" : "QuickStudioEventSimulator_copy_res",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 20,
+					"id" : "QuickStudioEventSimulator_generate_qmlls_ini_file::@ffe67900f9ff583b4a15",
+					"jsonFile" : "target-QuickStudioEventSimulator_generate_qmlls_ini_file-Debug-ad96d558669ac411a386.json",
+					"name" : "QuickStudioEventSimulator_generate_qmlls_ini_file",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 20,
+					"id" : "QuickStudioEventSimulator_qmltyperegistration::@ffe67900f9ff583b4a15",
+					"jsonFile" : "target-QuickStudioEventSimulator_qmltyperegistration-Debug-37a99c96698ab97977d7.json",
+					"name" : "QuickStudioEventSimulator_qmltyperegistration",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 20,
+					"id" : "QuickStudioEventSimulator_resources_1::@ffe67900f9ff583b4a15",
+					"jsonFile" : "target-QuickStudioEventSimulator_resources_1-Debug-d64b7d27d22a3bb10345.json",
+					"name" : "QuickStudioEventSimulator_resources_1",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 20,
+					"id" : "QuickStudioEventSimulator_resources_2::@ffe67900f9ff583b4a15",
+					"jsonFile" : "target-QuickStudioEventSimulator_resources_2-Debug-e0e4f10e5b748c276fd9.json",
+					"name" : "QuickStudioEventSimulator_resources_2",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 20,
+					"id" : "QuickStudioEventSimulatorplugin::@ffe67900f9ff583b4a15",
+					"jsonFile" : "target-QuickStudioEventSimulatorplugin-Debug-46eb966102640ebacb04.json",
+					"name" : "QuickStudioEventSimulatorplugin",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 20,
+					"id" : "QuickStudioEventSimulatorplugin_autogen::@ffe67900f9ff583b4a15",
+					"jsonFile" : "target-QuickStudioEventSimulatorplugin_autogen-Debug-2c8627b6979d088a2ab2.json",
+					"name" : "QuickStudioEventSimulatorplugin_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 20,
+					"id" : "QuickStudioEventSimulatorplugin_autogen_timestamp_deps::@ffe67900f9ff583b4a15",
+					"jsonFile" : "target-QuickStudioEventSimulatorplugin_autogen_timestamp_deps-Debug-c0afd684db2729d0c0fa.json",
+					"name" : "QuickStudioEventSimulatorplugin_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 20,
+					"id" : "QuickStudioEventSimulatorplugin_init::@ffe67900f9ff583b4a15",
+					"jsonFile" : "target-QuickStudioEventSimulatorplugin_init-Debug-eae08e5d28d374545c7b.json",
+					"name" : "QuickStudioEventSimulatorplugin_init",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 20,
+					"id" : "QuickStudioEventSimulatorplugin_init_autogen::@ffe67900f9ff583b4a15",
+					"jsonFile" : "target-QuickStudioEventSimulatorplugin_init_autogen-Debug-ffe4a0403bd373eeebe7.json",
+					"name" : "QuickStudioEventSimulatorplugin_init_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 20,
+					"id" : "QuickStudioEventSimulatorplugin_init_autogen_timestamp_deps::@ffe67900f9ff583b4a15",
+					"jsonFile" : "target-QuickStudioEventSimulatorplugin_init_autogen_timestamp_deps-Debug-1f2135cde74c7fe35eb2.json",
+					"name" : "QuickStudioEventSimulatorplugin_init_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 21,
+					"id" : "QuickStudioEventSystem::@7313da5ee4978bca808b",
+					"jsonFile" : "target-QuickStudioEventSystem-Debug-679df1bd3a87f03ce69f.json",
+					"name" : "QuickStudioEventSystem",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 21,
+					"id" : "QuickStudioEventSystem_autogen::@7313da5ee4978bca808b",
+					"jsonFile" : "target-QuickStudioEventSystem_autogen-Debug-f27095f7f854e62bb669.json",
+					"name" : "QuickStudioEventSystem_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 21,
+					"id" : "QuickStudioEventSystem_autogen_timestamp_deps::@7313da5ee4978bca808b",
+					"jsonFile" : "target-QuickStudioEventSystem_autogen_timestamp_deps-Debug-5f45a827e9f29330b44e.json",
+					"name" : "QuickStudioEventSystem_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 21,
+					"id" : "QuickStudioEventSystem_copy_qml::@7313da5ee4978bca808b",
+					"jsonFile" : "target-QuickStudioEventSystem_copy_qml-Debug-14620dd109bbca3481c3.json",
+					"name" : "QuickStudioEventSystem_copy_qml",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 21,
+					"id" : "QuickStudioEventSystem_copy_res::@7313da5ee4978bca808b",
+					"jsonFile" : "target-QuickStudioEventSystem_copy_res-Debug-e9b6048a38584ee8ce65.json",
+					"name" : "QuickStudioEventSystem_copy_res",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 21,
+					"id" : "QuickStudioEventSystem_generate_qmlls_ini_file::@7313da5ee4978bca808b",
+					"jsonFile" : "target-QuickStudioEventSystem_generate_qmlls_ini_file-Debug-b000f45aa8438f14d455.json",
+					"name" : "QuickStudioEventSystem_generate_qmlls_ini_file",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 21,
+					"id" : "QuickStudioEventSystem_qmltyperegistration::@7313da5ee4978bca808b",
+					"jsonFile" : "target-QuickStudioEventSystem_qmltyperegistration-Debug-5035b690ef864c6e8d35.json",
+					"name" : "QuickStudioEventSystem_qmltyperegistration",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 21,
+					"id" : "QuickStudioEventSystem_resources_1::@7313da5ee4978bca808b",
+					"jsonFile" : "target-QuickStudioEventSystem_resources_1-Debug-0e241b783df6d5268371.json",
+					"name" : "QuickStudioEventSystem_resources_1",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 21,
+					"id" : "QuickStudioEventSystem_resources_2::@7313da5ee4978bca808b",
+					"jsonFile" : "target-QuickStudioEventSystem_resources_2-Debug-779bc0224dae6981a839.json",
+					"name" : "QuickStudioEventSystem_resources_2",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 21,
+					"id" : "QuickStudioEventSystemplugin::@7313da5ee4978bca808b",
+					"jsonFile" : "target-QuickStudioEventSystemplugin-Debug-8e68a6ebbc2993da1e94.json",
+					"name" : "QuickStudioEventSystemplugin",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 21,
+					"id" : "QuickStudioEventSystemplugin_autogen::@7313da5ee4978bca808b",
+					"jsonFile" : "target-QuickStudioEventSystemplugin_autogen-Debug-947f60eb3e31b87563b6.json",
+					"name" : "QuickStudioEventSystemplugin_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 21,
+					"id" : "QuickStudioEventSystemplugin_autogen_timestamp_deps::@7313da5ee4978bca808b",
+					"jsonFile" : "target-QuickStudioEventSystemplugin_autogen_timestamp_deps-Debug-d1955658e3e3c6cfe421.json",
+					"name" : "QuickStudioEventSystemplugin_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 21,
+					"id" : "QuickStudioEventSystemplugin_init::@7313da5ee4978bca808b",
+					"jsonFile" : "target-QuickStudioEventSystemplugin_init-Debug-7de7acb2fa98b41d40a3.json",
+					"name" : "QuickStudioEventSystemplugin_init",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 21,
+					"id" : "QuickStudioEventSystemplugin_init_autogen::@7313da5ee4978bca808b",
+					"jsonFile" : "target-QuickStudioEventSystemplugin_init_autogen-Debug-3767e606e8bea5e32c3c.json",
+					"name" : "QuickStudioEventSystemplugin_init_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 21,
+					"id" : "QuickStudioEventSystemplugin_init_autogen_timestamp_deps::@7313da5ee4978bca808b",
+					"jsonFile" : "target-QuickStudioEventSystemplugin_init_autogen_timestamp_deps-Debug-4cf5f96b5e559a6ba5a7.json",
+					"name" : "QuickStudioEventSystemplugin_init_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 17,
+					"id" : "QuickStudioLogicHelper::@79eb3f839f3a7e042382",
+					"jsonFile" : "target-QuickStudioLogicHelper-Debug-cb10a3a139c692faafc7.json",
+					"name" : "QuickStudioLogicHelper",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 17,
+					"id" : "QuickStudioLogicHelper_autogen::@79eb3f839f3a7e042382",
+					"jsonFile" : "target-QuickStudioLogicHelper_autogen-Debug-8eaf4507cf2d2f3987e4.json",
+					"name" : "QuickStudioLogicHelper_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 17,
+					"id" : "QuickStudioLogicHelper_autogen_timestamp_deps::@79eb3f839f3a7e042382",
+					"jsonFile" : "target-QuickStudioLogicHelper_autogen_timestamp_deps-Debug-1ab1a883beafdbc641c2.json",
+					"name" : "QuickStudioLogicHelper_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 17,
+					"id" : "QuickStudioLogicHelper_copy_qml::@79eb3f839f3a7e042382",
+					"jsonFile" : "target-QuickStudioLogicHelper_copy_qml-Debug-127cff94231fef4995fe.json",
+					"name" : "QuickStudioLogicHelper_copy_qml",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 17,
+					"id" : "QuickStudioLogicHelper_copy_res::@79eb3f839f3a7e042382",
+					"jsonFile" : "target-QuickStudioLogicHelper_copy_res-Debug-783d7c5a3ed69d39e317.json",
+					"name" : "QuickStudioLogicHelper_copy_res",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 17,
+					"id" : "QuickStudioLogicHelper_generate_qmlls_ini_file::@79eb3f839f3a7e042382",
+					"jsonFile" : "target-QuickStudioLogicHelper_generate_qmlls_ini_file-Debug-f14938bc4fb97c1dbf51.json",
+					"name" : "QuickStudioLogicHelper_generate_qmlls_ini_file",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 17,
+					"id" : "QuickStudioLogicHelper_qmllint::@79eb3f839f3a7e042382",
+					"jsonFile" : "target-QuickStudioLogicHelper_qmllint-Debug-4af37c7a75189e7b27dd.json",
+					"name" : "QuickStudioLogicHelper_qmllint",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 17,
+					"id" : "QuickStudioLogicHelper_qmllint_json::@79eb3f839f3a7e042382",
+					"jsonFile" : "target-QuickStudioLogicHelper_qmllint_json-Debug-f5dd227dea87235fc4b2.json",
+					"name" : "QuickStudioLogicHelper_qmllint_json",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 17,
+					"id" : "QuickStudioLogicHelper_qmllint_module::@79eb3f839f3a7e042382",
+					"jsonFile" : "target-QuickStudioLogicHelper_qmllint_module-Debug-70f6d8495607f682a255.json",
+					"name" : "QuickStudioLogicHelper_qmllint_module",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 17,
+					"id" : "QuickStudioLogicHelper_qmltyperegistration::@79eb3f839f3a7e042382",
+					"jsonFile" : "target-QuickStudioLogicHelper_qmltyperegistration-Debug-09420635195d4ad01114.json",
+					"name" : "QuickStudioLogicHelper_qmltyperegistration",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 17,
+					"id" : "QuickStudioLogicHelper_resources_1::@79eb3f839f3a7e042382",
+					"jsonFile" : "target-QuickStudioLogicHelper_resources_1-Debug-dd29d760c3b261bd625f.json",
+					"name" : "QuickStudioLogicHelper_resources_1",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 17,
+					"id" : "QuickStudioLogicHelper_resources_2::@79eb3f839f3a7e042382",
+					"jsonFile" : "target-QuickStudioLogicHelper_resources_2-Debug-0bddd247278115558f58.json",
+					"name" : "QuickStudioLogicHelper_resources_2",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 17,
+					"id" : "QuickStudioLogicHelperplugin::@79eb3f839f3a7e042382",
+					"jsonFile" : "target-QuickStudioLogicHelperplugin-Debug-83f218101f74b6c879f8.json",
+					"name" : "QuickStudioLogicHelperplugin",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 17,
+					"id" : "QuickStudioLogicHelperplugin_autogen::@79eb3f839f3a7e042382",
+					"jsonFile" : "target-QuickStudioLogicHelperplugin_autogen-Debug-cb53b976ef040a393bf4.json",
+					"name" : "QuickStudioLogicHelperplugin_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 17,
+					"id" : "QuickStudioLogicHelperplugin_autogen_timestamp_deps::@79eb3f839f3a7e042382",
+					"jsonFile" : "target-QuickStudioLogicHelperplugin_autogen_timestamp_deps-Debug-d57db72bb9c26514f7fb.json",
+					"name" : "QuickStudioLogicHelperplugin_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 17,
+					"id" : "QuickStudioLogicHelperplugin_init::@79eb3f839f3a7e042382",
+					"jsonFile" : "target-QuickStudioLogicHelperplugin_init-Debug-bf852ff6c9f9a6447ff3.json",
+					"name" : "QuickStudioLogicHelperplugin_init",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 17,
+					"id" : "QuickStudioLogicHelperplugin_init_autogen::@79eb3f839f3a7e042382",
+					"jsonFile" : "target-QuickStudioLogicHelperplugin_init_autogen-Debug-6e4e5bc80291d7c254c9.json",
+					"name" : "QuickStudioLogicHelperplugin_init_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 17,
+					"id" : "QuickStudioLogicHelperplugin_init_autogen_timestamp_deps::@79eb3f839f3a7e042382",
+					"jsonFile" : "target-QuickStudioLogicHelperplugin_init_autogen_timestamp_deps-Debug-6f00e30bfeb837f7e7af.json",
+					"name" : "QuickStudioLogicHelperplugin_init_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 18,
+					"id" : "QuickStudioMultiText::@450bae6a060ab3230f06",
+					"jsonFile" : "target-QuickStudioMultiText-Debug-f7c59cb26bbb3af071c3.json",
+					"name" : "QuickStudioMultiText",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 18,
+					"id" : "QuickStudioMultiText_autogen::@450bae6a060ab3230f06",
+					"jsonFile" : "target-QuickStudioMultiText_autogen-Debug-e9d5ac460c5fdeea1505.json",
+					"name" : "QuickStudioMultiText_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 18,
+					"id" : "QuickStudioMultiText_autogen_timestamp_deps::@450bae6a060ab3230f06",
+					"jsonFile" : "target-QuickStudioMultiText_autogen_timestamp_deps-Debug-8e3c2534cb9733718cd9.json",
+					"name" : "QuickStudioMultiText_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 18,
+					"id" : "QuickStudioMultiText_copy_qml::@450bae6a060ab3230f06",
+					"jsonFile" : "target-QuickStudioMultiText_copy_qml-Debug-c0d9926aaae7cba4bdea.json",
+					"name" : "QuickStudioMultiText_copy_qml",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 18,
+					"id" : "QuickStudioMultiText_copy_res::@450bae6a060ab3230f06",
+					"jsonFile" : "target-QuickStudioMultiText_copy_res-Debug-b5d8632a8eda34d98e24.json",
+					"name" : "QuickStudioMultiText_copy_res",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 18,
+					"id" : "QuickStudioMultiText_generate_qmlls_ini_file::@450bae6a060ab3230f06",
+					"jsonFile" : "target-QuickStudioMultiText_generate_qmlls_ini_file-Debug-9b9acd549ba3fc16002b.json",
+					"name" : "QuickStudioMultiText_generate_qmlls_ini_file",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 18,
+					"id" : "QuickStudioMultiText_qmltyperegistration::@450bae6a060ab3230f06",
+					"jsonFile" : "target-QuickStudioMultiText_qmltyperegistration-Debug-8849c62787b34104cdc2.json",
+					"name" : "QuickStudioMultiText_qmltyperegistration",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 18,
+					"id" : "QuickStudioMultiText_resources_1::@450bae6a060ab3230f06",
+					"jsonFile" : "target-QuickStudioMultiText_resources_1-Debug-6789a774bd50cb94facf.json",
+					"name" : "QuickStudioMultiText_resources_1",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 18,
+					"id" : "QuickStudioMultiText_resources_2::@450bae6a060ab3230f06",
+					"jsonFile" : "target-QuickStudioMultiText_resources_2-Debug-77289c21416d512e1a03.json",
+					"name" : "QuickStudioMultiText_resources_2",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 18,
+					"id" : "QuickStudioMultiTextplugin::@450bae6a060ab3230f06",
+					"jsonFile" : "target-QuickStudioMultiTextplugin-Debug-219eefd29a7eb24f3b35.json",
+					"name" : "QuickStudioMultiTextplugin",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 18,
+					"id" : "QuickStudioMultiTextplugin_autogen::@450bae6a060ab3230f06",
+					"jsonFile" : "target-QuickStudioMultiTextplugin_autogen-Debug-0f9d7c3c8b2595de05c0.json",
+					"name" : "QuickStudioMultiTextplugin_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 18,
+					"id" : "QuickStudioMultiTextplugin_autogen_timestamp_deps::@450bae6a060ab3230f06",
+					"jsonFile" : "target-QuickStudioMultiTextplugin_autogen_timestamp_deps-Debug-fbb0615e11534805be38.json",
+					"name" : "QuickStudioMultiTextplugin_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 18,
+					"id" : "QuickStudioMultiTextplugin_init::@450bae6a060ab3230f06",
+					"jsonFile" : "target-QuickStudioMultiTextplugin_init-Debug-2acffe74010c778a8712.json",
+					"name" : "QuickStudioMultiTextplugin_init",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 18,
+					"id" : "QuickStudioMultiTextplugin_init_autogen::@450bae6a060ab3230f06",
+					"jsonFile" : "target-QuickStudioMultiTextplugin_init_autogen-Debug-1444663abb58c7d8e39d.json",
+					"name" : "QuickStudioMultiTextplugin_init_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 18,
+					"id" : "QuickStudioMultiTextplugin_init_autogen_timestamp_deps::@450bae6a060ab3230f06",
+					"jsonFile" : "target-QuickStudioMultiTextplugin_init_autogen_timestamp_deps-Debug-b4649ee4319bd45a1abf.json",
+					"name" : "QuickStudioMultiTextplugin_init_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 22,
+					"id" : "QuickStudioUtils::@8ff510d3f555da08768e",
+					"jsonFile" : "target-QuickStudioUtils-Debug-a09faae38e99a52c8119.json",
+					"name" : "QuickStudioUtils",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 22,
+					"id" : "QuickStudioUtils_autogen::@8ff510d3f555da08768e",
+					"jsonFile" : "target-QuickStudioUtils_autogen-Debug-2c2932f7a7f73e345a8e.json",
+					"name" : "QuickStudioUtils_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 22,
+					"id" : "QuickStudioUtils_autogen_timestamp_deps::@8ff510d3f555da08768e",
+					"jsonFile" : "target-QuickStudioUtils_autogen_timestamp_deps-Debug-e18e241f6bc9228584aa.json",
+					"name" : "QuickStudioUtils_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 22,
+					"id" : "QuickStudioUtils_copy_qml::@8ff510d3f555da08768e",
+					"jsonFile" : "target-QuickStudioUtils_copy_qml-Debug-a40c55b86e8a9e42c9e6.json",
+					"name" : "QuickStudioUtils_copy_qml",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 22,
+					"id" : "QuickStudioUtils_copy_res::@8ff510d3f555da08768e",
+					"jsonFile" : "target-QuickStudioUtils_copy_res-Debug-022e78ae98ca6c39696e.json",
+					"name" : "QuickStudioUtils_copy_res",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 22,
+					"id" : "QuickStudioUtils_generate_qmlls_ini_file::@8ff510d3f555da08768e",
+					"jsonFile" : "target-QuickStudioUtils_generate_qmlls_ini_file-Debug-ffb1cf49b303543adf05.json",
+					"name" : "QuickStudioUtils_generate_qmlls_ini_file",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 22,
+					"id" : "QuickStudioUtils_qmllint::@8ff510d3f555da08768e",
+					"jsonFile" : "target-QuickStudioUtils_qmllint-Debug-9f9e08376bc961c513ee.json",
+					"name" : "QuickStudioUtils_qmllint",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 22,
+					"id" : "QuickStudioUtils_qmllint_json::@8ff510d3f555da08768e",
+					"jsonFile" : "target-QuickStudioUtils_qmllint_json-Debug-6f1f9cc9060c328fb1dc.json",
+					"name" : "QuickStudioUtils_qmllint_json",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 22,
+					"id" : "QuickStudioUtils_qmllint_module::@8ff510d3f555da08768e",
+					"jsonFile" : "target-QuickStudioUtils_qmllint_module-Debug-09884e2ed3dd975d5dbd.json",
+					"name" : "QuickStudioUtils_qmllint_module",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 22,
+					"id" : "QuickStudioUtils_qmltyperegistration::@8ff510d3f555da08768e",
+					"jsonFile" : "target-QuickStudioUtils_qmltyperegistration-Debug-4fe1e79e3a332d0dfc7b.json",
+					"name" : "QuickStudioUtils_qmltyperegistration",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 22,
+					"id" : "QuickStudioUtils_resources_1::@8ff510d3f555da08768e",
+					"jsonFile" : "target-QuickStudioUtils_resources_1-Debug-58a9fcef122f2b2cd2c2.json",
+					"name" : "QuickStudioUtils_resources_1",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 22,
+					"id" : "QuickStudioUtils_resources_2::@8ff510d3f555da08768e",
+					"jsonFile" : "target-QuickStudioUtils_resources_2-Debug-58bab1661856e8385b9b.json",
+					"name" : "QuickStudioUtils_resources_2",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 22,
+					"id" : "QuickStudioUtilsplugin::@8ff510d3f555da08768e",
+					"jsonFile" : "target-QuickStudioUtilsplugin-Debug-62067f0870bc75456028.json",
+					"name" : "QuickStudioUtilsplugin",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 22,
+					"id" : "QuickStudioUtilsplugin_autogen::@8ff510d3f555da08768e",
+					"jsonFile" : "target-QuickStudioUtilsplugin_autogen-Debug-5c8274046fc867ef892b.json",
+					"name" : "QuickStudioUtilsplugin_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 22,
+					"id" : "QuickStudioUtilsplugin_autogen_timestamp_deps::@8ff510d3f555da08768e",
+					"jsonFile" : "target-QuickStudioUtilsplugin_autogen_timestamp_deps-Debug-d5dd3c816f2eb0993822.json",
+					"name" : "QuickStudioUtilsplugin_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 22,
+					"id" : "QuickStudioUtilsplugin_init::@8ff510d3f555da08768e",
+					"jsonFile" : "target-QuickStudioUtilsplugin_init-Debug-2eaec786123d26b33648.json",
+					"name" : "QuickStudioUtilsplugin_init",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 22,
+					"id" : "QuickStudioUtilsplugin_init_autogen::@8ff510d3f555da08768e",
+					"jsonFile" : "target-QuickStudioUtilsplugin_init_autogen-Debug-a4bb51d439344594dec8.json",
+					"name" : "QuickStudioUtilsplugin_init_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 22,
+					"id" : "QuickStudioUtilsplugin_init_autogen_timestamp_deps::@8ff510d3f555da08768e",
+					"jsonFile" : "target-QuickStudioUtilsplugin_init_autogen_timestamp_deps-Debug-c2badc11517bee8fcef1.json",
+					"name" : "QuickStudioUtilsplugin_init_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 9,
+					"id" : "QuickUltraLiteStudioComponents::@0526ae300ede523a7852",
+					"jsonFile" : "target-QuickUltraLiteStudioComponents-Debug-46dd43d986040479934d.json",
+					"name" : "QuickUltraLiteStudioComponents",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 9,
+					"id" : "QuickUltraLiteStudioComponents_autogen::@0526ae300ede523a7852",
+					"jsonFile" : "target-QuickUltraLiteStudioComponents_autogen-Debug-3c10c7d741825b833b19.json",
+					"name" : "QuickUltraLiteStudioComponents_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 9,
+					"id" : "QuickUltraLiteStudioComponents_autogen_timestamp_deps::@0526ae300ede523a7852",
+					"jsonFile" : "target-QuickUltraLiteStudioComponents_autogen_timestamp_deps-Debug-aee7d75bcc1734479f1b.json",
+					"name" : "QuickUltraLiteStudioComponents_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 9,
+					"id" : "QuickUltraLiteStudioComponents_copy_qml::@0526ae300ede523a7852",
+					"jsonFile" : "target-QuickUltraLiteStudioComponents_copy_qml-Debug-3cbd76b24b7b4ae903d6.json",
+					"name" : "QuickUltraLiteStudioComponents_copy_qml",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 9,
+					"id" : "QuickUltraLiteStudioComponents_copy_res::@0526ae300ede523a7852",
+					"jsonFile" : "target-QuickUltraLiteStudioComponents_copy_res-Debug-e506fd491e4ceb2c76a7.json",
+					"name" : "QuickUltraLiteStudioComponents_copy_res",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 9,
+					"id" : "QuickUltraLiteStudioComponents_generate_qmlls_ini_file::@0526ae300ede523a7852",
+					"jsonFile" : "target-QuickUltraLiteStudioComponents_generate_qmlls_ini_file-Debug-ab41c460d093f958b18a.json",
+					"name" : "QuickUltraLiteStudioComponents_generate_qmlls_ini_file",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 9,
+					"id" : "QuickUltraLiteStudioComponents_qmllint::@0526ae300ede523a7852",
+					"jsonFile" : "target-QuickUltraLiteStudioComponents_qmllint-Debug-c47e7620a63892181ee5.json",
+					"name" : "QuickUltraLiteStudioComponents_qmllint",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 9,
+					"id" : "QuickUltraLiteStudioComponents_qmllint_json::@0526ae300ede523a7852",
+					"jsonFile" : "target-QuickUltraLiteStudioComponents_qmllint_json-Debug-f7c014635eeefe3c4f95.json",
+					"name" : "QuickUltraLiteStudioComponents_qmllint_json",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 9,
+					"id" : "QuickUltraLiteStudioComponents_qmllint_module::@0526ae300ede523a7852",
+					"jsonFile" : "target-QuickUltraLiteStudioComponents_qmllint_module-Debug-a0d2d26e1a467631b2bd.json",
+					"name" : "QuickUltraLiteStudioComponents_qmllint_module",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 9,
+					"id" : "QuickUltraLiteStudioComponents_qmltyperegistration::@0526ae300ede523a7852",
+					"jsonFile" : "target-QuickUltraLiteStudioComponents_qmltyperegistration-Debug-3e5ecbd6986b86e205b3.json",
+					"name" : "QuickUltraLiteStudioComponents_qmltyperegistration",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 9,
+					"id" : "QuickUltraLiteStudioComponents_resources_1::@0526ae300ede523a7852",
+					"jsonFile" : "target-QuickUltraLiteStudioComponents_resources_1-Debug-7b4564ae0ee444c6d970.json",
+					"name" : "QuickUltraLiteStudioComponents_resources_1",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 9,
+					"id" : "QuickUltraLiteStudioComponents_resources_2::@0526ae300ede523a7852",
+					"jsonFile" : "target-QuickUltraLiteStudioComponents_resources_2-Debug-c8c3824c96fac123e546.json",
+					"name" : "QuickUltraLiteStudioComponents_resources_2",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 9,
+					"id" : "QuickUltraLiteStudioComponentsplugin::@0526ae300ede523a7852",
+					"jsonFile" : "target-QuickUltraLiteStudioComponentsplugin-Debug-5a97e76868b71d9837e6.json",
+					"name" : "QuickUltraLiteStudioComponentsplugin",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 9,
+					"id" : "QuickUltraLiteStudioComponentsplugin_autogen::@0526ae300ede523a7852",
+					"jsonFile" : "target-QuickUltraLiteStudioComponentsplugin_autogen-Debug-ff9ea22ac17db80539e8.json",
+					"name" : "QuickUltraLiteStudioComponentsplugin_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 9,
+					"id" : "QuickUltraLiteStudioComponentsplugin_autogen_timestamp_deps::@0526ae300ede523a7852",
+					"jsonFile" : "target-QuickUltraLiteStudioComponentsplugin_autogen_timestamp_deps-Debug-4005e719f2d0327f5df3.json",
+					"name" : "QuickUltraLiteStudioComponentsplugin_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 9,
+					"id" : "QuickUltraLiteStudioComponentsplugin_init::@0526ae300ede523a7852",
+					"jsonFile" : "target-QuickUltraLiteStudioComponentsplugin_init-Debug-2237de7c6fe7e6ec83ae.json",
+					"name" : "QuickUltraLiteStudioComponentsplugin_init",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 9,
+					"id" : "QuickUltraLiteStudioComponentsplugin_init_autogen::@0526ae300ede523a7852",
+					"jsonFile" : "target-QuickUltraLiteStudioComponentsplugin_init_autogen-Debug-77764809cbfd984d3e1a.json",
+					"name" : "QuickUltraLiteStudioComponentsplugin_init_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 9,
+					"id" : "QuickUltraLiteStudioComponentsplugin_init_autogen_timestamp_deps::@0526ae300ede523a7852",
+					"jsonFile" : "target-QuickUltraLiteStudioComponentsplugin_init_autogen_timestamp_deps-Debug-52eee4f18d1f82782812.json",
+					"name" : "QuickUltraLiteStudioComponentsplugin_init_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 10,
+					"id" : "QuickUltraLiteStudioExtras::@e60e1ef64563e370001a",
+					"jsonFile" : "target-QuickUltraLiteStudioExtras-Debug-d76eca573b49c9ac8b08.json",
+					"name" : "QuickUltraLiteStudioExtras",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 10,
+					"id" : "QuickUltraLiteStudioExtras_autogen::@e60e1ef64563e370001a",
+					"jsonFile" : "target-QuickUltraLiteStudioExtras_autogen-Debug-289944b1af43014085c5.json",
+					"name" : "QuickUltraLiteStudioExtras_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 10,
+					"id" : "QuickUltraLiteStudioExtras_autogen_timestamp_deps::@e60e1ef64563e370001a",
+					"jsonFile" : "target-QuickUltraLiteStudioExtras_autogen_timestamp_deps-Debug-58be7bfd3f4015406109.json",
+					"name" : "QuickUltraLiteStudioExtras_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 10,
+					"id" : "QuickUltraLiteStudioExtras_copy_qml::@e60e1ef64563e370001a",
+					"jsonFile" : "target-QuickUltraLiteStudioExtras_copy_qml-Debug-1a82efa8b36a463ae723.json",
+					"name" : "QuickUltraLiteStudioExtras_copy_qml",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 10,
+					"id" : "QuickUltraLiteStudioExtras_copy_res::@e60e1ef64563e370001a",
+					"jsonFile" : "target-QuickUltraLiteStudioExtras_copy_res-Debug-d14d7d3d9208333f96bc.json",
+					"name" : "QuickUltraLiteStudioExtras_copy_res",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 10,
+					"id" : "QuickUltraLiteStudioExtras_generate_qmlls_ini_file::@e60e1ef64563e370001a",
+					"jsonFile" : "target-QuickUltraLiteStudioExtras_generate_qmlls_ini_file-Debug-7d218d0951dde3456fd1.json",
+					"name" : "QuickUltraLiteStudioExtras_generate_qmlls_ini_file",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 10,
+					"id" : "QuickUltraLiteStudioExtras_qmllint::@e60e1ef64563e370001a",
+					"jsonFile" : "target-QuickUltraLiteStudioExtras_qmllint-Debug-643dbe47fddd82ce3b60.json",
+					"name" : "QuickUltraLiteStudioExtras_qmllint",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 10,
+					"id" : "QuickUltraLiteStudioExtras_qmllint_json::@e60e1ef64563e370001a",
+					"jsonFile" : "target-QuickUltraLiteStudioExtras_qmllint_json-Debug-975690e0d997d114e8e8.json",
+					"name" : "QuickUltraLiteStudioExtras_qmllint_json",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 10,
+					"id" : "QuickUltraLiteStudioExtras_qmllint_module::@e60e1ef64563e370001a",
+					"jsonFile" : "target-QuickUltraLiteStudioExtras_qmllint_module-Debug-eeeaed32abdaee13d609.json",
+					"name" : "QuickUltraLiteStudioExtras_qmllint_module",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 10,
+					"id" : "QuickUltraLiteStudioExtras_qmltyperegistration::@e60e1ef64563e370001a",
+					"jsonFile" : "target-QuickUltraLiteStudioExtras_qmltyperegistration-Debug-bcecffa3d592b35aa9e8.json",
+					"name" : "QuickUltraLiteStudioExtras_qmltyperegistration",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 10,
+					"id" : "QuickUltraLiteStudioExtras_resources_1::@e60e1ef64563e370001a",
+					"jsonFile" : "target-QuickUltraLiteStudioExtras_resources_1-Debug-28490d36ba9984cb838f.json",
+					"name" : "QuickUltraLiteStudioExtras_resources_1",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 10,
+					"id" : "QuickUltraLiteStudioExtras_resources_2::@e60e1ef64563e370001a",
+					"jsonFile" : "target-QuickUltraLiteStudioExtras_resources_2-Debug-82c9ca2b2fbfc80ee584.json",
+					"name" : "QuickUltraLiteStudioExtras_resources_2",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 10,
+					"id" : "QuickUltraLiteStudioExtrasplugin::@e60e1ef64563e370001a",
+					"jsonFile" : "target-QuickUltraLiteStudioExtrasplugin-Debug-21dbd70363bbc40f0813.json",
+					"name" : "QuickUltraLiteStudioExtrasplugin",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 10,
+					"id" : "QuickUltraLiteStudioExtrasplugin_autogen::@e60e1ef64563e370001a",
+					"jsonFile" : "target-QuickUltraLiteStudioExtrasplugin_autogen-Debug-f669be6dac13e347b234.json",
+					"name" : "QuickUltraLiteStudioExtrasplugin_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 10,
+					"id" : "QuickUltraLiteStudioExtrasplugin_autogen_timestamp_deps::@e60e1ef64563e370001a",
+					"jsonFile" : "target-QuickUltraLiteStudioExtrasplugin_autogen_timestamp_deps-Debug-a5814a16a920442b66f9.json",
+					"name" : "QuickUltraLiteStudioExtrasplugin_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 10,
+					"id" : "QuickUltraLiteStudioExtrasplugin_init::@e60e1ef64563e370001a",
+					"jsonFile" : "target-QuickUltraLiteStudioExtrasplugin_init-Debug-c89f5691624c4ca2b368.json",
+					"name" : "QuickUltraLiteStudioExtrasplugin_init",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 10,
+					"id" : "QuickUltraLiteStudioExtrasplugin_init_autogen::@e60e1ef64563e370001a",
+					"jsonFile" : "target-QuickUltraLiteStudioExtrasplugin_init_autogen-Debug-17c2e2b9343a71e4bc10.json",
+					"name" : "QuickUltraLiteStudioExtrasplugin_init_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 10,
+					"id" : "QuickUltraLiteStudioExtrasplugin_init_autogen_timestamp_deps::@e60e1ef64563e370001a",
+					"jsonFile" : "target-QuickUltraLiteStudioExtrasplugin_init_autogen_timestamp_deps-Debug-a7049ce7caa82d7a0d7b.json",
+					"name" : "QuickUltraLiteStudioExtrasplugin_init_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 11,
+					"id" : "QuickUltraLiteStudioLayers::@9cea06909fd7c65dc0a4",
+					"jsonFile" : "target-QuickUltraLiteStudioLayers-Debug-3ce49bd3cbe3348ed63a.json",
+					"name" : "QuickUltraLiteStudioLayers",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 11,
+					"id" : "QuickUltraLiteStudioLayers_autogen::@9cea06909fd7c65dc0a4",
+					"jsonFile" : "target-QuickUltraLiteStudioLayers_autogen-Debug-74a7a0421095a6dc8ff1.json",
+					"name" : "QuickUltraLiteStudioLayers_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 11,
+					"id" : "QuickUltraLiteStudioLayers_autogen_timestamp_deps::@9cea06909fd7c65dc0a4",
+					"jsonFile" : "target-QuickUltraLiteStudioLayers_autogen_timestamp_deps-Debug-1fc1fb8b02e339eb0aa3.json",
+					"name" : "QuickUltraLiteStudioLayers_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 11,
+					"id" : "QuickUltraLiteStudioLayers_copy_qml::@9cea06909fd7c65dc0a4",
+					"jsonFile" : "target-QuickUltraLiteStudioLayers_copy_qml-Debug-39992a6af32be3433344.json",
+					"name" : "QuickUltraLiteStudioLayers_copy_qml",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 11,
+					"id" : "QuickUltraLiteStudioLayers_copy_res::@9cea06909fd7c65dc0a4",
+					"jsonFile" : "target-QuickUltraLiteStudioLayers_copy_res-Debug-24b365465ec880345008.json",
+					"name" : "QuickUltraLiteStudioLayers_copy_res",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 11,
+					"id" : "QuickUltraLiteStudioLayers_generate_qmlls_ini_file::@9cea06909fd7c65dc0a4",
+					"jsonFile" : "target-QuickUltraLiteStudioLayers_generate_qmlls_ini_file-Debug-7b310093ed1668476b76.json",
+					"name" : "QuickUltraLiteStudioLayers_generate_qmlls_ini_file",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 11,
+					"id" : "QuickUltraLiteStudioLayers_qmllint::@9cea06909fd7c65dc0a4",
+					"jsonFile" : "target-QuickUltraLiteStudioLayers_qmllint-Debug-92e31e924221a74c9703.json",
+					"name" : "QuickUltraLiteStudioLayers_qmllint",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 11,
+					"id" : "QuickUltraLiteStudioLayers_qmllint_json::@9cea06909fd7c65dc0a4",
+					"jsonFile" : "target-QuickUltraLiteStudioLayers_qmllint_json-Debug-f6715b401dae479013cb.json",
+					"name" : "QuickUltraLiteStudioLayers_qmllint_json",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 11,
+					"id" : "QuickUltraLiteStudioLayers_qmllint_module::@9cea06909fd7c65dc0a4",
+					"jsonFile" : "target-QuickUltraLiteStudioLayers_qmllint_module-Debug-a9159ed5c8a8a8784238.json",
+					"name" : "QuickUltraLiteStudioLayers_qmllint_module",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 11,
+					"id" : "QuickUltraLiteStudioLayers_qmltyperegistration::@9cea06909fd7c65dc0a4",
+					"jsonFile" : "target-QuickUltraLiteStudioLayers_qmltyperegistration-Debug-6185cd7397a6b9c98f49.json",
+					"name" : "QuickUltraLiteStudioLayers_qmltyperegistration",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 11,
+					"id" : "QuickUltraLiteStudioLayers_resources_1::@9cea06909fd7c65dc0a4",
+					"jsonFile" : "target-QuickUltraLiteStudioLayers_resources_1-Debug-220886e06ecb505db876.json",
+					"name" : "QuickUltraLiteStudioLayers_resources_1",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 11,
+					"id" : "QuickUltraLiteStudioLayers_resources_2::@9cea06909fd7c65dc0a4",
+					"jsonFile" : "target-QuickUltraLiteStudioLayers_resources_2-Debug-c6d0a689a89ed8def1a0.json",
+					"name" : "QuickUltraLiteStudioLayers_resources_2",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 11,
+					"id" : "QuickUltraLiteStudioLayers_resources_3::@9cea06909fd7c65dc0a4",
+					"jsonFile" : "target-QuickUltraLiteStudioLayers_resources_3-Debug-77719dc3a11aefcbf7c1.json",
+					"name" : "QuickUltraLiteStudioLayers_resources_3",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 11,
+					"id" : "QuickUltraLiteStudioLayersplugin::@9cea06909fd7c65dc0a4",
+					"jsonFile" : "target-QuickUltraLiteStudioLayersplugin-Debug-287ce37c6d4c2bc0afca.json",
+					"name" : "QuickUltraLiteStudioLayersplugin",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 11,
+					"id" : "QuickUltraLiteStudioLayersplugin_autogen::@9cea06909fd7c65dc0a4",
+					"jsonFile" : "target-QuickUltraLiteStudioLayersplugin_autogen-Debug-775fc7801d866393947c.json",
+					"name" : "QuickUltraLiteStudioLayersplugin_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 11,
+					"id" : "QuickUltraLiteStudioLayersplugin_autogen_timestamp_deps::@9cea06909fd7c65dc0a4",
+					"jsonFile" : "target-QuickUltraLiteStudioLayersplugin_autogen_timestamp_deps-Debug-114286bf7dcb31cf2665.json",
+					"name" : "QuickUltraLiteStudioLayersplugin_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 11,
+					"id" : "QuickUltraLiteStudioLayersplugin_init::@9cea06909fd7c65dc0a4",
+					"jsonFile" : "target-QuickUltraLiteStudioLayersplugin_init-Debug-c51f86634af3144a7ebd.json",
+					"name" : "QuickUltraLiteStudioLayersplugin_init",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 11,
+					"id" : "QuickUltraLiteStudioLayersplugin_init_autogen::@9cea06909fd7c65dc0a4",
+					"jsonFile" : "target-QuickUltraLiteStudioLayersplugin_init_autogen-Debug-75247bf1af985f8cbc38.json",
+					"name" : "QuickUltraLiteStudioLayersplugin_init_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 11,
+					"id" : "QuickUltraLiteStudioLayersplugin_init_autogen_timestamp_deps::@9cea06909fd7c65dc0a4",
+					"jsonFile" : "target-QuickUltraLiteStudioLayersplugin_init_autogen_timestamp_deps-Debug-a6e398f45b04ea9673b2.json",
+					"name" : "QuickUltraLiteStudioLayersplugin_init_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 12,
+					"id" : "QuickUltraLiteStudioProfiling::@18181dfaa655dadd9acd",
+					"jsonFile" : "target-QuickUltraLiteStudioProfiling-Debug-d7c9fe1619f1cd5f28dc.json",
+					"name" : "QuickUltraLiteStudioProfiling",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 12,
+					"id" : "QuickUltraLiteStudioProfiling_autogen::@18181dfaa655dadd9acd",
+					"jsonFile" : "target-QuickUltraLiteStudioProfiling_autogen-Debug-0e591c4888dd7bfa6fbb.json",
+					"name" : "QuickUltraLiteStudioProfiling_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 12,
+					"id" : "QuickUltraLiteStudioProfiling_autogen_timestamp_deps::@18181dfaa655dadd9acd",
+					"jsonFile" : "target-QuickUltraLiteStudioProfiling_autogen_timestamp_deps-Debug-2b4ac0e531c35dc05404.json",
+					"name" : "QuickUltraLiteStudioProfiling_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 12,
+					"id" : "QuickUltraLiteStudioProfiling_copy_qml::@18181dfaa655dadd9acd",
+					"jsonFile" : "target-QuickUltraLiteStudioProfiling_copy_qml-Debug-c235b701f2dad40cf986.json",
+					"name" : "QuickUltraLiteStudioProfiling_copy_qml",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 12,
+					"id" : "QuickUltraLiteStudioProfiling_copy_res::@18181dfaa655dadd9acd",
+					"jsonFile" : "target-QuickUltraLiteStudioProfiling_copy_res-Debug-293be7ff0ded666ef0ab.json",
+					"name" : "QuickUltraLiteStudioProfiling_copy_res",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 12,
+					"id" : "QuickUltraLiteStudioProfiling_generate_qmlls_ini_file::@18181dfaa655dadd9acd",
+					"jsonFile" : "target-QuickUltraLiteStudioProfiling_generate_qmlls_ini_file-Debug-18252e21d922cc098c5d.json",
+					"name" : "QuickUltraLiteStudioProfiling_generate_qmlls_ini_file",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 12,
+					"id" : "QuickUltraLiteStudioProfiling_qmllint::@18181dfaa655dadd9acd",
+					"jsonFile" : "target-QuickUltraLiteStudioProfiling_qmllint-Debug-3e0501fa28d0b4df4ff9.json",
+					"name" : "QuickUltraLiteStudioProfiling_qmllint",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 12,
+					"id" : "QuickUltraLiteStudioProfiling_qmllint_json::@18181dfaa655dadd9acd",
+					"jsonFile" : "target-QuickUltraLiteStudioProfiling_qmllint_json-Debug-d5d24afda09c5d2b03c2.json",
+					"name" : "QuickUltraLiteStudioProfiling_qmllint_json",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 12,
+					"id" : "QuickUltraLiteStudioProfiling_qmllint_module::@18181dfaa655dadd9acd",
+					"jsonFile" : "target-QuickUltraLiteStudioProfiling_qmllint_module-Debug-907f24307ff7eda629e1.json",
+					"name" : "QuickUltraLiteStudioProfiling_qmllint_module",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 12,
+					"id" : "QuickUltraLiteStudioProfiling_qmltyperegistration::@18181dfaa655dadd9acd",
+					"jsonFile" : "target-QuickUltraLiteStudioProfiling_qmltyperegistration-Debug-5b96ab0c571c60fe4f1a.json",
+					"name" : "QuickUltraLiteStudioProfiling_qmltyperegistration",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 12,
+					"id" : "QuickUltraLiteStudioProfiling_resources_1::@18181dfaa655dadd9acd",
+					"jsonFile" : "target-QuickUltraLiteStudioProfiling_resources_1-Debug-c032736068216a510d6d.json",
+					"name" : "QuickUltraLiteStudioProfiling_resources_1",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 12,
+					"id" : "QuickUltraLiteStudioProfiling_resources_2::@18181dfaa655dadd9acd",
+					"jsonFile" : "target-QuickUltraLiteStudioProfiling_resources_2-Debug-35d980caf5583dde52b8.json",
+					"name" : "QuickUltraLiteStudioProfiling_resources_2",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 12,
+					"id" : "QuickUltraLiteStudioProfilingplugin::@18181dfaa655dadd9acd",
+					"jsonFile" : "target-QuickUltraLiteStudioProfilingplugin-Debug-14df5afa687a8aad8f68.json",
+					"name" : "QuickUltraLiteStudioProfilingplugin",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 12,
+					"id" : "QuickUltraLiteStudioProfilingplugin_autogen::@18181dfaa655dadd9acd",
+					"jsonFile" : "target-QuickUltraLiteStudioProfilingplugin_autogen-Debug-3ec627b2be68f8e485dd.json",
+					"name" : "QuickUltraLiteStudioProfilingplugin_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 12,
+					"id" : "QuickUltraLiteStudioProfilingplugin_autogen_timestamp_deps::@18181dfaa655dadd9acd",
+					"jsonFile" : "target-QuickUltraLiteStudioProfilingplugin_autogen_timestamp_deps-Debug-f95e945edd62c75ac05b.json",
+					"name" : "QuickUltraLiteStudioProfilingplugin_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 12,
+					"id" : "QuickUltraLiteStudioProfilingplugin_init::@18181dfaa655dadd9acd",
+					"jsonFile" : "target-QuickUltraLiteStudioProfilingplugin_init-Debug-8b427381a5699fb4ff59.json",
+					"name" : "QuickUltraLiteStudioProfilingplugin_init",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 12,
+					"id" : "QuickUltraLiteStudioProfilingplugin_init_autogen::@18181dfaa655dadd9acd",
+					"jsonFile" : "target-QuickUltraLiteStudioProfilingplugin_init_autogen-Debug-ec85bf3918d08381fe01.json",
+					"name" : "QuickUltraLiteStudioProfilingplugin_init_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 12,
+					"id" : "QuickUltraLiteStudioProfilingplugin_init_autogen_timestamp_deps::@18181dfaa655dadd9acd",
+					"jsonFile" : "target-QuickUltraLiteStudioProfilingplugin_init_autogen_timestamp_deps-Debug-97dc5236828a473a7909.json",
+					"name" : "QuickUltraLiteStudioProfilingplugin_init_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "ReClaim::@4cf8ccc1cef082f7bdec",
+					"jsonFile" : "target-ReClaim-Debug-c24085b0c0da5bf1f0b9.json",
+					"name" : "ReClaim",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ReClaimApp::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ReClaimApp-Debug-e87b508f66b2b926324b.json",
+					"name" : "ReClaimApp",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ReClaimApp_autogen::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ReClaimApp_autogen-Debug-6acb250eaa14561fe994.json",
+					"name" : "ReClaimApp_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ReClaimApp_autogen_timestamp_deps::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ReClaimApp_autogen_timestamp_deps-Debug-58fca005d87b2c16bd17.json",
+					"name" : "ReClaimApp_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ReClaimApp_qmlimportscan::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ReClaimApp_qmlimportscan-Debug-2f0d20295c2b00d201e4.json",
+					"name" : "ReClaimApp_qmlimportscan",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "ReClaimContent::@bcd91f5fe8946a9c8c57",
+					"jsonFile" : "target-ReClaimContent-Debug-06176ace319271b3f596.json",
+					"name" : "ReClaimContent",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "ReClaimContent_autogen::@bcd91f5fe8946a9c8c57",
+					"jsonFile" : "target-ReClaimContent_autogen-Debug-dff9c74d3ec3d73e0913.json",
+					"name" : "ReClaimContent_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "ReClaimContent_autogen_timestamp_deps::@bcd91f5fe8946a9c8c57",
+					"jsonFile" : "target-ReClaimContent_autogen_timestamp_deps-Debug-72883dc739a7f0d2cc32.json",
+					"name" : "ReClaimContent_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "ReClaimContent_copy_qml::@bcd91f5fe8946a9c8c57",
+					"jsonFile" : "target-ReClaimContent_copy_qml-Debug-3d4f3c064ad9c49b7e66.json",
+					"name" : "ReClaimContent_copy_qml",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "ReClaimContent_copy_res::@bcd91f5fe8946a9c8c57",
+					"jsonFile" : "target-ReClaimContent_copy_res-Debug-25ea2d149fc8e8c5d4d2.json",
+					"name" : "ReClaimContent_copy_res",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "ReClaimContent_generate_qmlls_ini_file::@bcd91f5fe8946a9c8c57",
+					"jsonFile" : "target-ReClaimContent_generate_qmlls_ini_file-Debug-3a6eba9716dd28aacf6d.json",
+					"name" : "ReClaimContent_generate_qmlls_ini_file",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "ReClaimContent_qmllint::@bcd91f5fe8946a9c8c57",
+					"jsonFile" : "target-ReClaimContent_qmllint-Debug-4190d74bd6886a997f75.json",
+					"name" : "ReClaimContent_qmllint",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "ReClaimContent_qmllint_json::@bcd91f5fe8946a9c8c57",
+					"jsonFile" : "target-ReClaimContent_qmllint_json-Debug-4d9d7fd01d8a3966d34c.json",
+					"name" : "ReClaimContent_qmllint_json",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "ReClaimContent_qmllint_module::@bcd91f5fe8946a9c8c57",
+					"jsonFile" : "target-ReClaimContent_qmllint_module-Debug-6aa78b71c4575b005b31.json",
+					"name" : "ReClaimContent_qmllint_module",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "ReClaimContent_qmltyperegistration::@bcd91f5fe8946a9c8c57",
+					"jsonFile" : "target-ReClaimContent_qmltyperegistration-Debug-d6e577a7b34164d86c1a.json",
+					"name" : "ReClaimContent_qmltyperegistration",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "ReClaimContent_resources_1::@bcd91f5fe8946a9c8c57",
+					"jsonFile" : "target-ReClaimContent_resources_1-Debug-14686ee42eb559011824.json",
+					"name" : "ReClaimContent_resources_1",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "ReClaimContent_resources_2::@bcd91f5fe8946a9c8c57",
+					"jsonFile" : "target-ReClaimContent_resources_2-Debug-eb37abd2a3b8334836b0.json",
+					"name" : "ReClaimContent_resources_2",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "ReClaimContentplugin::@bcd91f5fe8946a9c8c57",
+					"jsonFile" : "target-ReClaimContentplugin-Debug-9d2a505e1e6c76313cf6.json",
+					"name" : "ReClaimContentplugin",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "ReClaimContentplugin_autogen::@bcd91f5fe8946a9c8c57",
+					"jsonFile" : "target-ReClaimContentplugin_autogen-Debug-6035a922ffb938541520.json",
+					"name" : "ReClaimContentplugin_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "ReClaimContentplugin_autogen_timestamp_deps::@bcd91f5fe8946a9c8c57",
+					"jsonFile" : "target-ReClaimContentplugin_autogen_timestamp_deps-Debug-6ee469646083f4b3ec95.json",
+					"name" : "ReClaimContentplugin_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "ReClaimContentplugin_init::@bcd91f5fe8946a9c8c57",
+					"jsonFile" : "target-ReClaimContentplugin_init-Debug-a100a817870cf6d5b1cd.json",
+					"name" : "ReClaimContentplugin_init",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "ReClaimContentplugin_init_autogen::@bcd91f5fe8946a9c8c57",
+					"jsonFile" : "target-ReClaimContentplugin_init_autogen-Debug-b065d5801d5387a08e7f.json",
+					"name" : "ReClaimContentplugin_init_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 2,
+					"id" : "ReClaimContentplugin_init_autogen_timestamp_deps::@bcd91f5fe8946a9c8c57",
+					"jsonFile" : "target-ReClaimContentplugin_init_autogen_timestamp_deps-Debug-83cd4be5f8083ca43a20.json",
+					"name" : "ReClaimContentplugin_init_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "ReClaim_autogen::@4cf8ccc1cef082f7bdec",
+					"jsonFile" : "target-ReClaim_autogen-Debug-abe0c7c1ec80c6d2316e.json",
+					"name" : "ReClaim_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "ReClaim_autogen_timestamp_deps::@4cf8ccc1cef082f7bdec",
+					"jsonFile" : "target-ReClaim_autogen_timestamp_deps-Debug-5d6dd296bbdd38a11a86.json",
+					"name" : "ReClaim_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "ReClaim_copy_qml::@4cf8ccc1cef082f7bdec",
+					"jsonFile" : "target-ReClaim_copy_qml-Debug-0eb809388b6dece3f91d.json",
+					"name" : "ReClaim_copy_qml",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "ReClaim_copy_res::@4cf8ccc1cef082f7bdec",
+					"jsonFile" : "target-ReClaim_copy_res-Debug-9e6e8632acc3cfaa19b6.json",
+					"name" : "ReClaim_copy_res",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "ReClaim_generate_qmlls_ini_file::@4cf8ccc1cef082f7bdec",
+					"jsonFile" : "target-ReClaim_generate_qmlls_ini_file-Debug-36a832854865cdecb499.json",
+					"name" : "ReClaim_generate_qmlls_ini_file",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "ReClaim_qmllint::@4cf8ccc1cef082f7bdec",
+					"jsonFile" : "target-ReClaim_qmllint-Debug-f9fbe26ff332cf8023ad.json",
+					"name" : "ReClaim_qmllint",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "ReClaim_qmllint_json::@4cf8ccc1cef082f7bdec",
+					"jsonFile" : "target-ReClaim_qmllint_json-Debug-78e7adb42c5066979a2c.json",
+					"name" : "ReClaim_qmllint_json",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "ReClaim_qmllint_module::@4cf8ccc1cef082f7bdec",
+					"jsonFile" : "target-ReClaim_qmllint_module-Debug-899efa9d7523022f8ddf.json",
+					"name" : "ReClaim_qmllint_module",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "ReClaim_qmltyperegistration::@4cf8ccc1cef082f7bdec",
+					"jsonFile" : "target-ReClaim_qmltyperegistration-Debug-f277a15a26f1607f9051.json",
+					"name" : "ReClaim_qmltyperegistration",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "ReClaim_resources_1::@4cf8ccc1cef082f7bdec",
+					"jsonFile" : "target-ReClaim_resources_1-Debug-19ffd4b877aca6991feb.json",
+					"name" : "ReClaim_resources_1",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "ReClaim_resources_2::@4cf8ccc1cef082f7bdec",
+					"jsonFile" : "target-ReClaim_resources_2-Debug-874ae3db682ba8536184.json",
+					"name" : "ReClaim_resources_2",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "ReClaimplugin::@4cf8ccc1cef082f7bdec",
+					"jsonFile" : "target-ReClaimplugin-Debug-6d010a4643989a29829e.json",
+					"name" : "ReClaimplugin",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "ReClaimplugin_autogen::@4cf8ccc1cef082f7bdec",
+					"jsonFile" : "target-ReClaimplugin_autogen-Debug-46a45fe73fb7cf19a6b4.json",
+					"name" : "ReClaimplugin_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "ReClaimplugin_autogen_timestamp_deps::@4cf8ccc1cef082f7bdec",
+					"jsonFile" : "target-ReClaimplugin_autogen_timestamp_deps-Debug-626bb82f71f6e3019221.json",
+					"name" : "ReClaimplugin_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "ReClaimplugin_init::@4cf8ccc1cef082f7bdec",
+					"jsonFile" : "target-ReClaimplugin_init-Debug-154c948666b0e1892d01.json",
+					"name" : "ReClaimplugin_init",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "ReClaimplugin_init_autogen::@4cf8ccc1cef082f7bdec",
+					"jsonFile" : "target-ReClaimplugin_init_autogen-Debug-377331d471e673a1eb29.json",
+					"name" : "ReClaimplugin_init_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "ReClaimplugin_init_autogen_timestamp_deps::@4cf8ccc1cef082f7bdec",
+					"jsonFile" : "target-ReClaimplugin_init_autogen_timestamp_deps-Debug-92d753199d67bebe4c66.json",
+					"name" : "ReClaimplugin_init_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "all_aotstats::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-all_aotstats-Debug-09dd7e548f0082e199f4.json",
+					"name" : "all_aotstats",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "all_qmllint::@4cf8ccc1cef082f7bdec",
+					"jsonFile" : "target-all_qmllint-Debug-481767249481b78cbe29.json",
+					"name" : "all_qmllint",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "all_qmllint_json::@4cf8ccc1cef082f7bdec",
+					"jsonFile" : "target-all_qmllint_json-Debug-36a401477cd34e2f9eb3.json",
+					"name" : "all_qmllint_json",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "all_qmllint_module::@4cf8ccc1cef082f7bdec",
+					"jsonFile" : "target-all_qmllint_module-Debug-8d7dd2998c3e1ff8bf9e.json",
+					"name" : "all_qmllint_module",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "all_qmltyperegistrations::@4cf8ccc1cef082f7bdec",
+					"jsonFile" : "target-all_qmltyperegistrations-Debug-37e05a3eb076fdea37af.json",
+					"name" : "all_qmltyperegistrations",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "clean_qml_context_properties::@4cf8ccc1cef082f7bdec",
+					"jsonFile" : "target-clean_qml_context_properties-Debug-9aecaaa1a92da6ee285a.json",
+					"name" : "clean_qml_context_properties",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "dump_qml_context_properties::@4cf8ccc1cef082f7bdec",
+					"jsonFile" : "target-dump_qml_context_properties-Debug-07a13dbcdb5556002e0c.json",
+					"name" : "dump_qml_context_properties",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "generate_qmlls_build_ini_file::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-generate_qmlls_build_ini_file-Debug-fa1e05942a33fd37b373.json",
+					"name" : "generate_qmlls_build_ini_file",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "module_QuickStudioComponents_aotstats_target::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-module_QuickStudioComponents_aotstats_target-Debug-216976c31fa5dfb7f016.json",
+					"name" : "module_QuickStudioComponents_aotstats_target",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "module_QuickStudioDesignEffects_aotstats_target::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-module_QuickStudioDesignEffects_aotstats_target-Debug-eda4c970bf7dc00bb7cf.json",
+					"name" : "module_QuickStudioDesignEffects_aotstats_target",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "module_QuickStudioLogicHelper_aotstats_target::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-module_QuickStudioLogicHelper_aotstats_target-Debug-f9e7064916e6230dbafa.json",
+					"name" : "module_QuickStudioLogicHelper_aotstats_target",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "module_QuickStudioUtils_aotstats_target::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-module_QuickStudioUtils_aotstats_target-Debug-b718807b3b856270c875.json",
+					"name" : "module_QuickStudioUtils_aotstats_target",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "module_QuickUltraLiteStudioComponents_aotstats_target::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-module_QuickUltraLiteStudioComponents_aotstats_target-Debug-3bb1e4d88571522f4b07.json",
+					"name" : "module_QuickUltraLiteStudioComponents_aotstats_target",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "module_QuickUltraLiteStudioExtras_aotstats_target::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-module_QuickUltraLiteStudioExtras_aotstats_target-Debug-5fb74130ea1d8a60043a.json",
+					"name" : "module_QuickUltraLiteStudioExtras_aotstats_target",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "module_QuickUltraLiteStudioLayers_aotstats_target::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-module_QuickUltraLiteStudioLayers_aotstats_target-Debug-976c4dcf65c922879f2c.json",
+					"name" : "module_QuickUltraLiteStudioLayers_aotstats_target",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "module_QuickUltraLiteStudioProfiling_aotstats_target::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-module_QuickUltraLiteStudioProfiling_aotstats_target-Debug-1c434756ed1284b4d84b.json",
+					"name" : "module_QuickUltraLiteStudioProfiling_aotstats_target",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "module_ReClaimContent_aotstats_target::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-module_ReClaimContent_aotstats_target-Debug-b3483f3cfedd73d3684e.json",
+					"name" : "module_ReClaimContent_aotstats_target",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "module_ReClaim_aotstats_target::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-module_ReClaim_aotstats_target-Debug-22223d1899b027173e67.json",
+					"name" : "module_ReClaim_aotstats_target",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "C:/Users/tdrag/OneDrive/Desktop/ReClaim/build",
+		"source" : "C:/Users/tdrag/OneDrive/Desktop/ReClaim"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 7
+	}
+}

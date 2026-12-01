@@ -1,0 +1,8 @@
+--resource
+C:/Users/tdrag/OneDrive/Desktop/ReClaim/build/ReClaimContent/.qt/rcc/qmake_ReClaimContent.qrc
+--resource
+C:/Users/tdrag/OneDrive/Desktop/ReClaim/build/ReClaimContent/.qt/rcc/ReClaimContent_raw_qml_0.qrc
+/qt/qml/ReClaimContent/App.qml
+/qt/qml/ReClaimContent/Login.ui.qml
+/qt/qml/ReClaimContent/Register.ui.qml
+/qt/qml/ReClaimContent/Screen01.ui.qml

@@ -1,0 +1,3739 @@
+{
+	"artifacts" : 
+	[
+		{
+			"path" : "ReClaimApp.exe"
+		},
+		{
+			"path" : "ReClaimApp.pdb"
+		}
+	],
+	"backtrace" : 4,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_executable",
+			"_qt_internal_create_executable",
+			"qt6_add_executable",
+			"qt_add_executable",
+			"install",
+			"target_link_libraries",
+			"__qt_internal_propagate_object_files",
+			"__qt_internal_propagate_object_library",
+			"qt6_add_qml_module",
+			"__qt_propagate_generated_resource",
+			"_qt_internal_process_resource",
+			"qt6_add_resources",
+			"qt6_target_qml_sources",
+			"_qt_internal_add_shaders_impl",
+			"qt6_add_shaders",
+			"include",
+			"qt6_import_qml_plugins",
+			"cmake_language",
+			"_qt_internal_finalize_executable",
+			"qt6_finalize_target",
+			"set_target_properties",
+			"find_package",
+			"qt6_add_qml_plugin",
+			"register_plugin",
+			"find_dependency",
+			"_qt_internal_find_qt_dependencies",
+			"add_dependencies",
+			"_qt_internal_scan_qml_imports",
+			"_qt_internal_generate_deploy_qml_imports_script",
+			"target_include_directories",
+			"target_sources",
+			"qt_add_resources",
+			"_qt_internal_expose_deferred_files_to_ide",
+			"_qt_internal_finalize_windows_app"
+		],
+		"files" : 
+		[
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Core/Qt6CoreMacros.cmake",
+			"CMakeLists.txt",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Qml/Qt6QmlMacros.cmake",
+			"ReClaim/CMakeLists.txt",
+			"ReClaimContent/CMakeLists.txt",
+			"Dependencies/Components/imports/tools/eventsystem/CMakeLists.txt",
+			"Dependencies/Components/imports/flowview/CMakeLists.txt",
+			"Dependencies/Components/imports/utils/CMakeLists.txt",
+			"Dependencies/Components/imports/compat/Extras/CMakeLists.txt",
+			"Dependencies/Components/imports/application/CMakeLists.txt",
+			"Dependencies/Components/imports/tools/eventsimulator/CMakeLists.txt",
+			"Dependencies/Components/imports/compat/Components/CMakeLists.txt",
+			"Dependencies/Components/imports/compat/Layers/CMakeLists.txt",
+			"Dependencies/Components/imports/compat/Profiling/CMakeLists.txt",
+			"Dependencies/Components/imports/components/CMakeLists.txt",
+			"Dependencies/Components/imports/designeffects/CMakeLists.txt",
+			"Dependencies/Components/imports/effects_qt6/CMakeLists.txt",
+			"Dependencies/Components/imports/logichelper/CMakeLists.txt",
+			"Dependencies/Components/imports/multitext/CMakeLists.txt",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6ShaderToolsTools/Qt6ShaderToolsMacros.cmake",
+			"App/CMakeLists.txt",
+			"qds.cmake",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Core/Qt6CoreMacros.cmake:961:EVAL",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Quick/Qt6QuickTargets.cmake",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Quick/Qt6QuickConfig.cmake",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6/Qt6Config.cmake",
+			"Dependencies/Components/CMakeLists.txt",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Gui/Qt6GuiTargets.cmake",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Gui/Qt6GuiConfig.cmake",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Qml/Qt6QmlTargets.cmake",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Qml/Qt6QmlConfig.cmake",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Network/Qt6NetworkTargets.cmake",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Network/Qt6NetworkConfig.cmake",
+			"C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeFindDependencyMacro.cmake",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6/QtPublicDependencyHelpers.cmake",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Qml/Qt6QmlDependencies.cmake",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Core/Qt6CoreTargets.cmake",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6Core/Qt6CoreConfig.cmake",
+			"C:/Qt/6.12.0/mingw_64/lib/cmake/Qt6/QtPublicWindowsHelpers.cmake"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 1
+			},
+			{
+				"command" : 3,
+				"file" : 1,
+				"line" : 22,
+				"parent" : 0
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 1115,
+				"parent" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 687,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 780,
+				"parent" : 3
+			},
+			{
+				"command" : 4,
+				"file" : 1,
+				"line" : 39,
+				"parent" : 0
+			},
+			{
+				"file" : 3
+			},
+			{
+				"command" : 8,
+				"file" : 3,
+				"line" : 12,
+				"parent" : 6
+			},
+			{
+				"command" : 7,
+				"file" : 2,
+				"line" : 1074,
+				"parent" : 7
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 8
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 9
+			},
+			{
+				"file" : 4
+			},
+			{
+				"command" : 8,
+				"file" : 4,
+				"line" : 7,
+				"parent" : 11
+			},
+			{
+				"command" : 7,
+				"file" : 2,
+				"line" : 1074,
+				"parent" : 12
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 13
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 14
+			},
+			{
+				"file" : 5
+			},
+			{
+				"command" : 8,
+				"file" : 5,
+				"line" : 7,
+				"parent" : 16
+			},
+			{
+				"command" : 7,
+				"file" : 2,
+				"line" : 1074,
+				"parent" : 17
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 18
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 19
+			},
+			{
+				"file" : 6
+			},
+			{
+				"command" : 8,
+				"file" : 6,
+				"line" : 7,
+				"parent" : 21
+			},
+			{
+				"command" : 7,
+				"file" : 2,
+				"line" : 1074,
+				"parent" : 22
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 23
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 24
+			},
+			{
+				"file" : 7
+			},
+			{
+				"command" : 8,
+				"file" : 7,
+				"line" : 2,
+				"parent" : 26
+			},
+			{
+				"command" : 7,
+				"file" : 2,
+				"line" : 1074,
+				"parent" : 27
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 28
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 29
+			},
+			{
+				"file" : 8
+			},
+			{
+				"command" : 8,
+				"file" : 8,
+				"line" : 7,
+				"parent" : 31
+			},
+			{
+				"command" : 7,
+				"file" : 2,
+				"line" : 1074,
+				"parent" : 32
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 33
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 34
+			},
+			{
+				"file" : 9
+			},
+			{
+				"command" : 8,
+				"file" : 9,
+				"line" : 2,
+				"parent" : 36
+			},
+			{
+				"command" : 7,
+				"file" : 2,
+				"line" : 1074,
+				"parent" : 37
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 38
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 39
+			},
+			{
+				"file" : 10
+			},
+			{
+				"command" : 8,
+				"file" : 10,
+				"line" : 7,
+				"parent" : 41
+			},
+			{
+				"command" : 7,
+				"file" : 2,
+				"line" : 1074,
+				"parent" : 42
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 43
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 44
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 966,
+				"parent" : 7
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 46
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 47
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 48
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 49
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 50
+			},
+			{
+				"command" : 12,
+				"file" : 2,
+				"line" : 1039,
+				"parent" : 7
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 4092,
+				"parent" : 52
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 53
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 54
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 55
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 56
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 57
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 966,
+				"parent" : 12
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 59
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 60
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 61
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 62
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 63
+			},
+			{
+				"command" : 12,
+				"file" : 2,
+				"line" : 1039,
+				"parent" : 12
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 4092,
+				"parent" : 65
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 66
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 67
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 68
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 69
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 70
+			},
+			{
+				"file" : 11
+			},
+			{
+				"command" : 8,
+				"file" : 11,
+				"line" : 2,
+				"parent" : 72
+			},
+			{
+				"command" : 7,
+				"file" : 2,
+				"line" : 1074,
+				"parent" : 73
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 74
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 75
+			},
+			{
+				"file" : 12
+			},
+			{
+				"command" : 8,
+				"file" : 12,
+				"line" : 2,
+				"parent" : 77
+			},
+			{
+				"command" : 7,
+				"file" : 2,
+				"line" : 1074,
+				"parent" : 78
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 79
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 80
+			},
+			{
+				"file" : 13
+			},
+			{
+				"command" : 8,
+				"file" : 13,
+				"line" : 2,
+				"parent" : 82
+			},
+			{
+				"command" : 7,
+				"file" : 2,
+				"line" : 1074,
+				"parent" : 83
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 84
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 85
+			},
+			{
+				"file" : 14
+			},
+			{
+				"command" : 8,
+				"file" : 14,
+				"line" : 2,
+				"parent" : 87
+			},
+			{
+				"command" : 7,
+				"file" : 2,
+				"line" : 1074,
+				"parent" : 88
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 89
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 90
+			},
+			{
+				"file" : 15
+			},
+			{
+				"command" : 8,
+				"file" : 15,
+				"line" : 2,
+				"parent" : 92
+			},
+			{
+				"command" : 7,
+				"file" : 2,
+				"line" : 1074,
+				"parent" : 93
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 94
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 95
+			},
+			{
+				"file" : 16
+			},
+			{
+				"command" : 8,
+				"file" : 16,
+				"line" : 2,
+				"parent" : 97
+			},
+			{
+				"command" : 7,
+				"file" : 2,
+				"line" : 1074,
+				"parent" : 98
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 99
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 100
+			},
+			{
+				"file" : 17
+			},
+			{
+				"command" : 8,
+				"file" : 17,
+				"line" : 2,
+				"parent" : 102
+			},
+			{
+				"command" : 7,
+				"file" : 2,
+				"line" : 1074,
+				"parent" : 103
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 104
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 105
+			},
+			{
+				"file" : 18
+			},
+			{
+				"command" : 8,
+				"file" : 18,
+				"line" : 2,
+				"parent" : 107
+			},
+			{
+				"command" : 7,
+				"file" : 2,
+				"line" : 1074,
+				"parent" : 108
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 109
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 110
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 966,
+				"parent" : 17
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 112
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 113
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 114
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 115
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 116
+			},
+			{
+				"command" : 12,
+				"file" : 2,
+				"line" : 1039,
+				"parent" : 17
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 4092,
+				"parent" : 118
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 119
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 120
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 121
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 122
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 123
+			},
+			{
+				"command" : 12,
+				"file" : 2,
+				"line" : 1039,
+				"parent" : 22
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 4092,
+				"parent" : 125
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 126
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 127
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 128
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 129
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 130
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 4110,
+				"parent" : 125
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 132
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 133
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 134
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 135
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 136
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 966,
+				"parent" : 27
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 138
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 139
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 140
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 141
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 142
+			},
+			{
+				"command" : 12,
+				"file" : 2,
+				"line" : 1039,
+				"parent" : 27
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 4092,
+				"parent" : 144
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 145
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 146
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 147
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 148
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 149
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 966,
+				"parent" : 32
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 151
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 152
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 153
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 154
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 155
+			},
+			{
+				"command" : 12,
+				"file" : 2,
+				"line" : 1039,
+				"parent" : 32
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 4092,
+				"parent" : 157
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 158
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 159
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 160
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 161
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 162
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 966,
+				"parent" : 37
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 164
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 165
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 166
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 167
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 168
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 966,
+				"parent" : 42
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 170
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 171
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 172
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 173
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 174
+			},
+			{
+				"command" : 12,
+				"file" : 2,
+				"line" : 1039,
+				"parent" : 42
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 4092,
+				"parent" : 176
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 177
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 178
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 179
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 180
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 181
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 966,
+				"parent" : 73
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 183
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 184
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 185
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 186
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 187
+			},
+			{
+				"command" : 12,
+				"file" : 2,
+				"line" : 1039,
+				"parent" : 73
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 4092,
+				"parent" : 189
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 190
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 191
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 192
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 193
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 194
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 966,
+				"parent" : 78
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 196
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 197
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 198
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 199
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 200
+			},
+			{
+				"command" : 12,
+				"file" : 2,
+				"line" : 1039,
+				"parent" : 78
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 4092,
+				"parent" : 202
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 203
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 204
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 205
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 206
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 207
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 4146,
+				"parent" : 202
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 209
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 210
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 211
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 212
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 213
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 966,
+				"parent" : 83
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 215
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 216
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 217
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 218
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 219
+			},
+			{
+				"command" : 12,
+				"file" : 2,
+				"line" : 1039,
+				"parent" : 83
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 4092,
+				"parent" : 221
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 222
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 223
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 224
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 225
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 226
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 966,
+				"parent" : 88
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 228
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 229
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 230
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 231
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 232
+			},
+			{
+				"command" : 12,
+				"file" : 2,
+				"line" : 1039,
+				"parent" : 88
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 4092,
+				"parent" : 234
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 235
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 236
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 237
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 238
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 239
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 966,
+				"parent" : 93
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 241
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 242
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 243
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 244
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 245
+			},
+			{
+				"command" : 12,
+				"file" : 2,
+				"line" : 1039,
+				"parent" : 93
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 4092,
+				"parent" : 247
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 248
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 249
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 250
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 251
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 252
+			},
+			{
+				"command" : 14,
+				"file" : 15,
+				"line" : 25,
+				"parent" : 92
+			},
+			{
+				"command" : 13,
+				"file" : 19,
+				"line" : 408,
+				"parent" : 254
+			},
+			{
+				"command" : 11,
+				"file" : 19,
+				"line" : 392,
+				"parent" : 255
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 256
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 257
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 258
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 259
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 260
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 966,
+				"parent" : 98
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 262
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 263
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 264
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 265
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 266
+			},
+			{
+				"command" : 12,
+				"file" : 2,
+				"line" : 1039,
+				"parent" : 98
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 4092,
+				"parent" : 268
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 269
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 270
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 271
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 272
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 273
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 966,
+				"parent" : 103
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 275
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 276
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 277
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 278
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 279
+			},
+			{
+				"command" : 12,
+				"file" : 2,
+				"line" : 1039,
+				"parent" : 103
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 4092,
+				"parent" : 281
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 282
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 283
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 284
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 285
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 286
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 966,
+				"parent" : 108
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 288
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 289
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 290
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 291
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 292
+			},
+			{
+				"command" : 12,
+				"file" : 2,
+				"line" : 1039,
+				"parent" : 108
+			},
+			{
+				"command" : 11,
+				"file" : 2,
+				"line" : 4092,
+				"parent" : 294
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 295
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 296
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 2280,
+				"parent" : 297
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 2207,
+				"parent" : 298
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 2155,
+				"parent" : 299
+			},
+			{
+				"file" : 20
+			},
+			{
+				"command" : 5,
+				"file" : 20,
+				"line" : 36,
+				"parent" : 301
+			},
+			{
+				"command" : 15,
+				"file" : 1,
+				"line" : 28,
+				"parent" : 0
+			},
+			{
+				"file" : 21,
+				"parent" : 303
+			},
+			{
+				"command" : 5,
+				"file" : 21,
+				"line" : 9,
+				"parent" : 304
+			},
+			{
+				"file" : 1,
+				"line" : -1,
+				"parent" : 0
+			},
+			{
+				"command" : 19,
+				"file" : 22,
+				"line" : 1,
+				"parent" : 306
+			},
+			{
+				"command" : 18,
+				"file" : 0,
+				"line" : 915,
+				"parent" : 307
+			},
+			{
+				"command" : 17,
+				"file" : 0,
+				"line" : 832,
+				"parent" : 308
+			},
+			{
+				"command" : 16,
+				"file" : 0,
+				"line" : 832,
+				"parent" : 309
+			},
+			{
+				"command" : 5,
+				"file" : 2,
+				"line" : 5057,
+				"parent" : 310
+			},
+			{
+				"command" : 21,
+				"file" : 1,
+				"line" : 18,
+				"parent" : 0
+			},
+			{
+				"file" : 25,
+				"parent" : 312
+			},
+			{
+				"command" : 21,
+				"file" : 25,
+				"line" : 257,
+				"parent" : 313
+			},
+			{
+				"file" : 24,
+				"parent" : 314
+			},
+			{
+				"command" : 15,
+				"file" : 24,
+				"line" : 55,
+				"parent" : 315
+			},
+			{
+				"file" : 23,
+				"parent" : 316
+			},
+			{
+				"command" : 20,
+				"file" : 23,
+				"line" : 61,
+				"parent" : 317
+			},
+			{
+				"command" : 22,
+				"file" : 2,
+				"line" : 1001,
+				"parent" : 7
+			},
+			{
+				"command" : 5,
+				"file" : 2,
+				"line" : 3173,
+				"parent" : 319
+			},
+			{
+				"command" : 22,
+				"file" : 2,
+				"line" : 1001,
+				"parent" : 12
+			},
+			{
+				"command" : 5,
+				"file" : 2,
+				"line" : 3173,
+				"parent" : 321
+			},
+			{
+				"command" : 22,
+				"file" : 2,
+				"line" : 1001,
+				"parent" : 17
+			},
+			{
+				"command" : 5,
+				"file" : 2,
+				"line" : 3173,
+				"parent" : 323
+			},
+			{
+				"command" : 22,
+				"file" : 2,
+				"line" : 1001,
+				"parent" : 22
+			},
+			{
+				"command" : 5,
+				"file" : 2,
+				"line" : 3173,
+				"parent" : 325
+			},
+			{
+				"command" : 22,
+				"file" : 2,
+				"line" : 1001,
+				"parent" : 27
+			},
+			{
+				"command" : 5,
+				"file" : 2,
+				"line" : 3173,
+				"parent" : 327
+			},
+			{
+				"command" : 22,
+				"file" : 2,
+				"line" : 1001,
+				"parent" : 32
+			},
+			{
+				"command" : 5,
+				"file" : 2,
+				"line" : 3173,
+				"parent" : 329
+			},
+			{
+				"command" : 22,
+				"file" : 2,
+				"line" : 1001,
+				"parent" : 37
+			},
+			{
+				"command" : 5,
+				"file" : 2,
+				"line" : 3173,
+				"parent" : 331
+			},
+			{
+				"command" : 22,
+				"file" : 2,
+				"line" : 1001,
+				"parent" : 42
+			},
+			{
+				"command" : 5,
+				"file" : 2,
+				"line" : 3173,
+				"parent" : 333
+			},
+			{
+				"command" : 23,
+				"file" : 11,
+				"line" : 14,
+				"parent" : 72
+			},
+			{
+				"command" : 5,
+				"file" : 26,
+				"line" : 6,
+				"parent" : 335
+			},
+			{
+				"command" : 22,
+				"file" : 2,
+				"line" : 1001,
+				"parent" : 73
+			},
+			{
+				"command" : 5,
+				"file" : 2,
+				"line" : 3173,
+				"parent" : 337
+			},
+			{
+				"command" : 23,
+				"file" : 12,
+				"line" : 19,
+				"parent" : 77
+			},
+			{
+				"command" : 5,
+				"file" : 26,
+				"line" : 6,
+				"parent" : 339
+			},
+			{
+				"command" : 22,
+				"file" : 2,
+				"line" : 1001,
+				"parent" : 78
+			},
+			{
+				"command" : 5,
+				"file" : 2,
+				"line" : 3173,
+				"parent" : 341
+			},
+			{
+				"command" : 23,
+				"file" : 13,
+				"line" : 14,
+				"parent" : 82
+			},
+			{
+				"command" : 5,
+				"file" : 26,
+				"line" : 6,
+				"parent" : 343
+			},
+			{
+				"command" : 22,
+				"file" : 2,
+				"line" : 1001,
+				"parent" : 83
+			},
+			{
+				"command" : 5,
+				"file" : 2,
+				"line" : 3173,
+				"parent" : 345
+			},
+			{
+				"command" : 21,
+				"file" : 25,
+				"line" : 257,
+				"parent" : 313
+			},
+			{
+				"file" : 28,
+				"parent" : 347
+			},
+			{
+				"command" : 15,
+				"file" : 28,
+				"line" : 55,
+				"parent" : 348
+			},
+			{
+				"file" : 27,
+				"parent" : 349
+			},
+			{
+				"command" : 20,
+				"file" : 27,
+				"line" : 61,
+				"parent" : 350
+			},
+			{
+				"command" : 23,
+				"file" : 14,
+				"line" : 30,
+				"parent" : 87
+			},
+			{
+				"command" : 5,
+				"file" : 26,
+				"line" : 6,
+				"parent" : 352
+			},
+			{
+				"command" : 22,
+				"file" : 2,
+				"line" : 1001,
+				"parent" : 88
+			},
+			{
+				"command" : 5,
+				"file" : 2,
+				"line" : 3173,
+				"parent" : 354
+			},
+			{
+				"command" : 23,
+				"file" : 15,
+				"line" : 40,
+				"parent" : 92
+			},
+			{
+				"command" : 5,
+				"file" : 26,
+				"line" : 6,
+				"parent" : 356
+			},
+			{
+				"command" : 22,
+				"file" : 2,
+				"line" : 1001,
+				"parent" : 93
+			},
+			{
+				"command" : 5,
+				"file" : 2,
+				"line" : 3173,
+				"parent" : 358
+			},
+			{
+				"command" : 23,
+				"file" : 16,
+				"line" : 63,
+				"parent" : 97
+			},
+			{
+				"command" : 5,
+				"file" : 26,
+				"line" : 6,
+				"parent" : 360
+			},
+			{
+				"command" : 22,
+				"file" : 2,
+				"line" : 1001,
+				"parent" : 98
+			},
+			{
+				"command" : 5,
+				"file" : 2,
+				"line" : 3173,
+				"parent" : 362
+			},
+			{
+				"command" : 23,
+				"file" : 17,
+				"line" : 19,
+				"parent" : 102
+			},
+			{
+				"command" : 5,
+				"file" : 26,
+				"line" : 6,
+				"parent" : 364
+			},
+			{
+				"command" : 22,
+				"file" : 2,
+				"line" : 1001,
+				"parent" : 103
+			},
+			{
+				"command" : 5,
+				"file" : 2,
+				"line" : 3173,
+				"parent" : 366
+			},
+			{
+				"command" : 23,
+				"file" : 18,
+				"line" : 16,
+				"parent" : 107
+			},
+			{
+				"command" : 5,
+				"file" : 26,
+				"line" : 6,
+				"parent" : 368
+			},
+			{
+				"command" : 22,
+				"file" : 2,
+				"line" : 1001,
+				"parent" : 108
+			},
+			{
+				"command" : 5,
+				"file" : 2,
+				"line" : 3173,
+				"parent" : 370
+			},
+			{
+				"command" : 21,
+				"file" : 25,
+				"line" : 257,
+				"parent" : 313
+			},
+			{
+				"file" : 30,
+				"parent" : 372
+			},
+			{
+				"command" : 15,
+				"file" : 30,
+				"line" : 58,
+				"parent" : 373
+			},
+			{
+				"file" : 29,
+				"parent" : 374
+			},
+			{
+				"command" : 20,
+				"file" : 29,
+				"line" : 61,
+				"parent" : 375
+			},
+			{
+				"command" : 15,
+				"file" : 30,
+				"line" : 43,
+				"parent" : 373
+			},
+			{
+				"file" : 35,
+				"parent" : 377
+			},
+			{
+				"command" : 25,
+				"file" : 35,
+				"line" : 51,
+				"parent" : 378
+			},
+			{
+				"command" : 24,
+				"file" : 34,
+				"line" : 142,
+				"parent" : 379
+			},
+			{
+				"command" : 21,
+				"file" : 33,
+				"line" : 76,
+				"parent" : 380
+			},
+			{
+				"file" : 32,
+				"parent" : 381
+			},
+			{
+				"command" : 15,
+				"file" : 32,
+				"line" : 55,
+				"parent" : 382
+			},
+			{
+				"file" : 31,
+				"parent" : 383
+			},
+			{
+				"command" : 20,
+				"file" : 31,
+				"line" : 61,
+				"parent" : 384
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 688,
+				"parent" : 2
+			},
+			{
+				"command" : 21,
+				"file" : 25,
+				"line" : 257,
+				"parent" : 313
+			},
+			{
+				"file" : 37,
+				"parent" : 387
+			},
+			{
+				"command" : 15,
+				"file" : 37,
+				"line" : 59,
+				"parent" : 388
+			},
+			{
+				"file" : 36,
+				"parent" : 389
+			},
+			{
+				"command" : 20,
+				"file" : 36,
+				"line" : 61,
+				"parent" : 390
+			},
+			{
+				"command" : 17,
+				"file" : 0,
+				"line" : 832,
+				"parent" : 308
+			},
+			{
+				"command" : 28,
+				"file" : 0,
+				"line" : 832,
+				"parent" : 392
+			},
+			{
+				"command" : 27,
+				"file" : 2,
+				"line" : 5126,
+				"parent" : 393
+			},
+			{
+				"command" : 26,
+				"file" : 2,
+				"line" : 4911,
+				"parent" : 394
+			},
+			{
+				"command" : 29,
+				"file" : 20,
+				"line" : 32,
+				"parent" : 301
+			},
+			{
+				"command" : 31,
+				"file" : 1,
+				"line" : 23,
+				"parent" : 0
+			},
+			{
+				"command" : 11,
+				"file" : 0,
+				"line" : 499,
+				"parent" : 397
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 419,
+				"parent" : 398
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 2749,
+				"parent" : 399
+			},
+			{
+				"command" : 30,
+				"file" : 0,
+				"line" : 2289,
+				"parent" : 400
+			},
+			{
+				"command" : 30,
+				"file" : 20,
+				"line" : 1,
+				"parent" : 301
+			},
+			{
+				"command" : 32,
+				"file" : 0,
+				"line" : 906,
+				"parent" : 307
+			},
+			{
+				"command" : 30,
+				"file" : 0,
+				"line" : 2414,
+				"parent" : 403
+			},
+			{
+				"command" : 33,
+				"file" : 0,
+				"line" : 849,
+				"parent" : 308
+			},
+			{
+				"command" : 30,
+				"file" : 38,
+				"line" : 126,
+				"parent" : 405
+			}
+		]
+	},
+	"compileGroups" : 
+	[
+		{
+			"compileCommandFragments" : 
+			[
+				{
+					"fragment" : "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG -g"
+				}
+			],
+			"defines" : 
+			[
+				{
+					"backtrace" : 386,
+					"define" : "MINGW_HAS_SECURE_API=1"
+				},
+				{
+					"backtrace" : 386,
+					"define" : "QT_CORE_LIB"
+				},
+				{
+					"backtrace" : 302,
+					"define" : "QT_GUI_LIB"
+				},
+				{
+					"backtrace" : 302,
+					"define" : "QT_NETWORK_LIB"
+				},
+				{
+					"backtrace" : 302,
+					"define" : "QT_OPENGL_LIB"
+				},
+				{
+					"backtrace" : 302,
+					"define" : "QT_QMLINTEGRATION_LIB"
+				},
+				{
+					"backtrace" : 302,
+					"define" : "QT_QML_LIB"
+				},
+				{
+					"backtrace" : 302,
+					"define" : "QT_QUICK_LIB"
+				},
+				{
+					"backtrace" : 302,
+					"define" : "QT_WIDGETS_LIB"
+				},
+				{
+					"backtrace" : 386,
+					"define" : "UNICODE"
+				},
+				{
+					"backtrace" : 386,
+					"define" : "WIN32"
+				},
+				{
+					"backtrace" : 386,
+					"define" : "WIN64"
+				},
+				{
+					"backtrace" : 386,
+					"define" : "_ENABLE_EXTENDED_ALIGNED_STORAGE"
+				},
+				{
+					"backtrace" : 386,
+					"define" : "_UNICODE"
+				},
+				{
+					"backtrace" : 386,
+					"define" : "_WIN64"
+				}
+			],
+			"includes" : 
+			[
+				{
+					"path" : "C:/Users/tdrag/OneDrive/Desktop/ReClaim/build"
+				},
+				{
+					"path" : "C:/Users/tdrag/OneDrive/Desktop/ReClaim"
+				},
+				{
+					"backtrace" : 0,
+					"path" : "C:/Users/tdrag/OneDrive/Desktop/ReClaim/build/ReClaimApp_autogen/include"
+				},
+				{
+					"backtrace" : 396,
+					"path" : "C:/Users/tdrag/OneDrive/Desktop/ReClaim/App/../ReClaim"
+				},
+				{
+					"backtrace" : 386,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtCore"
+				},
+				{
+					"backtrace" : 386,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include"
+				},
+				{
+					"backtrace" : 386,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/mkspecs/win32-g++"
+				},
+				{
+					"backtrace" : 302,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtGui"
+				},
+				{
+					"backtrace" : 302,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtWidgets"
+				},
+				{
+					"backtrace" : 302,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtQuick"
+				},
+				{
+					"backtrace" : 302,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtQml"
+				},
+				{
+					"backtrace" : 302,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtQmlIntegration"
+				},
+				{
+					"backtrace" : 302,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtNetwork"
+				},
+				{
+					"backtrace" : 302,
+					"isSystem" : true,
+					"path" : "C:/Qt/6.12.0/mingw_64/include/QtOpenGL"
+				}
+			],
+			"language" : "CXX",
+			"sourceIndexes" : 
+			[
+				0,
+				1,
+				2
+			]
+		}
+	],
+	"dependencies" : 
+	[
+		{
+			"backtrace" : 395,
+			"id" : "ReClaimApp_qmlimportscan::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "ReClaim_resources_1::@4cf8ccc1cef082f7bdec"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "ReClaim::@4cf8ccc1cef082f7bdec"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "ReClaimplugin::@4cf8ccc1cef082f7bdec"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "ReClaim_resources_2::@4cf8ccc1cef082f7bdec"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "ReClaimContentplugin_init::@bcd91f5fe8946a9c8c57"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "ReClaimContent_resources_2::@bcd91f5fe8946a9c8c57"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "ReClaimContentplugin::@bcd91f5fe8946a9c8c57"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "ReClaimContent_resources_1::@bcd91f5fe8946a9c8c57"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "ReClaimplugin_init::@4cf8ccc1cef082f7bdec"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "ReClaimContent::@bcd91f5fe8946a9c8c57"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioApplicationplugin::@96628f3d7b199c5571df"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioApplicationplugin_init::@96628f3d7b199c5571df"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioApplication::@96628f3d7b199c5571df"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioApplication_resources_1::@96628f3d7b199c5571df"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickUltraLiteStudioComponents::@0526ae300ede523a7852"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickUltraLiteStudioComponents_resources_1::@0526ae300ede523a7852"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickUltraLiteStudioComponentsplugin::@0526ae300ede523a7852"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickUltraLiteStudioComponentsplugin_init::@0526ae300ede523a7852"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickUltraLiteStudioExtrasplugin::@e60e1ef64563e370001a"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickUltraLiteStudioExtras_resources_2::@e60e1ef64563e370001a"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickUltraLiteStudioExtrasplugin_init::@e60e1ef64563e370001a"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickUltraLiteStudioComponents_resources_2::@0526ae300ede523a7852"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickUltraLiteStudioExtras::@e60e1ef64563e370001a"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickUltraLiteStudioExtras_resources_1::@e60e1ef64563e370001a"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickUltraLiteStudioLayersplugin::@9cea06909fd7c65dc0a4"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickUltraLiteStudioLayers_resources_2::@9cea06909fd7c65dc0a4"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickUltraLiteStudioLayers::@9cea06909fd7c65dc0a4"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickUltraLiteStudioLayers_resources_1::@9cea06909fd7c65dc0a4"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickUltraLiteStudioLayersplugin_init::@9cea06909fd7c65dc0a4"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickUltraLiteStudioLayers_resources_3::@9cea06909fd7c65dc0a4"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickUltraLiteStudioProfilingplugin::@18181dfaa655dadd9acd"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickUltraLiteStudioProfiling_resources_2::@18181dfaa655dadd9acd"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickUltraLiteStudioProfiling::@18181dfaa655dadd9acd"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickUltraLiteStudioProfiling_resources_1::@18181dfaa655dadd9acd"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickUltraLiteStudioProfilingplugin_init::@18181dfaa655dadd9acd"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioComponentsplugin_init::@749c3276d580d9ca25a1"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioComponentsplugin::@749c3276d580d9ca25a1"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioComponents_resources_1::@749c3276d580d9ca25a1"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioComponents::@749c3276d580d9ca25a1"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioComponents_resources_2::@749c3276d580d9ca25a1"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioDesignEffectsplugin_init::@30d88e5628b3a63ca79b"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioDesignEffects::@30d88e5628b3a63ca79b"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioDesignEffects_resources_1::@30d88e5628b3a63ca79b"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioDesignEffectsplugin::@30d88e5628b3a63ca79b"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioDesignEffects_resources_2::@30d88e5628b3a63ca79b"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioDesignEffects_resources_3::@30d88e5628b3a63ca79b"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioEffects_resources_1::@473bcec785945019a901"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "FlowView_resources_2::@f8214a2e873271944316"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "FlowViewplugin_init::@f8214a2e873271944316"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioEffects_resources_2::@473bcec785945019a901"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioEffects::@473bcec785945019a901"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioEffectsplugin::@473bcec785945019a901"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioEffectsplugin_init::@473bcec785945019a901"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "FlowView::@f8214a2e873271944316"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "FlowViewplugin::@f8214a2e873271944316"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "FlowView_resources_1::@f8214a2e873271944316"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioLogicHelperplugin::@79eb3f839f3a7e042382"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioLogicHelper::@79eb3f839f3a7e042382"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioLogicHelper_resources_1::@79eb3f839f3a7e042382"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioMultiText::@450bae6a060ab3230f06"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioLogicHelper_resources_2::@79eb3f839f3a7e042382"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioMultiText_resources_1::@450bae6a060ab3230f06"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioMultiTextplugin::@450bae6a060ab3230f06"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioMultiText_resources_2::@450bae6a060ab3230f06"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioLogicHelperplugin_init::@79eb3f839f3a7e042382"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioEventSystem::@7313da5ee4978bca808b"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioEventSystem_resources_1::@7313da5ee4978bca808b"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioEventSystemplugin::@7313da5ee4978bca808b"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioEventSimulatorplugin_init::@ffe67900f9ff583b4a15"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioEventSystem_resources_2::@7313da5ee4978bca808b"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioEventSystemplugin_init::@7313da5ee4978bca808b"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioUtils_resources_2::@8ff510d3f555da08768e"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioUtils::@8ff510d3f555da08768e"
+		},
+		{
+			"id" : "ReClaimApp_autogen_timestamp_deps::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioUtils_resources_1::@8ff510d3f555da08768e"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioUtilsplugin::@8ff510d3f555da08768e"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioUtilsplugin_init::@8ff510d3f555da08768e"
+		},
+		{
+			"backtrace" : 0,
+			"id" : "ReClaimApp_autogen::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioMultiTextplugin_init::@450bae6a060ab3230f06"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioEventSimulator::@ffe67900f9ff583b4a15"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioEventSimulatorplugin::@ffe67900f9ff583b4a15"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioEventSimulator_resources_2::@ffe67900f9ff583b4a15"
+		},
+		{
+			"backtrace" : 305,
+			"id" : "QuickStudioEventSimulator_resources_1::@ffe67900f9ff583b4a15"
+		}
+	],
+	"id" : "ReClaimApp::@6890427a1f51a3e7e1df",
+	"install" : 
+	{
+		"destinations" : 
+		[
+			{
+				"backtrace" : 5,
+				"path" : "bin"
+			}
+		],
+		"prefix" : 
+		{
+			"path" : "C:/Program Files (x86)/ReClaimApp"
+		}
+	},
+	"link" : 
+	{
+		"commandFragments" : 
+		[
+			{
+				"fragment" : "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG -g",
+				"role" : "flags"
+			},
+			{
+				"fragment" : "",
+				"role" : "flags"
+			},
+			{
+				"backtrace" : 10,
+				"fragment" : "ReClaim\\CMakeFiles\\ReClaimplugin_init.dir\\.\\ReClaimplugin_init_autogen\\mocs_compilation.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 10,
+				"fragment" : "ReClaim\\CMakeFiles\\ReClaimplugin_init.dir\\.\\ReClaimplugin_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 15,
+				"fragment" : "ReClaimContent\\CMakeFiles\\ReClaimContentplugin_init.dir\\.\\ReClaimContentplugin_init_autogen\\mocs_compilation.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 15,
+				"fragment" : "ReClaimContent\\CMakeFiles\\ReClaimContentplugin_init.dir\\.\\ReClaimContentplugin_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 20,
+				"fragment" : "Dependencies\\Components\\imports\\tools\\eventsystem\\CMakeFiles\\QuickStudioEventSystemplugin_init.dir\\.\\QuickStudioEventSystemplugin_init_autogen\\mocs_compilation.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 20,
+				"fragment" : "Dependencies\\Components\\imports\\tools\\eventsystem\\CMakeFiles\\QuickStudioEventSystemplugin_init.dir\\.\\QuickStudioEventSystemplugin_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 25,
+				"fragment" : "Dependencies\\Components\\imports\\flowview\\CMakeFiles\\FlowViewplugin_init.dir\\.\\FlowViewplugin_init_autogen\\mocs_compilation.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 25,
+				"fragment" : "Dependencies\\Components\\imports\\flowview\\CMakeFiles\\FlowViewplugin_init.dir\\.\\FlowViewplugin_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 30,
+				"fragment" : "Dependencies\\Components\\imports\\utils\\CMakeFiles\\QuickStudioUtilsplugin_init.dir\\.\\QuickStudioUtilsplugin_init_autogen\\mocs_compilation.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 30,
+				"fragment" : "Dependencies\\Components\\imports\\utils\\CMakeFiles\\QuickStudioUtilsplugin_init.dir\\.\\QuickStudioUtilsplugin_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 35,
+				"fragment" : "Dependencies\\Components\\imports\\compat\\Extras\\CMakeFiles\\QuickUltraLiteStudioExtrasplugin_init.dir\\.\\QuickUltraLiteStudioExtrasplugin_init_autogen\\mocs_compilation.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 35,
+				"fragment" : "Dependencies\\Components\\imports\\compat\\Extras\\CMakeFiles\\QuickUltraLiteStudioExtrasplugin_init.dir\\.\\QuickUltraLiteStudioExtrasplugin_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 40,
+				"fragment" : "Dependencies\\Components\\imports\\application\\CMakeFiles\\QuickStudioApplicationplugin_init.dir\\.\\QuickStudioApplicationplugin_init_autogen\\mocs_compilation.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 40,
+				"fragment" : "Dependencies\\Components\\imports\\application\\CMakeFiles\\QuickStudioApplicationplugin_init.dir\\.\\QuickStudioApplicationplugin_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 45,
+				"fragment" : "Dependencies\\Components\\imports\\tools\\eventsimulator\\CMakeFiles\\QuickStudioEventSimulatorplugin_init.dir\\.\\QuickStudioEventSimulatorplugin_init_autogen\\mocs_compilation.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 45,
+				"fragment" : "Dependencies\\Components\\imports\\tools\\eventsimulator\\CMakeFiles\\QuickStudioEventSimulatorplugin_init.dir\\.\\QuickStudioEventSimulatorplugin_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 51,
+				"fragment" : "ReClaim\\CMakeFiles\\ReClaim_resources_1.dir\\.\\.qt\\rcc\\qrc_qmake_ReClaim_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 58,
+				"fragment" : "ReClaim\\CMakeFiles\\ReClaim_resources_2.dir\\.\\.qt\\rcc\\qrc_ReClaim_raw_qml_0_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 64,
+				"fragment" : "ReClaimContent\\CMakeFiles\\ReClaimContent_resources_1.dir\\.\\.qt\\rcc\\qrc_qmake_ReClaimContent_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 71,
+				"fragment" : "ReClaimContent\\CMakeFiles\\ReClaimContent_resources_2.dir\\.\\.qt\\rcc\\qrc_ReClaimContent_raw_qml_0_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 76,
+				"fragment" : "Dependencies\\Components\\imports\\compat\\Components\\CMakeFiles\\QuickUltraLiteStudioComponentsplugin_init.dir\\.\\QuickUltraLiteStudioComponentsplugin_init_autogen\\mocs_compilation.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 76,
+				"fragment" : "Dependencies\\Components\\imports\\compat\\Components\\CMakeFiles\\QuickUltraLiteStudioComponentsplugin_init.dir\\.\\QuickUltraLiteStudioComponentsplugin_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 81,
+				"fragment" : "Dependencies\\Components\\imports\\compat\\Layers\\CMakeFiles\\QuickUltraLiteStudioLayersplugin_init.dir\\.\\QuickUltraLiteStudioLayersplugin_init_autogen\\mocs_compilation.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 81,
+				"fragment" : "Dependencies\\Components\\imports\\compat\\Layers\\CMakeFiles\\QuickUltraLiteStudioLayersplugin_init.dir\\.\\QuickUltraLiteStudioLayersplugin_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 86,
+				"fragment" : "Dependencies\\Components\\imports\\compat\\Profiling\\CMakeFiles\\QuickUltraLiteStudioProfilingplugin_init.dir\\.\\QuickUltraLiteStudioProfilingplugin_init_autogen\\mocs_compilation.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 86,
+				"fragment" : "Dependencies\\Components\\imports\\compat\\Profiling\\CMakeFiles\\QuickUltraLiteStudioProfilingplugin_init.dir\\.\\QuickUltraLiteStudioProfilingplugin_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 91,
+				"fragment" : "Dependencies\\Components\\imports\\components\\CMakeFiles\\QuickStudioComponentsplugin_init.dir\\.\\QuickStudioComponentsplugin_init_autogen\\mocs_compilation.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 91,
+				"fragment" : "Dependencies\\Components\\imports\\components\\CMakeFiles\\QuickStudioComponentsplugin_init.dir\\.\\QuickStudioComponentsplugin_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 96,
+				"fragment" : "Dependencies\\Components\\imports\\designeffects\\CMakeFiles\\QuickStudioDesignEffectsplugin_init.dir\\.\\QuickStudioDesignEffectsplugin_init_autogen\\mocs_compilation.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 96,
+				"fragment" : "Dependencies\\Components\\imports\\designeffects\\CMakeFiles\\QuickStudioDesignEffectsplugin_init.dir\\.\\QuickStudioDesignEffectsplugin_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 101,
+				"fragment" : "Dependencies\\Components\\imports\\effects_qt6\\CMakeFiles\\QuickStudioEffectsplugin_init.dir\\.\\QuickStudioEffectsplugin_init_autogen\\mocs_compilation.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 101,
+				"fragment" : "Dependencies\\Components\\imports\\effects_qt6\\CMakeFiles\\QuickStudioEffectsplugin_init.dir\\.\\QuickStudioEffectsplugin_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 106,
+				"fragment" : "Dependencies\\Components\\imports\\logichelper\\CMakeFiles\\QuickStudioLogicHelperplugin_init.dir\\.\\QuickStudioLogicHelperplugin_init_autogen\\mocs_compilation.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 106,
+				"fragment" : "Dependencies\\Components\\imports\\logichelper\\CMakeFiles\\QuickStudioLogicHelperplugin_init.dir\\.\\QuickStudioLogicHelperplugin_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 111,
+				"fragment" : "Dependencies\\Components\\imports\\multitext\\CMakeFiles\\QuickStudioMultiTextplugin_init.dir\\.\\QuickStudioMultiTextplugin_init_autogen\\mocs_compilation.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 111,
+				"fragment" : "Dependencies\\Components\\imports\\multitext\\CMakeFiles\\QuickStudioMultiTextplugin_init.dir\\.\\QuickStudioMultiTextplugin_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 117,
+				"fragment" : "Dependencies\\Components\\imports\\tools\\eventsystem\\CMakeFiles\\QuickStudioEventSystem_resources_1.dir\\.\\.qt\\rcc\\qrc_qmake_QtQuick_Studio_EventSystem_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 124,
+				"fragment" : "Dependencies\\Components\\imports\\tools\\eventsystem\\CMakeFiles\\QuickStudioEventSystem_resources_2.dir\\.\\.qt\\rcc\\qrc_QuickStudioEventSystem_raw_qml_0_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 131,
+				"fragment" : "Dependencies\\Components\\imports\\flowview\\CMakeFiles\\FlowView_resources_1.dir\\.\\.qt\\rcc\\qrc_FlowView_raw_qml_0_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 137,
+				"fragment" : "Dependencies\\Components\\imports\\flowview\\CMakeFiles\\FlowView_resources_2.dir\\.\\.qt\\rcc\\qrc_FlowView_raw_res_0_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 143,
+				"fragment" : "Dependencies\\Components\\imports\\utils\\CMakeFiles\\QuickStudioUtils_resources_1.dir\\.\\.qt\\rcc\\qrc_qmake_QtQuick_Studio_Utils_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 150,
+				"fragment" : "Dependencies\\Components\\imports\\utils\\CMakeFiles\\QuickStudioUtils_resources_2.dir\\.\\.qt\\rcc\\qrc_QuickStudioUtils_raw_qml_0_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 156,
+				"fragment" : "Dependencies\\Components\\imports\\compat\\Extras\\CMakeFiles\\QuickUltraLiteStudioExtras_resources_1.dir\\.\\.qt\\rcc\\qrc_qmake_QtQuickUltralite_Extras_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 163,
+				"fragment" : "Dependencies\\Components\\imports\\compat\\Extras\\CMakeFiles\\QuickUltraLiteStudioExtras_resources_2.dir\\.\\.qt\\rcc\\qrc_QuickUltraLiteStudioExtras_raw_qml_0_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 169,
+				"fragment" : "Dependencies\\Components\\imports\\application\\CMakeFiles\\QuickStudioApplication_resources_1.dir\\.\\.qt\\rcc\\qrc_qmake_QtQuick_Studio_Application_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 175,
+				"fragment" : "Dependencies\\Components\\imports\\tools\\eventsimulator\\CMakeFiles\\QuickStudioEventSimulator_resources_1.dir\\.\\.qt\\rcc\\qrc_qmake_QtQuick_Studio_EventSimulator_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 182,
+				"fragment" : "Dependencies\\Components\\imports\\tools\\eventsimulator\\CMakeFiles\\QuickStudioEventSimulator_resources_2.dir\\.\\.qt\\rcc\\qrc_QuickStudioEventSimulator_raw_qml_0_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 188,
+				"fragment" : "Dependencies\\Components\\imports\\compat\\Components\\CMakeFiles\\QuickUltraLiteStudioComponents_resources_1.dir\\.\\.qt\\rcc\\qrc_qmake_QtQuickUltralite_Studio_Components_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 195,
+				"fragment" : "Dependencies\\Components\\imports\\compat\\Components\\CMakeFiles\\QuickUltraLiteStudioComponents_resources_2.dir\\.\\.qt\\rcc\\qrc_QuickUltraLiteStudioComponents_raw_qml_0_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 201,
+				"fragment" : "Dependencies\\Components\\imports\\compat\\Layers\\CMakeFiles\\QuickUltraLiteStudioLayers_resources_1.dir\\.\\.qt\\rcc\\qrc_qmake_QtQuickUltralite_Layers_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 208,
+				"fragment" : "Dependencies\\Components\\imports\\compat\\Layers\\CMakeFiles\\QuickUltraLiteStudioLayers_resources_2.dir\\.\\.qt\\rcc\\qrc_QuickUltraLiteStudioLayers_raw_qml_0_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 214,
+				"fragment" : "Dependencies\\Components\\imports\\compat\\Layers\\CMakeFiles\\QuickUltraLiteStudioLayers_resources_3.dir\\.\\.qt\\rcc\\qrc_QuickUltraLiteStudioLayers_raw_qml_0_extra_qmldirs_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 220,
+				"fragment" : "Dependencies\\Components\\imports\\compat\\Profiling\\CMakeFiles\\QuickUltraLiteStudioProfiling_resources_1.dir\\.\\.qt\\rcc\\qrc_qmake_QtQuickUltralite_Profiling_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 227,
+				"fragment" : "Dependencies\\Components\\imports\\compat\\Profiling\\CMakeFiles\\QuickUltraLiteStudioProfiling_resources_2.dir\\.\\.qt\\rcc\\qrc_QuickUltraLiteStudioProfiling_raw_qml_0_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 233,
+				"fragment" : "Dependencies\\Components\\imports\\components\\CMakeFiles\\QuickStudioComponents_resources_1.dir\\.\\.qt\\rcc\\qrc_qmake_QtQuick_Studio_Components_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 240,
+				"fragment" : "Dependencies\\Components\\imports\\components\\CMakeFiles\\QuickStudioComponents_resources_2.dir\\.\\.qt\\rcc\\qrc_QuickStudioComponents_raw_qml_0_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 246,
+				"fragment" : "Dependencies\\Components\\imports\\designeffects\\CMakeFiles\\QuickStudioDesignEffects_resources_1.dir\\.\\.qt\\rcc\\qrc_qmake_QtQuick_Studio_DesignEffects_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 253,
+				"fragment" : "Dependencies\\Components\\imports\\designeffects\\CMakeFiles\\QuickStudioDesignEffects_resources_2.dir\\.\\.qt\\rcc\\qrc_QuickStudioDesignEffects_raw_qml_0_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 261,
+				"fragment" : "Dependencies\\Components\\imports\\designeffects\\CMakeFiles\\QuickStudioDesignEffects_resources_3.dir\\.\\.qt\\rcc\\qrc_designeffectsshaders_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 267,
+				"fragment" : "Dependencies\\Components\\imports\\effects_qt6\\CMakeFiles\\QuickStudioEffects_resources_1.dir\\.\\.qt\\rcc\\qrc_qmake_QtQuick_Studio_Effects_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 274,
+				"fragment" : "Dependencies\\Components\\imports\\effects_qt6\\CMakeFiles\\QuickStudioEffects_resources_2.dir\\.\\.qt\\rcc\\qrc_QuickStudioEffects_raw_qml_0_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 280,
+				"fragment" : "Dependencies\\Components\\imports\\logichelper\\CMakeFiles\\QuickStudioLogicHelper_resources_1.dir\\.\\.qt\\rcc\\qrc_qmake_QtQuick_Studio_LogicHelper_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 287,
+				"fragment" : "Dependencies\\Components\\imports\\logichelper\\CMakeFiles\\QuickStudioLogicHelper_resources_2.dir\\.\\.qt\\rcc\\qrc_QuickStudioLogicHelper_raw_qml_0_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 293,
+				"fragment" : "Dependencies\\Components\\imports\\multitext\\CMakeFiles\\QuickStudioMultiText_resources_1.dir\\.\\.qt\\rcc\\qrc_qmake_QtQuick_Studio_MultiText_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 300,
+				"fragment" : "Dependencies\\Components\\imports\\multitext\\CMakeFiles\\QuickStudioMultiText_resources_2.dir\\.\\.qt\\rcc\\qrc_QuickStudioMultiText_raw_qml_0_init.cpp.obj",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 302,
+				"fragment" : "C:\\Qt\\6.12.0\\mingw_64\\lib\\libQt6Widgets.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 302,
+				"fragment" : "C:\\Qt\\6.12.0\\mingw_64\\lib\\libQt6Quick.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 305,
+				"fragment" : "qml\\ReClaim\\libReClaimplugin.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 305,
+				"fragment" : "qml\\ReClaimContent\\libReClaimContentplugin.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 311,
+				"fragment" : "qml\\QtQuick\\Studio\\EventSystem\\libQuickStudioEventSystemplugin.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 311,
+				"fragment" : "qml\\FlowView\\libFlowViewplugin.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 311,
+				"fragment" : "qml\\QtQuick\\Studio\\Utils\\libQuickStudioUtilsplugin.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 311,
+				"fragment" : "qml\\QtQuickUltralite\\Extras\\libQuickUltraLiteStudioExtrasplugin.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 311,
+				"fragment" : "qml\\QtQuick\\Studio\\Application\\libQuickStudioApplicationplugin.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 311,
+				"fragment" : "qml\\QtQuick\\Studio\\EventSimulator\\libQuickStudioEventSimulatorplugin.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 305,
+				"fragment" : "qml\\ReClaim\\libReClaimplugin.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 318,
+				"fragment" : "C:\\Qt\\6.12.0\\mingw_64\\lib\\libQt6OpenGL.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 318,
+				"fragment" : "-luser32",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 320,
+				"fragment" : "ReClaim\\libReClaim.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 322,
+				"fragment" : "ReClaimContent\\libReClaimContent.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 324,
+				"fragment" : "Dependencies\\Components\\imports\\tools\\eventsystem\\libQuickStudioEventSystem.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 326,
+				"fragment" : "Dependencies\\Components\\imports\\flowview\\libFlowView.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 328,
+				"fragment" : "Dependencies\\Components\\imports\\utils\\libQuickStudioUtils.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 330,
+				"fragment" : "Dependencies\\Components\\imports\\compat\\Extras\\libQuickUltraLiteStudioExtras.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 332,
+				"fragment" : "Dependencies\\Components\\imports\\application\\libQuickStudioApplication.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 334,
+				"fragment" : "Dependencies\\Components\\imports\\tools\\eventsimulator\\libQuickStudioEventSimulator.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 336,
+				"fragment" : "qml\\QtQuickUltralite\\Studio\\Components\\libQuickUltraLiteStudioComponentsplugin.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 338,
+				"fragment" : "Dependencies\\Components\\imports\\compat\\Components\\libQuickUltraLiteStudioComponents.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 340,
+				"fragment" : "qml\\QtQuickUltralite\\Layers\\libQuickUltraLiteStudioLayersplugin.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 342,
+				"fragment" : "Dependencies\\Components\\imports\\compat\\Layers\\libQuickUltraLiteStudioLayers.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 344,
+				"fragment" : "qml\\QtQuickUltralite\\Profiling\\libQuickUltraLiteStudioProfilingplugin.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 346,
+				"fragment" : "Dependencies\\Components\\imports\\compat\\Profiling\\libQuickUltraLiteStudioProfiling.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 302,
+				"fragment" : "C:\\Qt\\6.12.0\\mingw_64\\lib\\libQt6Gui.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 351,
+				"fragment" : "-ld3d11",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 351,
+				"fragment" : "-ldxgi",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 351,
+				"fragment" : "-ldxguid",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 351,
+				"fragment" : "-ld3d12",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 353,
+				"fragment" : "qml\\QtQuick\\Studio\\Components\\libQuickStudioComponentsplugin.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 355,
+				"fragment" : "Dependencies\\Components\\imports\\components\\libQuickStudioComponents.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 357,
+				"fragment" : "qml\\QtQuick\\Studio\\DesignEffects\\libQuickStudioDesignEffectsplugin.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 359,
+				"fragment" : "Dependencies\\Components\\imports\\designeffects\\libQuickStudioDesignEffects.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 361,
+				"fragment" : "qml\\QtQuick\\Studio\\Effects\\libQuickStudioEffectsplugin.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 363,
+				"fragment" : "Dependencies\\Components\\imports\\effects_qt6\\libQuickStudioEffects.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 365,
+				"fragment" : "qml\\QtQuick\\Studio\\LogicHelper\\libQuickStudioLogicHelperplugin.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 367,
+				"fragment" : "Dependencies\\Components\\imports\\logichelper\\libQuickStudioLogicHelper.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 369,
+				"fragment" : "qml\\QtQuick\\Studio\\MultiText\\libQuickStudioMultiTextplugin.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 371,
+				"fragment" : "Dependencies\\Components\\imports\\multitext\\libQuickStudioMultiText.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 302,
+				"fragment" : "C:\\Qt\\6.12.0\\mingw_64\\lib\\libQt6Qml.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 376,
+				"fragment" : "C:\\Qt\\6.12.0\\mingw_64\\lib\\libQt6Network.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 385,
+				"fragment" : "-lws2_32",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 376,
+				"fragment" : "-lshell32",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 386,
+				"fragment" : "C:\\Qt\\6.12.0\\mingw_64\\lib\\libQt6Core.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 391,
+				"fragment" : "-lmpr",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 391,
+				"fragment" : "-luserenv",
+				"role" : "libraries"
+			},
+			{
+				"fragment" : "-lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32",
+				"role" : "libraries"
+			}
+		],
+		"language" : "CXX"
+	},
+	"name" : "ReClaimApp",
+	"nameOnDisk" : "ReClaimApp.exe",
+	"paths" : 
+	{
+		"build" : ".",
+		"source" : "."
+	},
+	"sourceGroups" : 
+	[
+		{
+			"name" : "Source Files\\Generated",
+			"sourceIndexes" : 
+			[
+				0,
+				1,
+				16,
+				19
+			]
+		},
+		{
+			"name" : "Source Files",
+			"sourceIndexes" : 
+			[
+				2
+			]
+		},
+		{
+			"name" : "Header Files",
+			"sourceIndexes" : 
+			[
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13,
+				14,
+				15
+			]
+		},
+		{
+			"name" : "Resources",
+			"sourceIndexes" : 
+			[
+				17
+			]
+		},
+		{
+			"name" : "",
+			"sourceIndexes" : 
+			[
+				18
+			]
+		},
+		{
+			"name" : "CMake Rules",
+			"sourceIndexes" : 
+			[
+				20,
+				21
+			]
+		}
+	],
+	"sources" : 
+	[
+		{
+			"backtrace" : 0,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/ReClaimApp_autogen/mocs_compilation.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 401,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/.qt/rcc/qrc_configuration.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 402,
+			"compileGroupIndex" : 0,
+			"path" : "App/main.cpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 402,
+			"path" : "ReClaim/core/Authentication.h",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 402,
+			"path" : "ReClaim/core/ItemManager.h",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 402,
+			"path" : "ReClaim/models/User.h",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 402,
+			"path" : "ReClaim/models/RegNoIndex.h",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 402,
+			"path" : "ReClaim/models/Item.h",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 402,
+			"path" : "ReClaim/models/Category.h",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 402,
+			"path" : "ReClaim/structures/DynamicArray.h",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 402,
+			"path" : "ReClaim/structures/SinglyLinkedList.h",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 402,
+			"path" : "ReClaim/algorithms/BinarySearch.h",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 402,
+			"path" : "ReClaim/algorithms/SelectionSort.h",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 402,
+			"path" : "ReClaim/util/FileManager.h",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 402,
+			"path" : "ReClaim/util/password.h",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 402,
+			"path" : "ReClaim/bridge/AuthenticationBridge.h",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 404,
+			"isGenerated" : true,
+			"path" : "build/.qt/rcc/configuration.qrc",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 404,
+			"path" : "qtquickcontrols2.conf",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 406,
+			"path" : "build/ReClaimApp.exe.manifest",
+			"sourceGroupIndex" : 4
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/ReClaimApp_autogen/timestamp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/.qt/rcc/qrc_configuration.cpp.rule",
+			"sourceGroupIndex" : 5
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/ReClaimApp_autogen/timestamp.rule",
+			"sourceGroupIndex" : 5
+		}
+	],
+	"type" : "EXECUTABLE"
+}

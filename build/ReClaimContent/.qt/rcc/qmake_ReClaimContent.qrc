@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/qt/qml/ReClaimContent">
+    <file alias="qmldir">C:/Users/tdrag/OneDrive/Desktop/ReClaim/build/qml/ReClaimContent/qmldir</file>
+  </qresource>
+</RCC>
+

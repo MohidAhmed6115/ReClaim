@@ -1,0 +1,42 @@
+target_sources(${CMAKE_PROJECT_NAME} PUBLIC
+    "main.cpp"
+
+    # Core
+    "../ReClaim/core/Authentication.h"
+    "../ReClaim/core/ItemManager.h"
+
+    # Models
+    "../ReClaim/models/User.h"
+    "../ReClaim/models/RegNoIndex.h"
+    "../ReClaim/models/Item.h"
+    "../ReClaim/models/Category.h"
+
+    # Data Structures
+    "../ReClaim/structures/DynamicArray.h"
+    "../ReClaim/structures/SinglyLinkedList.h"
+
+    # Algorithms
+    "../ReClaim/algorithms/BinarySearch.h"
+    "../ReClaim/algorithms/SelectionSort.h"
+
+    # Utilities
+    "../ReClaim/util/FileManager.h"
+    "../ReClaim/util/password.h"
+
+    # Bridge
+    "../ReClaim/bridge/AuthenticationBridge.h"
+)
+
+target_compile_features(${CMAKE_PROJECT_NAME} PRIVATE cxx_std_17)
+
+target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/../ReClaim"
+)
+
+target_link_libraries(${CMAKE_PROJECT_NAME} PRIVATE
+    Qt${QT_VERSION_MAJOR}::Core
+    Qt${QT_VERSION_MAJOR}::Gui
+    Qt${QT_VERSION_MAJOR}::Widgets
+    Qt${QT_VERSION_MAJOR}::Quick
+    Qt${QT_VERSION_MAJOR}::Qml
+)

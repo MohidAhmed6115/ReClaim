@@ -1,0 +1,39 @@
+{
+    "formatRevision": 1,
+    "modules": [
+        {
+            "moduleFiles": [
+                {
+                    "entries": [
+                        {
+                            "codegenResult": 2,
+                            "column": 34,
+                            "durationMicroseconds": 0,
+                            "functionName": "font",
+                            "line": 12,
+                            "message": "Cannot load property font from QtObject::application with type QQmlApplication."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 39,
+                            "durationMicroseconds": 0,
+                            "functionName": "largeFont",
+                            "line": 16,
+                            "message": "Cannot load property font from QtObject::application with type QQmlApplication."
+                        },
+                        {
+                            "codegenResult": 2,
+                            "column": 19,
+                            "durationMicroseconds": 0,
+                            "functionName": "fontPath",
+                            "line": 25,
+                            "message": "Cannot access value for name relativeFontDirectory"
+                        }
+                    ],
+                    "filePath": "C:/Users/tdrag/OneDrive/Desktop/ReClaim/ReClaim/Constants.qml"
+                }
+            ],
+            "moduleId": "ReClaim(ReClaim)"
+        }
+    ]
+}

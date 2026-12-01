@@ -1,0 +1,2 @@
+C:/Users/tdrag/OneDrive/Desktop/ReClaim/build/Dependencies/Components/imports/utils/QuickStudioUtils_autogen/include/../EWIEGA46WW/moc_quickstudiocsvtablemodel.cpp.json
+C:/Users/tdrag/OneDrive/Desktop/ReClaim/build/Dependencies/Components/imports/utils/QuickStudioUtils_autogen/include/../EWIEGA46WW/moc_quickstudiofilereader.cpp.json

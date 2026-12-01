@@ -1,0 +1,15 @@
+{
+    "formatRevision": 1,
+    "modules": [
+        {
+            "moduleFiles": [
+                {
+                    "entries": [
+                    ],
+                    "filePath": "C:/Users/tdrag/OneDrive/Desktop/ReClaim/Dependencies/Components/imports/compat/Layers/ApplicationScreens.qml"
+                }
+            ],
+            "moduleId": "QtQuickUltralite.Layers(QuickUltraLiteStudioLayers)"
+        }
+    ]
+}
