@@ -29,6 +29,7 @@ target_sources(${CMAKE_PROJECT_NAME} PUBLIC
 
     # Bridge
     "../ReClaim/bridge/AuthenticationBridge.h"
+    "../ReClaim/bridge/ItemManagerBridge.h"
     
 
 

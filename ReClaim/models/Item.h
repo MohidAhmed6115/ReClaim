@@ -5,8 +5,7 @@ enum class Status {
     PendingReceipt,
     Active,
     Recovered,
-    Recovered,
-    Closed
+    Cancelled
 };
 
 enum class CategoryType {

@@ -74,7 +74,7 @@ public:
         currentUserID = -1;
         currentRole = Role::None;
 
-        lastInternalID = loadLastInternalID();
+        lastInternalID = loadLastUserInternalID();
 
         loadUsers(pArrUser);
 
@@ -117,7 +117,7 @@ public:
         newUser.internalID = generateInternalID();
 
         // Saving the last generated internal ID
-        saveLastInternalID(lastInternalID);
+        saveLastUserInternalID(lastInternalID);
 
         // Saving the user record
         saveUser(

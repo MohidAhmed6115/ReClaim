@@ -18,7 +18,14 @@ void loadUsers(DynamicArray<User> &arrUser);
 void saveUser(int internalID, int regNo, std::string name, std::string passwordHash, uint64_t salt, Role role);
 
 
-int loadLastInternalID();
+int loadLastUserInternalID();
 
 
-void saveLastInternalID(int lastID);
+void saveLastUserInternalID(int lastID);
+
+
+void saveLastReportInternalID(int lastID);
+
+int loadLastReportInternalID();
+
+void saveReport(Item item);
