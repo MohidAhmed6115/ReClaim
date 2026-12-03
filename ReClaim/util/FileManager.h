@@ -29,3 +29,5 @@ void saveLastReportInternalID(int lastID);
 int loadLastReportInternalID();
 
 void saveReport(Item item);
+
+void loadReport();

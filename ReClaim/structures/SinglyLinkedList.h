@@ -13,8 +13,8 @@ struct Node {
 template <typename T>
 class SingleLinkedList {
 private:
-    Node* head;
-    Node* tail;
+    Node<T>* head;
+    Node<T>* tail;
     int size;
 
 public:

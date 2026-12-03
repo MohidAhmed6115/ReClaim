@@ -5,6 +5,8 @@
 #include <iostream>
 #include "FileManager.h"
 #include "./models/Item.h"
+#include "../structures/SinglyLinkedList.h"
+#include "../models/Category.h"
 
 /*
 ==========================================================================
@@ -188,5 +190,80 @@ void saveReport(Item item){
             <<  item.reportDate                     <<  '|'
             <<  static_cast<int>(item.reportType)   <<  '|'
             <<  static_cast<int>(item.status);
+
+}
+
+void loadReport() {
+
+    std::ifstream inFile("../ReClaim/data/Reports.txt", std::ios::app);
+
+    if (!inFile.is_open()) 
+        throw std::runtime_error("Error Opening File");
+        
+        Category category;
+        category.foundItems;
+        std::string line;
+
+        Item item;
+
+    while(std::getline(inFile,line)){
+        std::stringstream ss(line);
+
+        std::string itemID,itemName,color,location,categoryType,brand,model,privateDescription,reporterID,reportDate,reportType,status;
+
+        std::getline(ss, itemID, '|');
+        std::getline(ss, itemName, '|');
+        std::getline(ss, color, '|');
+        std::getline(ss, location, '|');
+        std::getline(ss, categoryType, '|');
+        std::getline(ss, brand, '|');
+        std::getline(ss, model, '|');
+        std::getline(ss, location, '|');
+        std::getline(ss, privateDescription, '|');
+        std::getline(ss, reporterID, '|');
+        std::getline(ss, reportDate, '|');
+        std::getline(ss, reportDate, '|');
+        std::getline(ss, reportType, '|');
+        std::getline(ss, status, '|');
+
+        if( !itemID.empty() &&
+            !itemName.empty() &&
+            !color.empty() &&
+            !location.empty() &&
+            !categoryType.empty() &&
+            !privateDescription.empty() &&
+            !reporterID.empty() &&
+            !reportDate.empty() &&
+            !reportType.empty() &&
+            !status.empty()
+            ) 
+            {
+                item.itemID = std::stoi(itemID);
+                item.itemName = itemName;
+                item.color = color;
+                item.location = location;
+                item.category = static_cast<CategoryType>(std::stoi(categoryType));
+                item.brand = brand;
+                item.model = model;
+                item.privateDescription = privateDescription;
+                item.reporterID = std::stoi(reporterID);
+                item.reportDate = reportDate;
+                item.reportType = static_cast<ReportType>(std::stoi(reportType));
+                item.status = static_cast<Status>(std::stoi(status));
+            }
+        else 
+            throw std::runtime_error("Problem With data");
+        
+        
+        Category category;
+
+        if (item.reportType == ReportType::Found){
+            category.foundItems.append(item);
+        }
+        else {
+            category.lostItems.append(item);
+        }
+
+    }
 
 }
