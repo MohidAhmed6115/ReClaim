@@ -9,6 +9,7 @@
 
 #include "../structures/DynamicArray.h"
 #include "../models/User.h"
+#include "../models/Item.h"
 
 
 // Passing array as reference

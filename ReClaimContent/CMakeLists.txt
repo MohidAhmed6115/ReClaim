@@ -10,13 +10,13 @@ qt6_add_qml_module(ReClaimContent
     RESOURCE_PREFIX "/qt/qml"
     QML_FILES
         "App.qml"
-        "Login.ui.qml"
-        "Register.ui.qml"
-        "Screen01.ui.qml"
         "Dashboard.ui.qml"
+        "Login.ui.qml"
+        "MyReports.ui.qml"
+        "Register.ui.qml"
         "ReportFoundItem.ui.qml"
         "ReportLostItem.qml"
-        "MyReports.ui.qml"
+        "Screen01.ui.qml"
 )
 
 

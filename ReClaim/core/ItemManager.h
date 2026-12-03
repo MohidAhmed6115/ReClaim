@@ -1,4 +1,5 @@
 #pragma once
+#include <ctime>
 #include "../structures/SinglyLinkedList.h"
 #include "../models/Item.h"
 #include "../models/Category.h"
@@ -18,7 +19,9 @@ private:
 
 public:
     
-    ItemManager () : lastInternalID(loadLastReportInternalID()) {}
+    ItemManager () : lastInternalID(loadLastReportInternalID()) {
+        loadReport();
+    }
 
 
     void findReport() {
@@ -32,6 +35,17 @@ public:
     void submitReport(Item item){
 
         item.itemID = lastInternalID;
+
+        std::time_t now = std::time(nullptr);
+
+        std::tm* localTime = std::localtime(&now);
+
+        char currentDate[11];
+
+
+        std::strftime(currentDate, sizeof(currentDate), "%Y-%m-%d", localTime);
+
+        item.reportDate = currentDate;
 
         if (auth.isUserLoggedIn())
             item.reporterID = auth.getCurrentUserID();

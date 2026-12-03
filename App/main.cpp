@@ -9,6 +9,7 @@
 
 // Bridge include
 #include "../ReClaim/bridge/AuthenticationBridge.h"
+#include "../ReClaim/bridge/ItemManagerBridge.h"
 
 
 int main(int argc, char *argv[])
@@ -20,11 +21,13 @@ int main(int argc, char *argv[])
 
     // Objects
     AuthenticationBridge auth;
+    ItemMnagerBridge itemManager;
 
     QQmlApplicationEngine engine;
 
     // exposing objects using setContextProperty
     engine.rootContext()->setContextProperty("auth", &auth);
+    engine.rootContext()->setContextProperty("itemManager", &itemManager);
 
     const QUrl url(mainQmlFile);
     QObject::connect(

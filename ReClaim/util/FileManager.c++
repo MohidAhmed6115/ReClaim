@@ -184,10 +184,10 @@ void saveReport(Item item){
             <<  static_cast<int>(item.category)     <<  '|'
             <<  item.brand                          <<  '|'
             <<  item.model                          <<  '|'
-            <<  item.location                       <<  '|'
             <<  item.privateDescription             <<  '|'
             <<  item.reporterID                     <<  '|'
             <<  item.reportDate                     <<  '|'
+            <<  item.incidentDate                   <<  '|'
             <<  static_cast<int>(item.reportType)   <<  '|'
             <<  static_cast<int>(item.status);
 

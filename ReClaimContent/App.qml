@@ -149,6 +149,26 @@ Window {
                 }
             }
 
+            Connections {
+                target: foundScreen.submitButton;
+
+                function onClicked() {
+                    var itemName = foundScreen.itemName.text;
+                    var itemColor = foundScreen.itemColor.text;
+                    var location = foundScreen.location.text;
+                    var category = foundScreen.category.currentValue;
+                    var brand = foundScreen.brand.text;
+                    var model = foundScreen.model.text;
+                    var desscription = foundScreen.description.text;
+                    var incidentDate = foundScreen.incidentDate.text;
+
+                    itemManager.reportFunc(itemName,category,itemColor,brand,model,location,incidenceDate,description,reportType);
+
+                }
+
+
+            }
+
         }
     }
 
