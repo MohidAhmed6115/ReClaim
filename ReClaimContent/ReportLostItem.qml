@@ -13,9 +13,8 @@ Rectangle {
     id: root
     width: 1920
     height: 1080
-    property alias incidentDate: incidentDate
-    property alias reportDate: reportDate
     property alias submitButton: submitButton
+    property alias incidentDate: incidentDate
     property alias description: description
     property alias categoryType: categoryType
     property alias model: model
@@ -85,16 +84,16 @@ Rectangle {
         y: 804
         width: 464
         height: 40
-        displayText: "Select Category"
-        textRole: ""
+        textRole: "text"
+        valueRole: "value"
         model: [{text:"Electornics", value: 1},
                 {text:"Documents", value: 2,},
                 {text:"Accessories", value: 3},
                 {text:"Bags", value: 3},
                 {text:"Stationery", value: 3},
                 {text:"Clothing", value: 3},
-            {text:"Keys", value: 3},
-            {text:"Others", value: 3}]
+                {text:"Keys", value: 3},
+                {text:"Others", value: 3}]
     }
 
     TextArea {

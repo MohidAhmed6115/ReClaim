@@ -14,7 +14,7 @@ public:
 
     ItemMnagerBridge() {}
 
-    Q_INVOKABLE bool reportFunc(QString itemName, int category, QString color, QString brand, QString model, QString location, QString incidenceDate, QString privateDescription, int reportType) {
+    Q_INVOKABLE void reportFunc(QString itemName, int category, QString color, QString brand, QString model, QString location, QString incidenceDate, QString privateDescription, int reportType) {
         
         item.itemName = itemName.toStdString();
         item.color = color.toStdString();

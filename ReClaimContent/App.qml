@@ -109,7 +109,7 @@ Window {
             Connections {
                 target: dashboardScreen.myReports
 
-                function onclicked() {
+                function onClicked() {
                     stackView.push(myReportsPage);
                 }
             }
@@ -131,6 +131,27 @@ Window {
                     stackView.pop();
                 }
             }
+
+            Connections {
+                target: lostScreen.submitButton;
+
+                function onClicked() {
+                    var itemName = lostScreen.itemName.text;
+                    var itemColor = lostScreen.itemColor.text;
+                    var location = lostScreen.location.text;
+                    var category = lostScreen.categoryType.currentValue;
+                    var brand = lostScreen.brand.text;
+                    var model = lostScreen.model.text;
+                    var description = lostScreen.description.text;
+                    var incidentDate = lostScreen.incidentDate.text;
+
+                    itemManager.reportFunc(itemName,category,itemColor,brand,model,location,incidentDate,description,1);
+
+                }
+
+
+            }
+
         }
     }
 
@@ -156,13 +177,13 @@ Window {
                     var itemName = foundScreen.itemName.text;
                     var itemColor = foundScreen.itemColor.text;
                     var location = foundScreen.location.text;
-                    var category = foundScreen.category.currentValue;
+                    var category = foundScreen.categoryType.currentValue;
                     var brand = foundScreen.brand.text;
                     var model = foundScreen.model.text;
-                    var desscription = foundScreen.description.text;
+                    var description = foundScreen.description.text;
                     var incidentDate = foundScreen.incidentDate.text;
 
-                    itemManager.reportFunc(itemName,category,itemColor,brand,model,location,incidenceDate,description,reportType);
+                    itemManager.reportFunc(itemName,category,itemColor,brand,model,location,incidentDate,description,2);
 
                 }
 

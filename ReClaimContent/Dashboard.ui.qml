@@ -13,6 +13,7 @@ Rectangle {
     id: root
     width: 1920
     height: 1080
+    property alias logoutButton: logoutButton
     property alias myReports: myReports
     property alias foundItemReport: foundItemReport
     property alias lostItemReport: lostItemReport
@@ -35,7 +36,7 @@ Rectangle {
         width: 615
         height: 662
         radius: 79
-        text: "REPORT FOUND ITEM"
+        text: "REPORT LOST ITEM"
         font.family: "Arial"
         font.pointSize: 30
         icon.width: 30
@@ -48,7 +49,7 @@ Rectangle {
         width: 611
         height: 662
         radius: 79
-        text: "REPORT LOST ITEM"
+        text: "REPORT FOUND ITEM"
         font.family: "Arial"
         font.pointSize: 30
     }

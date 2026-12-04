@@ -92,12 +92,15 @@ void saveLastReportInternalID(int lastID)
 {
     
 
-    std::fstream file("../ReClaim/dadta/metadata.txt", std::ios::app);
+    std::fstream file("../ReClaim/data/metadata.txt");
     
     if (!file.is_open())
     throw std::runtime_error("Error Opening the file");
+
+    int userID = loadLastUserInternalID();
     
-    file << "\nreportInternalID==" << lastID;
+    file << "userInternalID=" << userID;
+    file << "\nreportInternalID=" << lastID;
 }
 
 // Loading last report Internal ID
@@ -112,7 +115,7 @@ int loadLastReportInternalID()
     {
         std::stringstream ss(line);
         std::string internalID;
-        std::string txt = "userInternalID";
+        std::string txt = "reportInternalID";
         std::string txtID;
         std::getline(ss, txtID, '=');
         
@@ -123,18 +126,23 @@ int loadLastReportInternalID()
             return std::stoi(internalID);
         }
     }
+
+    return 0;
 }
 
 // Saving last User Internal ID
 void saveLastUserInternalID(int lastID)
 {
     // saving last id to the txt file
-    std::fstream file("../ReClaim/data/metadata.txt", std::ios::app);
+    std::fstream file("../ReClaim/data/metadata.txt");
 
     if (!file.is_open())
         throw std::runtime_error("Error Opening the file");
 
-    file << "userInternalID==" << lastID;
+    int reportID = loadLastReportInternalID();
+
+    file << "userInternalID=" << lastID;
+    file << "\nreportInternalID="<< reportID;
 }
 
 // Loading last User Internal ID
@@ -160,6 +168,9 @@ int loadLastUserInternalID()
             return std::stoi(internalID);
         }
     }
+
+    return 0;
+
 }
 
 /*
@@ -189,7 +200,7 @@ void saveReport(Item item){
             <<  item.reportDate                     <<  '|'
             <<  item.incidentDate                   <<  '|'
             <<  static_cast<int>(item.reportType)   <<  '|'
-            <<  static_cast<int>(item.status);
+            <<  static_cast<int>(item.status)       <<  '\n';
 
 }
 
@@ -209,7 +220,7 @@ void loadReport() {
     while(std::getline(inFile,line)){
         std::stringstream ss(line);
 
-        std::string itemID,itemName,color,location,categoryType,brand,model,privateDescription,reporterID,reportDate,reportType,status;
+        std::string itemID,itemName,color,location,categoryType,brand,model,privateDescription,reporterID,reportDate,incidentDate,reportType,status;
 
         std::getline(ss, itemID, '|');
         std::getline(ss, itemName, '|');
@@ -218,11 +229,10 @@ void loadReport() {
         std::getline(ss, categoryType, '|');
         std::getline(ss, brand, '|');
         std::getline(ss, model, '|');
-        std::getline(ss, location, '|');
         std::getline(ss, privateDescription, '|');
         std::getline(ss, reporterID, '|');
         std::getline(ss, reportDate, '|');
-        std::getline(ss, reportDate, '|');
+        std::getline(ss, incidentDate, '|');
         std::getline(ss, reportType, '|');
         std::getline(ss, status, '|');
 
@@ -234,6 +244,7 @@ void loadReport() {
             !privateDescription.empty() &&
             !reporterID.empty() &&
             !reportDate.empty() &&
+            !incidentDate.empty() &&
             !reportType.empty() &&
             !status.empty()
             ) 
@@ -248,6 +259,7 @@ void loadReport() {
                 item.privateDescription = privateDescription;
                 item.reporterID = std::stoi(reporterID);
                 item.reportDate = reportDate;
+                item.incidentDate = incidentDate;
                 item.reportType = static_cast<ReportType>(std::stoi(reportType));
                 item.status = static_cast<Status>(std::stoi(status));
             }

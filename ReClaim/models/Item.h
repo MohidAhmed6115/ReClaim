@@ -20,8 +20,8 @@ enum class CategoryType {
 };
 
 enum class ReportType {
-    Lost,
-    Found
+    Lost = 1,
+    Found = 2
 };
 
 struct Item {

@@ -50,7 +50,7 @@ public:
         if (auth.isUserLoggedIn())
             item.reporterID = auth.getCurrentUserID();
 
-        saveLastReportInternalID(lastInternalID);
+        saveLastReportInternalID(generateLastInternalID());
 
         saveReport(item);
 

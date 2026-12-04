@@ -43,6 +43,5 @@ public:
         
     }
 
-    bool remove (T) {}
 
 };
