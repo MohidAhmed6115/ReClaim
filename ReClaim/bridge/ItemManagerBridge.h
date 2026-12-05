@@ -1,11 +1,21 @@
 #pragma once
+
+// QT Imports
 #include <QObject>
 #include <QString>
+#include <QVariant>
+#include <QMap>
+
+// C++ Imports
 #include <stdexcept>
-#include "../core/ItemManager.h"
+
+// Models Imports
 #include "../models/Item.h"
-#include "../core/Authentication.h"
 #include "../models/Category.h"
+
+// Core Imports
+#include "../core/ItemManager.h"
+#include "../core/Authentication.h"
 
 
 class ItemMnagerBridge: public QObject{
@@ -44,10 +54,41 @@ public:
 
     Q_INVOKABLE QVariantMap myReportFunc() {
         
+        itemManager.buildMyReports(currentUserID);
         
+        item = itemManager.getCurrentReport();
+
+        QString itemName = QString::fromStdString(item.itemName);
+        QString date = QString::fromStdString(item.reportDate);
+        QString reportType;
+        Status statusEnum;
+        QString status;
+
+        item.reportType == ReportType::Found ? reportType = "Found" : reportType = "Lost";
+
+        switch (statusEnum)
+        {
+        case Status::Active:
+            status = "Active";
+        break;
+        case Status::Cancelled:
+            status = "Cancelled";
+        break;
+        case Status::PendingReceipt:
+            status = "Pending Receipt";
+        break;
+        case Status::Recovered:
+            status = "Recovered";
+        break;
+        default:
+            throw std::runtime_error("Invalid Status");
+        }
 
         return {
-
-        }
+            {"itemName", itemName},
+            {"reportType", reportType},
+            {"reportDate", date},
+            {"status", status}
+        };
     }
 };

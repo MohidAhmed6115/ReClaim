@@ -204,15 +204,13 @@ void saveReport(Item item){
 
 }
 
-void loadReport() {
+void loadReport(Category (&categories)[8]) {
 
     std::ifstream inFile("../ReClaim/data/Reports.txt", std::ios::app);
 
     if (!inFile.is_open()) 
         throw std::runtime_error("Error Opening File");
         
-        Category category;
-        category.foundItems;
         std::string line;
 
         Item item;
@@ -267,13 +265,22 @@ void loadReport() {
             throw std::runtime_error("Problem With data");
         
         
-        Category category;
+        const int categoryNumber = static_cast<int>(item.category); 
+
+        if (categoryNumber < 1 || categoryNumber > 8){
+            throw std::runtime_error("Problem With Category");
+        }
+
+        Category &category = categories[categoryNumber - 1];
 
         if (item.reportType == ReportType::Found){
             category.foundItems.append(item);
         }
-        else {
+        else if(item.reportType == ReportType::Lost){
             category.lostItems.append(item);
+        }
+        else {
+            throw std::runtime_error("Invalid Report Type");    
         }
 
     }

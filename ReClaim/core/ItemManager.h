@@ -1,51 +1,135 @@
 #pragma once
 #include <ctime>
+
+// Structures Imports
 #include "../structures/SinglyLinkedList.h"
+#include "../structures/DoubleLinkedList.h"
+
+// Model Imports
 #include "../models/Item.h"
 #include "../models/Category.h"
+
+// Util Imports
 #include "../util/FileManager.h"
+
+// Core Imports
 #include "Authentication.h"
 
-
-
-class ItemManager {
+class ItemManager
+{
 private:
-    Category catArr[8];
     Authentication auth;
+    DoubleLinkedList<Item> DList;
+    DoubleNode<Item>* current;
 
     int lastInternalID;
 
-    int generateLastInternalID () {
+    int generateLastInternalID()
+    {
         return ++lastInternalID;
     }
 
 public:
-    
-    ItemManager () : lastInternalID(loadLastReportInternalID()) {
-        loadReport();
+    Category catArr[8];
+    ItemManager() : lastInternalID(loadLastReportInternalID())
+    {
+        loadReport(catArr);
     }
 
-    void submitReport(Item item) {
-    item.itemID = generateLastInternalID();
+    void submitReport(Item item)
+    {
+        item.itemID = generateLastInternalID();
 
-    std::time_t now = std::time(nullptr);
-    std::tm* localTime = std::localtime(&now);
+        std::time_t now = std::time(nullptr);
+        std::tm *localTime = std::localtime(&now);
 
-    char currentDate[11];
-    std::strftime(currentDate, sizeof(currentDate), "%Y-%m-%d", localTime);
-    item.reportDate = currentDate;
+        char currentDate[11];
+        std::strftime(currentDate, sizeof(currentDate), "%Y-%m-%d", localTime);
+        item.reportDate = currentDate;
 
-    if (auth.isUserLoggedIn()) {
-        item.reporterID = auth.getCurrentUserID();
+        if (auth.isUserLoggedIn())
+        {
+            item.reporterID = auth.getCurrentUserID();
+        }
+
+        saveLastReportInternalID(item.itemID);
+        saveReport(item);
+
+        const int categoryNumber = static_cast<int>(item.category);
+
+        if (categoryNumber < 1 || categoryNumber > 8)
+            throw std::runtime_error("Invalid Category");
+
+        if (item.reportType == ReportType::Found)
+        {
+            catArr[categoryNumber - 1].foundItems.append(item);
+        }
+        else if (item.reportType == ReportType::Lost)
+        {
+            catArr[categoryNumber - 1].foundItems.append(item);
+        }
     }
 
-    saveLastReportInternalID(item.itemID);
-    saveReport(item);
+    void buildMyReports(int userID) {
 
+        for (int i = 0; i < 8 ; i++){
 
-    if ()
+            const SingleNode<Item>* foundNode = catArr[i].foundItems.getHead();
+            const SingleNode<Item>* lostNode = catArr[i].lostItems.getHead();
 
-}
-    
+            while (foundNode!= nullptr || lostNode != nullptr) {
+
+                if (foundNode->data.reporterID == userID && foundNode != nullptr) {
+
+                    DList.append(foundNode->data);
+                }
+                if(lostNode->data.reporterID == userID && foundNode != nullptr) {
+                    DList.append(lostNode->data);
+                }
+
+                foundNode = foundNode->next;
+                lostNode = lostNode->next;
+            }
+        }
+
+        current = DList.getHead();
+    }
+
+    Item getCurrentReport() const {
+        return current->data;
+    }
+
+    Item findReports(int itemID, CategoryType category, ReportType reportType) {
+
+        for (int i = 0; i < 8 ; i++) {
+
+            if (static_cast<int>(category) - 1 == i) {
+
+                const SingleNode<Item>* temp;
+
+                if (reportType == ReportType::Found){
+                    temp = catArr[i].foundItems.getHead();
+                }else if (reportType == ReportType::Lost){
+                    temp = catArr[i].lostItems.getHead();
+                }else{
+                    throw std::runtime_error("Wrong Report Type");
+                }
+
+                while (temp != nullptr) {
+
+                    if (temp->data.itemID == itemID ) {
+                        return temp->data;
+                    }   
+
+                    temp = temp->next;
+
+                }
+
+                throw std::runtime_error("Report Not Found");
+            }
+        }
+
+    } 
+
 
 };

@@ -110,14 +110,8 @@ Window {
                 target: dashboardScreen.myReports
 
                 function onClicked() {
-                    const firstReport = {
-                        itemName: "Student ID card",
-                        reportType: "Found",
-                        reportDate: "05 Dec 2026",
-                        status: "Pending receipt"
-                    }
-
-                    stackView.push(myReportsPage, { currentReport: firstReport })
+                    const firstReport = itemManager.myReportFunc();
+                    stackView.push(myReportsPage, { currentReport: firstReport });
                 }
             }
 

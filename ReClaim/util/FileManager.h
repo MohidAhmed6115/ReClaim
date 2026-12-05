@@ -10,6 +10,7 @@
 #include "../structures/DynamicArray.h"
 #include "../models/User.h"
 #include "../models/Item.h"
+#include "../models/Category.h"
 
 
 // Passing array as reference
@@ -31,4 +32,5 @@ int loadLastReportInternalID();
 
 void saveReport(Item item);
 
-void loadReport();
+
+void loadReport(Category (&categories)[8]);

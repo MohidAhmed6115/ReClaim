@@ -2,46 +2,54 @@
 #include "../models/Item.h"
 
 template <typename T>
-struct Node {
+struct SingleNode
+{
     T data;
-    Node *next;
+    SingleNode *next;
 
-    Node(T data) : data(data), next(nullptr) {}
-
+    SingleNode(T data) : data(data), next(nullptr) {}
 };
 
 template <typename T>
-class SingleLinkedList {
+class SingleLinkedList
+{
 private:
-    Node<T>* head;
-    Node<T>* tail;
+    SingleNode<T> *head;
+    SingleNode<T> *tail;
     int size;
 
 public:
     SingleLinkedList() : size(0), head(nullptr), tail(nullptr) {}
 
-    bool isEmpty () {
+    const SingleNode<T>* getHead() const {
+        return head;
+    }
+
+    bool isEmpty()
+    {
         return head == nullptr;
     }
 
-    void append(T data) {
+    void append(T data)
+    {
         // Insert At End function
 
-        Node<T>* newNode = new Node<T>(data);
+        SingleNode<T> *newSingleNode = new SingleNode<T>(data);
 
-        if (head == nullptr) {
-            head = newNode;
+        if (head == nullptr)
+        {
+            head = newSingleNode;
+            size++;
             return;
         }
 
-        Node<T>* currentNode = head;
-        while (currentNode->next != NULL) {
-            currentNode = currentNode->next;
+        SingleNode<T> *currentSingleNode = head;
+        while (currentSingleNode->next != NULL)
+        {
+            currentSingleNode = currentSingleNode->next;
         }
 
-        currentNode->next = newNode;
-        
+        currentSingleNode->next = newSingleNode;
+        size++;
     }
-
-
 };
