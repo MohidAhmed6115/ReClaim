@@ -43,8 +43,8 @@ Rectangle {
             width: 416
             height: 89
             font.pointSize: 25
-            text: root.currentReport.itemName ? root.currentReport.itemName : qsTr(
-                                                    "No Reports Yet")
+            text: root.currentReport
+                  && root.currentReport.itemName ? root.currentReport.itemName : ""
         }
 
         Label {
@@ -64,7 +64,8 @@ Rectangle {
             width: 323
             height: 37
             font.pointSize: 22
-            text: root.currentReport.reportType
+            text: root.currentReport
+                  && root.currentReport.reportType ? root.currentReport.reportType : ""
         }
 
         Label {
@@ -84,7 +85,8 @@ Rectangle {
             width: 312
             height: 39
             font.pointSize: 22
-            text: root.currentReport.reportDate
+            text: root.currentReport
+                  && root.currentReport.reportDate ? root.currentReport.reportDate : ""
         }
 
         Label {
@@ -93,7 +95,8 @@ Rectangle {
             y: 24
             width: 307
             height: 46
-            text: root.currentReport.status
+            text: root.currentReport
+                  && root.currentReport.status ? root.currentReport.status : ""
             font.pointSize: 25
         }
     }
@@ -133,7 +136,8 @@ Rectangle {
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
             font.pointSize: 24
-            text: root.currentReport.reportNo
+            text: root.currentReport
+                  && root.currentReport.reportType ? root.currentReport.reportType : ""
         }
     }
 }

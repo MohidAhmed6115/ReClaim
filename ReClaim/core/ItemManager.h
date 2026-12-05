@@ -36,6 +36,11 @@ public:
         loadReport(catArr);
     }
 
+
+    bool hasCurrentReport() const {
+        return current != nullptr;
+    }
+
     void submitReport(Item item)
     {
         item.itemID = generateLastInternalID();
@@ -46,11 +51,6 @@ public:
         char currentDate[11];
         std::strftime(currentDate, sizeof(currentDate), "%Y-%m-%d", localTime);
         item.reportDate = currentDate;
-
-        if (auth.isUserLoggedIn())
-        {
-            item.reporterID = auth.getCurrentUserID();
-        }
 
         saveLastReportInternalID(item.itemID);
         saveReport(item);
@@ -95,7 +95,7 @@ public:
                 if (lostNode != nullptr)
                 {
 
-                    if (lostNode->data.reporterID == userID && foundNode != nullptr)
+                    if (lostNode->data.reporterID == userID)
                     {
                         DList.append(lostNode->data);
                     }

@@ -17,22 +17,22 @@
 #include "../core/ItemManager.h"
 #include "../core/Authentication.h"
 
-
-class ItemMnagerBridge: public QObject{
+class ItemMnagerBridge : public QObject
+{
     Q_OBJECT
 private:
     ItemManager itemManager;
     Item item;
-    Authentication auth;
+    AuthenticationBridge &loginBridge;
 
-    int currentUserID = auth.getCurrentUserID(); 
 public:
+    ItemMnagerBridge(AuthenticationBridge &bridge) : loginBridge(bridge) {}
 
-    ItemMnagerBridge() {}
+    Q_INVOKABLE QString reportFunc(QString itemName, int category, QString color, QString brand, QString model, QString location, QString incidenceDate, QString privateDescription, int reportType)
+    {
 
-    Q_INVOKABLE QString reportFunc(QString itemName, int category, QString color, QString brand, QString model, QString location, QString incidenceDate, QString privateDescription, int reportType) {
-        
-        if (itemName.isEmpty() || std::to_string(category).empty() || color.isEmpty() || brand.isEmpty() || model.isEmpty() || location.isEmpty() || privateDescription.isEmpty() || std::to_string(reportType).empty()) {
+        if (itemName.isEmpty() || std::to_string(category).empty() || color.isEmpty() || brand.isEmpty() || model.isEmpty() || location.isEmpty() || privateDescription.isEmpty() || std::to_string(reportType).empty())
+        {
             return "Field Can't be empty";
         }
 
@@ -46,16 +46,19 @@ public:
         item.category = static_cast<CategoryType>(category);
         item.reportType = static_cast<ReportType>(reportType);
 
-        
+        item.reporterID = loginBridge.getCurrentUserID();
         itemManager.submitReport(item);
         return "";
-
     }
 
-    Q_INVOKABLE QVariantMap myReportFunc() {
-        
-        itemManager.buildMyReports(currentUserID);
-        
+    Q_INVOKABLE QVariantMap myReportFunc()
+    {
+
+        itemManager.buildMyReports(loginBridge.getCurrentUserID());
+
+        if (!itemManager.hasCurrentReport())
+            return {};
+
         item = itemManager.getCurrentReport();
 
         QString itemName = QString::fromStdString(item.itemName);
@@ -69,16 +72,16 @@ public:
         {
         case Status::Active:
             status = "Active";
-        break;
+            break;
         case Status::Cancelled:
             status = "Cancelled";
-        break;
+            break;
         case Status::PendingReceipt:
             status = "Pending Receipt";
-        break;
+            break;
         case Status::Recovered:
             status = "Recovered";
-        break;
+            break;
         default:
             throw std::runtime_error("Invalid Status");
         }
@@ -87,7 +90,6 @@ public:
             {"itemName", itemName},
             {"reportType", reportType},
             {"reportDate", date},
-            {"status", status}
-        };
+            {"status", status}};
     }
 };

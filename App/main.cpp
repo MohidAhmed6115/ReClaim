@@ -21,7 +21,7 @@ int main(int argc, char *argv[])
 
     // Objects
     AuthenticationBridge auth;
-    ItemMnagerBridge itemManager;
+    ItemMnagerBridge itemManager(auth);
 
     QQmlApplicationEngine engine;
 
