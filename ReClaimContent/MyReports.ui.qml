@@ -43,7 +43,8 @@ Rectangle {
             width: 416
             height: 89
             font.pointSize: 25
-            text: root.currentReport.itemName
+            text: root.currentReport.itemName ? root.currentReport.itemName : qsTr(
+                                                    "No Reports Yet")
         }
 
         Label {

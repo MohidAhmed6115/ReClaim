@@ -61,12 +61,11 @@ public:
         QString itemName = QString::fromStdString(item.itemName);
         QString date = QString::fromStdString(item.reportDate);
         QString reportType;
-        Status statusEnum;
         QString status;
 
         item.reportType == ReportType::Found ? reportType = "Found" : reportType = "Lost";
 
-        switch (statusEnum)
+        switch (item.status)
         {
         case Status::Active:
             status = "Active";

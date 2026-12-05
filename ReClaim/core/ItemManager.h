@@ -20,7 +20,7 @@ class ItemManager
 private:
     Authentication auth;
     DoubleLinkedList<Item> DList;
-    DoubleNode<Item>* current;
+    DoubleNode<Item> *current;
 
     int lastInternalID;
 
@@ -70,66 +70,86 @@ public:
         }
     }
 
-    void buildMyReports(int userID) {
+    void buildMyReports(int userID)
+    {
 
-        for (int i = 0; i < 8 ; i++){
+        for (int i = 0; i < 8; i++)
+        {
 
-            const SingleNode<Item>* foundNode = catArr[i].foundItems.getHead();
-            const SingleNode<Item>* lostNode = catArr[i].lostItems.getHead();
+            const SingleNode<Item> *foundNode = catArr[i].foundItems.getHead();
+            const SingleNode<Item> *lostNode = catArr[i].lostItems.getHead();
 
-            while (foundNode!= nullptr || lostNode != nullptr) {
+            while (foundNode != nullptr || lostNode != nullptr)
+            {
 
-                if (foundNode->data.reporterID == userID && foundNode != nullptr) {
+                if (foundNode != nullptr)
+                {
 
-                    DList.append(foundNode->data);
+                    if (foundNode->data.reporterID == userID)
+                    {
+
+                        DList.append(foundNode->data);
+                    }
+                    foundNode = foundNode->next;
                 }
-                if(lostNode->data.reporterID == userID && foundNode != nullptr) {
-                    DList.append(lostNode->data);
+                if (lostNode != nullptr)
+                {
+
+                    if (lostNode->data.reporterID == userID && foundNode != nullptr)
+                    {
+                        DList.append(lostNode->data);
+                    }
+                    lostNode = lostNode->next;
                 }
 
-                foundNode = foundNode->next;
-                lostNode = lostNode->next;
             }
         }
 
         current = DList.getHead();
     }
 
-    Item getCurrentReport() const {
+    Item getCurrentReport() const
+    {
         return current->data;
     }
 
-    Item findReports(int itemID, CategoryType category, ReportType reportType) {
+    Item findReports(int itemID, CategoryType category, ReportType reportType)
+    {
 
-        for (int i = 0; i < 8 ; i++) {
+        for (int i = 0; i < 8; i++)
+        {
 
-            if (static_cast<int>(category) - 1 == i) {
+            if (static_cast<int>(category) - 1 == i)
+            {
 
-                const SingleNode<Item>* temp;
+                const SingleNode<Item> *temp;
 
-                if (reportType == ReportType::Found){
+                if (reportType == ReportType::Found)
+                {
                     temp = catArr[i].foundItems.getHead();
-                }else if (reportType == ReportType::Lost){
+                }
+                else if (reportType == ReportType::Lost)
+                {
                     temp = catArr[i].lostItems.getHead();
-                }else{
+                }
+                else
+                {
                     throw std::runtime_error("Wrong Report Type");
                 }
 
-                while (temp != nullptr) {
+                while (temp != nullptr)
+                {
 
-                    if (temp->data.itemID == itemID ) {
+                    if (temp->data.itemID == itemID)
+                    {
                         return temp->data;
-                    }   
+                    }
 
                     temp = temp->next;
-
                 }
 
                 throw std::runtime_error("Report Not Found");
             }
         }
-
-    } 
-
-
+    }
 };
