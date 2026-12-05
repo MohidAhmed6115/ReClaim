@@ -110,7 +110,14 @@ Window {
                 target: dashboardScreen.myReports
 
                 function onClicked() {
-                    stackView.push(myReportsPage);
+                    const firstReport = {
+                        itemName: "Student ID card",
+                        reportType: "Found",
+                        reportDate: "05 Dec 2026",
+                        status: "Pending receipt"
+                    }
+
+                    stackView.push(myReportsPage, { currentReport: firstReport })
                 }
             }
 
@@ -145,7 +152,13 @@ Window {
                     var description = lostScreen.description.text;
                     var incidentDate = lostScreen.incidentDate.text;
 
-                    itemManager.reportFunc(itemName,category,itemColor,brand,model,location,incidentDate,description,1);
+                    var result = itemManager.reportFunc(itemName,category,itemColor,brand,model,location,incidentDate,description,1);
+
+                    if(result === ""){
+                        stackView.pop();
+                    }else {
+                        lostScreen.error.text = result;
+                    }
 
                 }
 
@@ -183,7 +196,13 @@ Window {
                     var description = foundScreen.description.text;
                     var incidentDate = foundScreen.incidentDate.text;
 
-                    itemManager.reportFunc(itemName,category,itemColor,brand,model,location,incidentDate,description,2);
+                    var result = itemManager.reportFunc(itemName,category,itemColor,brand,model,location,incidentDate,description,2);
+
+                    if(result === ""){
+                        stackView.pop();
+                    }else {
+                        foundScreen.error.text = result;
+                    }
 
                 }
 
@@ -206,6 +225,10 @@ Window {
                 function onClicked() {
                     stackView.pop();
                 }
+            }
+
+            Connections {
+
             }
         }
     }

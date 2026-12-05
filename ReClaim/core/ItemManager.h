@@ -6,6 +6,8 @@
 #include "../util/FileManager.h"
 #include "Authentication.h"
 
+
+
 class ItemManager {
 private:
     Category catArr[8];
@@ -23,38 +25,27 @@ public:
         loadReport();
     }
 
+    void submitReport(Item item) {
+    item.itemID = generateLastInternalID();
 
-    void findReport() {
-        
+    std::time_t now = std::time(nullptr);
+    std::tm* localTime = std::localtime(&now);
+
+    char currentDate[11];
+    std::strftime(currentDate, sizeof(currentDate), "%Y-%m-%d", localTime);
+    item.reportDate = currentDate;
+
+    if (auth.isUserLoggedIn()) {
+        item.reporterID = auth.getCurrentUserID();
     }
-    
-    void removeReport() {
-        
-    }
 
-    void submitReport(Item item){
-
-        item.itemID = lastInternalID;
-
-        std::time_t now = std::time(nullptr);
-
-        std::tm* localTime = std::localtime(&now);
-
-        char currentDate[11];
+    saveLastReportInternalID(item.itemID);
+    saveReport(item);
 
 
-        std::strftime(currentDate, sizeof(currentDate), "%Y-%m-%d", localTime);
+    if ()
 
-        item.reportDate = currentDate;
-
-        if (auth.isUserLoggedIn())
-            item.reporterID = auth.getCurrentUserID();
-
-        saveLastReportInternalID(generateLastInternalID());
-
-        saveReport(item);
-
-    }
+}
     
 
 };

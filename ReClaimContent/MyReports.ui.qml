@@ -13,7 +13,11 @@ Rectangle {
     id: root
     width: 1920
     height: 1080
+    property alias previous: previous
+    property alias nextButton: nextButon
     property alias backButton: backButton
+
+    property var currentReport
 
     RoundButton {
         id: backButton
@@ -22,5 +26,113 @@ Rectangle {
         width: 206
         height: 76
         text: "<- BACK"
+    }
+
+    Rectangle {
+        id: rectangle
+        x: 528
+        y: 346
+        width: 792
+        height: 274
+        color: "#efbcbc"
+
+        Label {
+            id: itemName
+            x: 16
+            y: 24
+            width: 416
+            height: 89
+            font.pointSize: 25
+            text: root.currentReport.itemName
+        }
+
+        Label {
+            id: label1
+            x: 16
+            y: 136
+            width: 213
+            height: 47
+            text: qsTr("REPORT TYPE")
+            font.pointSize: 25
+        }
+
+        Label {
+            id: reportType
+            x: 16
+            y: 189
+            width: 323
+            height: 37
+            font.pointSize: 22
+            text: root.currentReport.reportType
+        }
+
+        Label {
+            id: label3
+            x: 464
+            y: 136
+            width: 213
+            height: 47
+            text: qsTr("Submitted")
+            font.pointSize: 25
+        }
+
+        Label {
+            id: reportDate
+            x: 464
+            y: 189
+            width: 312
+            height: 39
+            font.pointSize: 22
+            text: root.currentReport.reportDate
+        }
+
+        Label {
+            id: status
+            x: 464
+            y: 24
+            width: 307
+            height: 46
+            text: root.currentReport.status
+            font.pointSize: 25
+        }
+    }
+
+    Rectangle {
+        id: rectangle1
+        x: 528
+        y: 652
+        width: 792
+        height: 74
+        color: "#ffffff"
+
+        Button {
+            id: previous
+            x: 16
+            y: 8
+            width: 153
+            height: 58
+            text: qsTr("Previous")
+        }
+
+        Button {
+            id: nextButton
+            x: 596
+            y: 8
+            width: 153
+            height: 58
+            text: qsTr("Next")
+        }
+
+        Label {
+            id: reportNo
+            x: 237
+            y: 8
+            width: 303
+            height: 58
+            horizontalAlignment: Text.AlignHCenter
+            verticalAlignment: Text.AlignVCenter
+            font.pointSize: 24
+            text: root.currentReport.reportNo
+        }
     }
 }

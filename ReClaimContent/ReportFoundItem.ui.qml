@@ -13,6 +13,7 @@ Rectangle {
     id: root
     width: 1920
     height: 1080
+    property alias error: error
     property alias submitButton: submitButton
     property alias incidentDate: incidentDate
     property alias description: description
@@ -125,7 +126,7 @@ Rectangle {
     Button {
         id: submitButton
         x: 671
-        y: 864
+        y: 917
         width: 200
         height: 58
         text: qsTr("Submit")
@@ -138,5 +139,14 @@ Rectangle {
         width: 464
         height: 58
         placeholderText: qsTr("Incidence Date (YYYY-MM-DD)")
+    }
+
+    Label {
+        id: error
+        x: 556
+        y: 866
+        width: 464
+        height: 27
+        text: qsTr("")
     }
 }
