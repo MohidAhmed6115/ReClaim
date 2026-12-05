@@ -221,8 +221,21 @@ Window {
                 }
             }
 
-            Connections {
 
+            Connections {
+                target: myReportsScreen.nextButton
+
+                function onClicked() {
+                    myReportsScreen.currentReport = itemManager.nextReport()
+                }
+            }
+
+            Connections {
+                target: myReportsScreen.previousButton
+
+                function onClicked() {
+                    myReportsScreen.currentReport = itemManager.prevReport()
+                }
             }
         }
     }

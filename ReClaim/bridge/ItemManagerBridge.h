@@ -22,40 +22,59 @@ class ItemMnagerBridge : public QObject
     Q_OBJECT
 private:
     ItemManager itemManager;
-    Item item;
+    Item item{};
     AuthenticationBridge &loginBridge;
 
 public:
     ItemMnagerBridge(AuthenticationBridge &bridge) : loginBridge(bridge) {}
 
-    Q_INVOKABLE QString reportFunc(QString itemName, int category, QString color, QString brand, QString model, QString location, QString incidenceDate, QString privateDescription, int reportType)
+    Q_INVOKABLE QString reportFunc(
+        QString itemName, int category, QString color, QString brand,
+        QString model, QString location, QString incidenceDate,
+        QString privateDescription, int reportType)
     {
-
-        if (itemName.isEmpty() || std::to_string(category).empty() || color.isEmpty() || brand.isEmpty() || model.isEmpty() || location.isEmpty() || privateDescription.isEmpty() || std::to_string(reportType).empty())
+        if (itemName.isEmpty() || color.isEmpty() || location.isEmpty() || incidenceDate.isEmpty() || privateDescription.isEmpty())
         {
-            return "Field Can't be empty";
+            return "Required fields can't be empty";
         }
 
-        item.itemName = itemName.toStdString();
-        item.color = color.toStdString();
-        item.brand = brand.toStdString();
-        item.model = model.toStdString();
-        item.location = location.toStdString();
-        item.incidentDate = incidenceDate.toStdString();
-        item.privateDescription = privateDescription.toStdString();
-        item.category = static_cast<CategoryType>(category);
-        item.reportType = static_cast<ReportType>(reportType);
+        if (category < 1 || category > 8)
+        {
+            return "Select a valid category";
+        }
 
-        item.reporterID = loginBridge.getCurrentUserID();
-        itemManager.submitReport(item);
+        if (reportType != 1 && reportType != 2)
+        {
+            return "Invalid report type";
+        }
+
+        Item report{};
+        report.itemName = itemName.toStdString();
+        report.color = color.toStdString();
+        report.brand = brand.toStdString();
+        report.model = model.toStdString();
+        report.location = location.toStdString();
+        report.incidentDate = incidenceDate.toStdString();
+        report.privateDescription = privateDescription.toStdString();
+        report.category = static_cast<CategoryType>(category);
+        report.reportType = static_cast<ReportType>(reportType);
+        report.reporterID = loginBridge.getCurrentUserID();
+
+        if (report.reportType == ReportType::Found)
+        {
+            report.status = Status::PendingReceipt;
+        }
+        else
+        {
+            report.status = Status::Active;
+        }
+
+        itemManager.submitReport(report);
         return "";
     }
 
-    Q_INVOKABLE QVariantMap myReportFunc()
+    Q_INVOKABLE QVariantMap currentReportMap()
     {
-
-        itemManager.buildMyReports(loginBridge.getCurrentUserID());
-
         if (!itemManager.hasCurrentReport())
             return {};
 
@@ -83,7 +102,8 @@ public:
             status = "Recovered";
             break;
         default:
-            throw std::runtime_error("Invalid Status");
+            status = "Unkown";
+            break;
         }
 
         return {
@@ -91,5 +111,24 @@ public:
             {"reportType", reportType},
             {"reportDate", date},
             {"status", status}};
+    }
+
+    Q_INVOKABLE QVariantMap myReportFunc()
+    {
+
+        itemManager.buildMyReports(loginBridge.getCurrentUserID());
+        return currentReportMap();
+    }
+
+    Q_INVOKABLE QVariantMap nextReport()
+    {
+        itemManager.next();
+        return currentReportMap();
+    }
+
+    Q_INVOKABLE QVariantMap prevReport()
+    {
+        itemManager.prev();
+        return currentReportMap();
     }
 };

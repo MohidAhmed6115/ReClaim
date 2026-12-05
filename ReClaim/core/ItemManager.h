@@ -36,8 +36,8 @@ public:
         loadReport(catArr);
     }
 
-
-    bool hasCurrentReport() const {
+    bool hasCurrentReport() const
+    {
         return current != nullptr;
     }
 
@@ -53,7 +53,6 @@ public:
         item.reportDate = currentDate;
 
         saveLastReportInternalID(item.itemID);
-        saveReport(item);
 
         const int categoryNumber = static_cast<int>(item.category);
 
@@ -63,11 +62,14 @@ public:
         if (item.reportType == ReportType::Found)
         {
             catArr[categoryNumber - 1].foundItems.append(item);
+            item.status = Status::PendingReceipt;
         }
-        else if (item.reportType == ReportType::Lost)
+        else
         {
             catArr[categoryNumber - 1].foundItems.append(item);
+            item.status = Status::Active;
         }
+        saveReport(item);
     }
 
     void buildMyReports(int userID)
@@ -101,7 +103,6 @@ public:
                     }
                     lostNode = lostNode->next;
                 }
-
             }
         }
 
@@ -111,6 +112,22 @@ public:
     Item getCurrentReport() const
     {
         return current->data;
+    }
+
+    void next()
+    {
+        if (current != nullptr && current->next != nullptr)
+        {
+            current = current->next;
+        }
+    }
+
+    void prev()
+    {
+        if (current != nullptr && current->prev != nullptr)
+        {
+            current = current->prev;
+        }
     }
 
     Item findReports(int itemID, CategoryType category, ReportType reportType)

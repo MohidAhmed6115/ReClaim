@@ -13,11 +13,10 @@ Rectangle {
     id: root
     width: 1920
     height: 1080
+    property var currentReport: null
     property alias previousButton: previousButton
     property alias nextButton: nextButton
     property alias backButton: backButton
-
-    property var currentReport
 
     RoundButton {
         id: backButton
@@ -29,7 +28,7 @@ Rectangle {
     }
 
     Rectangle {
-        id: rectangle
+        id: currentReport
         x: 528
         y: 346
         width: 792
