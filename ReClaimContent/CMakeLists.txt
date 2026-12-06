@@ -17,6 +17,7 @@ qt6_add_qml_module(ReClaimContent
         "ReportFoundItem.ui.qml"
         "ReportLostItem.qml"
         "Screen01.ui.qml"
+        "Department.ui.qml"
 )
 
 

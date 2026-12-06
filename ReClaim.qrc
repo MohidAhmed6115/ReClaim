@@ -1,5 +1,6 @@
 <RCC>
     <qresource>
+        <file>.vscode/c_cpp_properties.json</file>
         <file>qtquickcontrols2.conf</file>
         <file>ReClaim.qmlproject</file>
         <file>ReClaim/Constants.qml</file>
@@ -8,6 +9,7 @@
         <file>ReClaim/qmldir</file>
         <file>ReClaimContent/App.qml</file>
         <file>ReClaimContent/Dashboard.ui.qml</file>
+        <file>ReClaimContent/Department.ui.qml</file>
         <file>ReClaimContent/Login.ui.qml</file>
         <file>ReClaimContent/MyReports.ui.qml</file>
         <file>ReClaimContent/Register.ui.qml</file>

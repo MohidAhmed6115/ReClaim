@@ -135,5 +135,7 @@ public:
     Q_INVOKABLE void clearMyReport(){
         itemManager.clearMyReports();
     }
+    
+    Q_INVOKABLE
 
 };

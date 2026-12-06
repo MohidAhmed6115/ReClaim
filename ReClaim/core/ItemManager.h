@@ -130,6 +130,7 @@ public:
         {
             current = current->next;
         }
+        return;
     }
 
     void prev()
