@@ -34,7 +34,6 @@ public:
 
         head = tail = nullptr;
         size = 0;
-
     }
 
     DoubleNode<T>* getHead () const {
