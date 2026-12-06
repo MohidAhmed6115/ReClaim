@@ -86,6 +86,7 @@ Window {
 
                 function onClicked() {
                     auth.logoutFunc();
+                    itemManager.clearMyReport();
                     stackView.push(loginScreen);
                 }
             }

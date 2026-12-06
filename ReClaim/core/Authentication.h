@@ -5,16 +5,21 @@
 #include <stdexcept>
 #include <cstdint>
 
+// Model Imports
 #include "../models/User.h"
 #include "../models/RegNoIndex.h"
 
+// Utility Imports
 #include "../util/password.h"
 #include "../util/FileManager.h"
 
+// Structures Imports
 #include "../structures/DynamicArray.h"
 
+// Algorithms Imports
 #include "../algorithms/BinarySearch.h"
 #include "../algorithms/SelectionSort.h"
+
 
 class WeakPassword: public std::runtime_error {
 public:

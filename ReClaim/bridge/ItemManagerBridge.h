@@ -131,4 +131,9 @@ public:
         itemManager.prev();
         return currentReportMap();
     }
+
+    Q_INVOKABLE void clearMyReport(){
+        itemManager.clearMyReports();
+    }
+
 };

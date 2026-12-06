@@ -41,8 +41,16 @@ public:
         return current != nullptr;
     }
 
+    void setCurrent()  {
+        current = nullptr;
+        DList.clear();
+    }
+
     void submitReport(Item item)
     {
+
+        
+
         item.itemID = generateLastInternalID();
 
         std::time_t now = std::time(nullptr);
@@ -66,7 +74,7 @@ public:
         }
         else
         {
-            catArr[categoryNumber - 1].foundItems.append(item);
+            catArr[categoryNumber - 1].lostItems.append(item);
             item.status = Status::Active;
         }
         saveReport(item);
@@ -74,6 +82,8 @@ public:
 
     void buildMyReports(int userID)
     {
+
+        clearMyReports();
 
         for (int i = 0; i < 8; i++)
         {
@@ -169,4 +179,10 @@ public:
             }
         }
     }
+
+    void clearMyReports() {
+        current = nullptr;
+        DList.clear();
+    }
+
 };

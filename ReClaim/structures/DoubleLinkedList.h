@@ -20,6 +20,23 @@ public:
     
     DoubleLinkedList() : head(nullptr), tail(nullptr), size(0) {}
 
+    ~DoubleLinkedList() {
+		clear();
+	}
+
+    void clear () {
+        DoubleNode<T> *currentNode = head;
+		while( currentNode != nullptr) {
+			DoubleNode<T> *del = currentNode;
+			currentNode = currentNode->next;
+			delete del;
+		}
+
+        head = tail = nullptr;
+        size = 0;
+
+    }
+
     DoubleNode<T>* getHead () const {
         return head;
     }
