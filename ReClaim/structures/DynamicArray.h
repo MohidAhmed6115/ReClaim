@@ -9,19 +9,7 @@ private:
     int capacity;
     T* arr;
 
-    void resize() {
-        int newCapacity = capacity * 2;
-        T* newArr = new T[newCapacity];
-
-        for (int i = 0; i < size; i++) {
-            newArr[i] = arr[i];
-        }
-
-        delete[] arr;
-
-        arr = newArr;
-        capacity = newCapacity;
-    }
+    void resize();
 
 public:
 
@@ -39,34 +27,14 @@ public:
     DynamicArray& operator=(const DynamicArray&) = delete;
 
     // Append an element
-    void append(const T& data) {
-        if (size == capacity)
-            resize();
+    void append(const T& data);
 
-        arr[size] = data;
-        size++;
-    }
-
-    T& operator[](int index) {
-        if (index < 0 || index >= size)
-            throw std::out_of_range("Invalid array index");
-        
-        return arr[index];
-    }
+    T& operator[](int index);
 
     // Read-only subscript operator
-    const T& operator[](int index) const {
-        if (index < 0 || index >= size)
-            throw std::out_of_range("Invalid array index");
+    const T& operator[](int index) const;
 
-        return arr[index];
-    }
+    int getSize() const;
 
-    int getSize() const {
-        return size;
-    }
-
-    int getCapacity() const {
-        return capacity;
-    }
+    int getCapacity() const;
 };

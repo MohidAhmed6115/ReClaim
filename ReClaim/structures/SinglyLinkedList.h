@@ -21,39 +21,11 @@ private:
 public:
     SingleLinkedList() : size(0), head(nullptr), tail(nullptr) {}
 
-    const SingleNode<T>* getHead() const {
-        return head;
-    }
+    const SingleNode<T> *getHead() const;
 
-    SingleNode<T>* getHead(){
-        return head;
-    }
+    SingleNode<T> *getHead();
 
-    bool isEmpty()
-    {
-        return head == nullptr;
-    }
+    bool isEmpty();
 
-    void append(T data)
-    {
-        // Insert At End function
-
-        SingleNode<T> *newSingleNode = new SingleNode<T>(data);
-
-        if (head == nullptr)
-        {
-            head = newSingleNode;
-            size++;
-            return;
-        }
-
-        SingleNode<T> *currentSingleNode = head;
-        while (currentSingleNode->next != NULL)
-        {
-            currentSingleNode = currentSingleNode->next;
-        }
-
-        currentSingleNode->next = newSingleNode;
-        size++;
-    }
+    void append(T data);
 };

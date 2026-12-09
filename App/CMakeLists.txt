@@ -3,17 +3,25 @@ target_sources(${CMAKE_PROJECT_NAME} PUBLIC
 
     # Core
     "../ReClaim/core/Authentication.h"
+    "../ReClaim/core/Authentication.c++"
     "../ReClaim/core/ItemManager.h"
+    "../ReClaim/core/ItemManager.c++"
 
     # Models
     "../ReClaim/models/User.h"
+    "../ReClaim/models/User.c++"
     "../ReClaim/models/RegNoIndex.h"
+    "../ReClaim/models/RegNoIndex.c++"
     "../ReClaim/models/Item.h"
+    "../ReClaim/models/Item.c++"
     "../ReClaim/models/Category.h"
+    "../ReClaim/models/Category.c++"
 
     # Data Structures
     "../ReClaim/structures/DynamicArray.h"
+    "../ReClaim/structures/DynamicArray.c++"
     "../ReClaim/structures/SinglyLinkedList.h"
+    "../ReClaim/structures/SinglyLinkedList.c++"
 
     # Algorithms
     "../ReClaim/algorithms/BinarySearch.c++"
@@ -29,7 +37,9 @@ target_sources(${CMAKE_PROJECT_NAME} PUBLIC
 
     # Bridge
     "../ReClaim/bridge/AuthenticationBridge.h"
+    "../ReClaim/bridge/AuthenticationBridge.c++"
     "../ReClaim/bridge/ItemManagerBridge.h"
+    "../ReClaim/bridge/ItemManagerBridge.c++"
     
 
 
