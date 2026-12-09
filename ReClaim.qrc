@@ -12,6 +12,7 @@
         <file>ReClaimContent/Department.ui.qml</file>
         <file>ReClaimContent/Login.ui.qml</file>
         <file>ReClaimContent/MyReports.ui.qml</file>
+        <file>ReClaimContent/PendingReceipt.ui.qml</file>
         <file>ReClaimContent/Register.ui.qml</file>
         <file>ReClaimContent/ReportFoundItem.ui.qml</file>
         <file>ReClaimContent/ReportLostItem.qml</file>

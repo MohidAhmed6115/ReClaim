@@ -41,15 +41,14 @@ public:
         return current != nullptr;
     }
 
-    void setCurrent()  {
+    void setCurrent()
+    {
         current = nullptr;
         DList.clear();
     }
 
     void submitReport(Item item)
     {
-
-        
 
         item.itemID = generateLastInternalID();
 
@@ -170,6 +169,7 @@ public:
 
                     if (temp->data.itemID == itemID)
                     {
+
                         return temp->data;
                     }
 
@@ -181,7 +181,36 @@ public:
         }
     }
 
-    void clearMyReports() {
+    void changeStatus(int itemID, CategoryType category, Status status)
+    {
+
+        for (int i = 0; i < 8; i++)
+        {
+
+            if (static_cast<int>(category) - 1 == i)
+            {
+
+                SingleNode<Item> *temp = catArr[i].foundItems.getHead();
+
+                while (temp != nullptr)
+                {
+
+                    if (temp->data.itemID == itemID)
+                    {
+                        temp->data.status = status;
+                        changeReportStatus(itemID, static_cast<int>(status));
+                    }
+
+                    temp = temp->next;
+                }
+
+                throw std::runtime_error("Report Not Found");
+            }
+        }
+    }
+
+    void clearMyReports()
+    {
         current = nullptr;
         DList.clear();
     }

@@ -3,40 +3,60 @@ import QtQuick.Controls
 import ReClaim
 
 Window {
+    id: app
+
     width: 1920
     height: 1080
     visible: true
     title: "ReClaim"
+
+    function signIn(screen) {
+        const regNo = Number(screen.regNo.text)
+
+        if (!auth.loginFunc(regNo, screen.password.text)) {
+            screen.error.text = qsTr("Invalid registration number or password.")
+            return
+        }
+
+        if (auth.isDepartment()) {
+            stackView.replace(departmentPage)
+        } else {
+            stackView.replace(dashboardPage)
+        }
+    }
+
+    function signOut() {
+        auth.logoutFunc()
+        itemManager.clearMyReport()
+        stackView.replace(loginPage)
+    }
+
     StackView {
         id: stackView
         anchors.fill: parent
+        initialItem: loginPage
+    }
 
-        initialItem: Login {
+    Component {
+        id: loginPage
+
+        Login {
             id: loginScreen
-        }
-    }
 
-    Connections {
-        target: loginScreen.registerButton
+            Connections {
+                target: loginScreen.registerButton
 
-        function onClicked() {
-            stackView.push(registerPage)
-        }
-    }
+                function onClicked() {
+                    stackView.push(registerPage)
+                }
+            }
 
-    Connections {
-        target: loginScreen.dashboardButton
+            Connections {
+                target: loginScreen.dashboardButton
 
-        function onClicked() {
-            var regNo = Number(loginScreen.regNo.text);
-            var password = loginScreen.password.text;
-
-            var result = auth.loginFunc(regNo,password)
-
-            if (result){
-                stackView.replace(dashboardPage);
-            } else {
-                loginScreen.error.text = "Invalid Credentials";
+                function onClicked() {
+                    app.signIn(loginScreen)
+                }
             }
         }
     }
@@ -59,16 +79,15 @@ Window {
                 target: registerScreen.signUpButton
 
                 function onClicked() {
-                    var regNo = Number(registerScreen.regNo.text)
-                    var name = registerScreen.fullName.text
-                    var password = registerScreen.password.text
+                    const regNo = Number(registerScreen.regNo.text)
+                    const name = registerScreen.fullName.text
+                    const password = registerScreen.password.text
+                    const result = auth.registrationFunc(regNo, name, password)
 
-                    var result = auth.registrationFunc(regNo, name, password)
-
-                    if (result === ""){
-                        stackView.pop();
+                    if (result === "") {
+                        stackView.pop()
                     } else {
-                        registerScreen.error.text = result;
+                        registerScreen.error.text = result
                     }
                 }
             }
@@ -85,9 +104,7 @@ Window {
                 target: dashboardScreen.logoutButton
 
                 function onClicked() {
-                    auth.logoutFunc();
-                    itemManager.clearMyReport();
-                    stackView.push(loginScreen);
+                    app.signOut()
                 }
             }
 
@@ -103,7 +120,7 @@ Window {
                 target: dashboardScreen.lostItemReport
 
                 function onClicked() {
-                    stackView.push(lostItemPage);
+                    stackView.push(lostItemPage)
                 }
             }
 
@@ -111,11 +128,10 @@ Window {
                 target: dashboardScreen.myReports
 
                 function onClicked() {
-                    const firstReport = itemManager.myReportFunc();
-                    stackView.push(myReportsPage, { currentReport: firstReport });
+                    const firstReport = itemManager.myReportFunc()
+                    stackView.push(myReportsPage, { currentReport: firstReport })
                 }
             }
-
         }
     }
 
@@ -123,43 +139,39 @@ Window {
         id: lostItemPage
 
         ReportLostItem {
-            id:lostScreen
+            id: lostScreen
 
             Connections {
-
-                target: lostScreen.backButton;
+                target: lostScreen.backButton
 
                 function onClicked() {
-                    stackView.pop();
+                    stackView.pop()
                 }
             }
 
             Connections {
-                target: lostScreen.submitButton;
+                target: lostScreen.submitButton
 
                 function onClicked() {
-                    var itemName = lostScreen.itemName.text;
-                    var itemColor = lostScreen.itemColor.text;
-                    var location = lostScreen.location.text;
-                    var category = lostScreen.categoryType.currentValue;
-                    var brand = lostScreen.brand.text;
-                    var model = lostScreen.model.text;
-                    var description = lostScreen.description.text;
-                    var incidentDate = lostScreen.incidentDate.text;
+                    const result = itemManager.reportFunc(
+                        lostScreen.itemName.text,
+                        lostScreen.categoryType.currentValue,
+                        lostScreen.itemColor.text,
+                        lostScreen.brand.text,
+                        lostScreen.model.text,
+                        lostScreen.location.text,
+                        lostScreen.incidentDate.text,
+                        lostScreen.description.text,
+                        1
+                    )
 
-                    var result = itemManager.reportFunc(itemName,category,itemColor,brand,model,location,incidentDate,description,1);
-
-                    if(result === ""){
-                        stackView.pop();
-                    }else {
-                        lostScreen.error.text = result;
+                    if (result === "") {
+                        stackView.pop()
+                    } else {
+                        lostScreen.error.text = result
                     }
-
                 }
-
-
             }
-
         }
     }
 
@@ -167,43 +179,39 @@ Window {
         id: foundItemPage
 
         ReportFoundItem {
-            id:foundScreen
+            id: foundScreen
 
             Connections {
-
-                target: foundScreen.backButton;
+                target: foundScreen.backButton
 
                 function onClicked() {
-                    stackView.pop();
+                    stackView.pop()
                 }
             }
 
             Connections {
-                target: foundScreen.submitButton;
+                target: foundScreen.submitButton
 
                 function onClicked() {
-                    var itemName = foundScreen.itemName.text;
-                    var itemColor = foundScreen.itemColor.text;
-                    var location = foundScreen.location.text;
-                    var category = foundScreen.categoryType.currentValue;
-                    var brand = foundScreen.brand.text;
-                    var model = foundScreen.model.text;
-                    var description = foundScreen.description.text;
-                    var incidentDate = foundScreen.incidentDate.text;
+                    const result = itemManager.reportFunc(
+                        foundScreen.itemName.text,
+                        foundScreen.categoryType.currentValue,
+                        foundScreen.itemColor.text,
+                        foundScreen.brand.text,
+                        foundScreen.model.text,
+                        foundScreen.location.text,
+                        foundScreen.incidentDate.text,
+                        foundScreen.description.text,
+                        2
+                    )
 
-                    var result = itemManager.reportFunc(itemName,category,itemColor,brand,model,location,incidentDate,description,2);
-
-                    if(result === ""){
-                        stackView.pop();
-                    }else {
-                        foundScreen.error.text = result;
+                    if (result === "") {
+                        stackView.pop()
+                    } else {
+                        foundScreen.error.text = result
                     }
-
                 }
-
-
             }
-
         }
     }
 
@@ -214,14 +222,12 @@ Window {
             id: myReportsScreen
 
             Connections {
-
-                target: myReportsScreen.backButton;
+                target: myReportsScreen.backButton
 
                 function onClicked() {
-                    stackView.pop();
+                    stackView.pop()
                 }
             }
-
 
             Connections {
                 target: myReportsScreen.nextButton
@@ -236,6 +242,50 @@ Window {
 
                 function onClicked() {
                     myReportsScreen.currentReport = itemManager.prevReport()
+                }
+            }
+        }
+    }
+
+    Component {
+        id: departmentPage
+
+        Department {
+            // logoutButton.onClicked: app.signOut()
+
+            pendingReceipt.onClicked: stackView.push(pendingReceiptsPage, {
+                pendingReports: itemManager.pendingReceipts()
+            })
+        }
+    }
+
+    Component {
+        id: pendingReceiptsPage
+
+        PendingReceipt {
+            id: receiptScreen
+
+            backButton.onClicked: stackView.pop();
+
+            cancelButton.onClicked: receiptScreen.popup.visible = false;
+
+            MouseArea {
+                id: receiptClickArea
+
+                parent:receiptScreen.receiptList
+                anchors.fill:parent
+                z: 1
+                acceptedButtons: Qt.RightButton
+                onClicked: function(mouse) {
+                    const list = receiptScreen.receiptList
+                    const point = receiptClickArea.mapToItem(list.contentItem,mouse.x,mouse.y)
+                    const rowIndex = list.indexAt(point.x,point.y)
+
+                    if (rowIndex < 0)
+                        return
+
+                    receiptScreen.selectedReport = receiptScreen.pendingReports[rowIndex] ;
+                    receiptScreen.popup.visible = true;
                 }
             }
         }

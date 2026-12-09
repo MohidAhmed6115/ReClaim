@@ -3,10 +3,20 @@
 #include <stdexcept>
 #include <sstream>
 #include <iostream>
+#include <filesystem>
+
+// Header File Import
 #include "FileManager.h"
+
+// Model Imoprts
 #include "./models/Item.h"
-#include "../structures/SinglyLinkedList.h"
 #include "../models/Category.h"
+
+// Structure Imports
+#include "../structures/SinglyLinkedList.h"
+
+// Core Imports
+#include "../core/ItemManager.h"
 
 /*
 ==========================================================================
@@ -20,47 +30,47 @@ void saveUser(int internalID, int regNo, std::string name, std::string passwordH
 {
     // For Saving users to the txt file
     std::ofstream outFile("../ReClaim/data/Users.txt", std::ios::app);
-    
+
     if (!outFile.is_open())
     {
         throw std::runtime_error("Error Opening File");
     }
-    
+
     outFile << internalID << "|"
-    << regNo << "|"
-    << name << "|"
-    << passwordHash << "|"
-    << salt << "|"
-    << static_cast<int>(role) << "\n";
-    
+            << regNo << "|"
+            << name << "|"
+            << passwordHash << "|"
+            << salt << "|"
+            << static_cast<int>(role) << "\n";
+
     outFile.close();
 }
 
 void loadUsers(DynamicArray<User> &arrUser)
 {
     // For Loading users from the txt file
-    
+
     std::ifstream inFile("../ReClaim/data/Users.txt");
-    
+
     std::string line;
-    
+
     while (std::getline(inFile, line))
     {
         std::stringstream ss(line);
         std::string internalID, name, passwordHash, regNo, role, salt;
-        
+
         std::getline(ss, internalID, '|');
         std::getline(ss, regNo, '|');
         std::getline(ss, name, '|');
         std::getline(ss, passwordHash, '|');
         std::getline(ss, salt, '|');
         std::getline(ss, role, '|');
-        
+
         User currentUser;
-        
+
         if (!internalID.empty() && !name.empty() && !passwordHash.empty() && !regNo.empty() && !role.empty() && !salt.empty())
         {
-            
+
             currentUser.internalID = std::stoi(internalID);
             currentUser.name = name;
             currentUser.passwordHash = passwordHash;
@@ -72,10 +82,10 @@ void loadUsers(DynamicArray<User> &arrUser)
         {
             throw std::runtime_error("Problem with the data");
         }
-        
+
         arrUser.append(currentUser);
     }
-    
+
     inFile.close();
 }
 
@@ -90,15 +100,14 @@ void loadUsers(DynamicArray<User> &arrUser)
 // Saving last report Internal ID
 void saveLastReportInternalID(int lastID)
 {
-    
 
     std::fstream file("../ReClaim/data/metadata.txt");
-    
+
     if (!file.is_open())
-    throw std::runtime_error("Error Opening the file");
+        throw std::runtime_error("Error Opening the file");
 
     int userID = loadLastUserInternalID();
-    
+
     file << "userInternalID=" << userID;
     file << "\nreportInternalID=" << lastID;
 }
@@ -106,11 +115,11 @@ void saveLastReportInternalID(int lastID)
 // Loading last report Internal ID
 int loadLastReportInternalID()
 {
-    
+
     std::ifstream inFile("../ReClaim/data/metadata.txt");
-    
+
     std::string line;
-    
+
     while (std::getline(inFile, line))
     {
         std::stringstream ss(line);
@@ -118,11 +127,11 @@ int loadLastReportInternalID()
         std::string txt = "reportInternalID";
         std::string txtID;
         std::getline(ss, txtID, '=');
-        
+
         if (txtID == txt)
         {
             std::getline(ss, internalID, '=');
-            
+
             return std::stoi(internalID);
         }
     }
@@ -142,7 +151,7 @@ void saveLastUserInternalID(int lastID)
     int reportID = loadLastReportInternalID();
 
     file << "userInternalID=" << lastID;
-    file << "\nreportInternalID="<< reportID;
+    file << "\nreportInternalID=" << reportID;
 }
 
 // Loading last User Internal ID
@@ -150,7 +159,7 @@ int loadLastUserInternalID()
 {
     // getting last id from the txt file
     std::ifstream inFile("../ReClaim/data/metadata.txt");
-    
+
     std::string line;
 
     while (std::getline(inFile, line))
@@ -160,17 +169,16 @@ int loadLastUserInternalID()
         std::string txt = "userInternalID";
         std::string txtID;
         std::getline(ss, txtID, '=');
-        
+
         if (txtID == txt)
         {
             std::getline(ss, internalID, '=');
-            
+
             return std::stoi(internalID);
         }
     }
 
     return 0;
-
 }
 
 /*
@@ -181,44 +189,45 @@ int loadLastUserInternalID()
 ==========================================================================
 */
 
-void saveReport(Item item){
+void saveReport(Item item)
+{
 
     std::ofstream outFile("../ReClaim/data/Reports.txt", std::ios::app);
 
     if (!outFile.is_open())
         throw std::runtime_error("Error Opening File");
 
-    outFile <<  item.itemID                         <<  '|'
-            <<  item.itemName                       <<  '|'
-            <<  item.color                          <<  '|'
-            <<  item.location                       <<  '|'
-            <<  static_cast<int>(item.category)     <<  '|'
-            <<  item.brand                          <<  '|'
-            <<  item.model                          <<  '|'
-            <<  item.privateDescription             <<  '|'
-            <<  item.reporterID                     <<  '|'
-            <<  item.reportDate                     <<  '|'
-            <<  item.incidentDate                   <<  '|'
-            <<  static_cast<int>(item.reportType)   <<  '|'
-            <<  static_cast<int>(item.status)       <<  '\n';
-
+    outFile << item.itemID << '|'
+            << item.itemName << '|'
+            << item.color << '|'
+            << item.location << '|'
+            << static_cast<int>(item.category) << '|'
+            << item.brand << '|'
+            << item.model << '|'
+            << item.privateDescription << '|'
+            << item.reporterID << '|'
+            << item.reportDate << '|'
+            << item.incidentDate << '|'
+            << static_cast<int>(item.reportType) << '|'
+            << static_cast<int>(item.status) << '\n';
 }
 
-void loadReport(Category (&categories)[8]) {
+void loadReport(Category (&categories)[8]){
 
     std::ifstream inFile("../ReClaim/data/Reports.txt", std::ios::app);
 
-    if (!inFile.is_open()) 
+    if (!inFile.is_open())
         throw std::runtime_error("Error Opening File");
-        
-        std::string line;
 
-        Item item;
+    std::string line;
 
-    while(std::getline(inFile,line)){
+    Item item;
+
+    while (std::getline(inFile, line))
+    {
         std::stringstream ss(line);
 
-        std::string itemID,itemName,color,location,categoryType,brand,model,privateDescription,reporterID,reportDate,incidentDate,reportType,status;
+        std::string itemID, itemName, color, location, categoryType, brand, model, privateDescription, reporterID, reportDate, incidentDate, reportType, status;
 
         std::getline(ss, itemID, '|');
         std::getline(ss, itemName, '|');
@@ -234,7 +243,7 @@ void loadReport(Category (&categories)[8]) {
         std::getline(ss, reportType, '|');
         std::getline(ss, status, '|');
 
-        if( !itemID.empty() &&
+        if (!itemID.empty() &&
             !itemName.empty() &&
             !color.empty() &&
             !location.empty() &&
@@ -244,45 +253,84 @@ void loadReport(Category (&categories)[8]) {
             !reportDate.empty() &&
             !incidentDate.empty() &&
             !reportType.empty() &&
-            !status.empty()
-            ) 
-            {
-                item.itemID = std::stoi(itemID);
-                item.itemName = itemName;
-                item.color = color;
-                item.location = location;
-                item.category = static_cast<CategoryType>(std::stoi(categoryType));
-                item.brand = brand;
-                item.model = model;
-                item.privateDescription = privateDescription;
-                item.reporterID = std::stoi(reporterID);
-                item.reportDate = reportDate;
-                item.incidentDate = incidentDate;
-                item.reportType = static_cast<ReportType>(std::stoi(reportType));
-                item.status = static_cast<Status>(std::stoi(status));
-            }
-        else 
+            !status.empty())
+        {
+            item.itemID = std::stoi(itemID);
+            item.itemName = itemName;
+            item.color = color;
+            item.location = location;
+            item.category = static_cast<CategoryType>(std::stoi(categoryType));
+            item.brand = brand;
+            item.model = model;
+            item.privateDescription = privateDescription;
+            item.reporterID = std::stoi(reporterID);
+            item.reportDate = reportDate;
+            item.incidentDate = incidentDate;
+            item.reportType = static_cast<ReportType>(std::stoi(reportType));
+            item.status = static_cast<Status>(std::stoi(status));
+        }
+        else
             throw std::runtime_error("Problem With data");
-        
-        
-        const int categoryNumber = static_cast<int>(item.category); 
 
-        if (categoryNumber < 1 || categoryNumber > 8){
+        const int categoryNumber = static_cast<int>(item.category);
+
+        if (categoryNumber < 1 || categoryNumber > 8)
+        {
             throw std::runtime_error("Problem With Category");
         }
 
         Category &category = categories[categoryNumber - 1];
 
-        if (item.reportType == ReportType::Found){
+        if (item.reportType == ReportType::Found)
+        {
             category.foundItems.append(item);
         }
-        else if(item.reportType == ReportType::Lost){
+        else if (item.reportType == ReportType::Lost)
+        {
             category.lostItems.append(item);
         }
-        else {
-            throw std::runtime_error("Invalid Report Type");    
+        else
+        {
+            throw std::runtime_error("Invalid Report Type");
         }
+    }
+}
+
+void changeReportStatus(int id, int changedStatus){
+
+    // Retrieving data
+    std::ifstream inFile("../ReClaim/data/Reports.txt");
+    // Saving data
+    std::ofstream outFile("../ReClaim/data/temp.txt");
+
+    if (!outFile.is_open() || !inFile.is_open())
+        throw std::runtime_error("Error Opening File");
+
+    std::string line;
+
+    while (getline(inFile, line))
+    {
+
+        std::string itemID,status;
+
+        int firstDeli = line.find('|');
+        itemID = line.substr(0,firstDeli);
+
+        if (id == std::stoi(itemID)){
+            
+            int lastDeli = line.rfind('|');
+            line.replace(lastDeli+1,std::string::npos,std::to_string(changedStatus));
+
+            outFile << line << '\n';
+        }
+        else
+            outFile << line << '\n';
+            
+
 
     }
+
+    std::filesystem::remove("../ReClaim/data/Reports.txt");
+    std::filesystem::rename("../ReClaim/data/temp.txt", "../ReClaim/data/Reports.txt");
 
 }

@@ -54,4 +54,11 @@ public:
     {
         auth.logoutUser();
     }
+
+    Q_INVOKABLE bool isDepartment() const
+{
+    return auth.isUserLoggedIn()
+        && auth.getCurrentRole() == Role::Department;
+}
+
 };

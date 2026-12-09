@@ -132,10 +132,44 @@ public:
         return currentReportMap();
     }
 
-    Q_INVOKABLE void clearMyReport(){
+    Q_INVOKABLE void clearMyReport()
+    {
         itemManager.clearMyReports();
     }
-    
-    Q_INVOKABLE
 
-};
+    Q_INVOKABLE void changeStatusFunc(int itemID, int category, int status){
+        itemManager.changeStatus(itemID, static_cast<CategoryType>(category), static_cast<Status>(status));
+    }
+
+    Q_INVOKABLE QVariantList confirmReceipts(){
+        QVariantList pendingReceiptReports;
+        for (int i = 0; i < 8; i++)
+        {
+
+
+            const SingleNode<Item> *temp = itemManager.catArr[i].foundItems.getHead();
+
+            while (temp != nullptr)
+            {
+                if (temp->data.status == Status::PendingReceipt)
+                {
+
+                    QVariantMap row;
+                    row["itemName"] = QString::fromStdString(temp->data.itemName);
+                    row["reportID"] = temp->data.itemID;
+                    row["location"] = QString::fromStdString(temp->data.location);
+                    row["reportedDate"] = QString::fromStdString(temp->data.reportDate);
+                    row["itemColor"] = QString::fromStdString(temp->data.color);
+                    row["brand"] = QString::fromStdString(temp->data.brand);
+                    row["model"] = QString::fromStdString(temp->data.model);
+                    pendingReceiptReports.append(row);
+                }
+                temp = temp->next;
+            }
+
+        }
+
+        return pendingReceiptReports;
+
+    }
+};

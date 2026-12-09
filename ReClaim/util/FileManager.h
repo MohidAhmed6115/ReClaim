@@ -32,5 +32,6 @@ int loadLastReportInternalID();
 
 void saveReport(Item item);
 
-
 void loadReport(Category (&categories)[8]);
+
+void changeReportStatus(int index, int status);

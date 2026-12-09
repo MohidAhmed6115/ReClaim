@@ -25,6 +25,10 @@ public:
         return head;
     }
 
+    SingleNode<T>* getHead(){
+        return head;
+    }
+
     bool isEmpty()
     {
         return head == nullptr;
