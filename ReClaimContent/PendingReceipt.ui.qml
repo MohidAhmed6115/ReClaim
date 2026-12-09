@@ -8,6 +8,9 @@ Rectangle {
     property var pendingReports: []
     property alias backButton: backAction
     property alias receiptList: receiptsView
+    property alias confirmReceiptButton: confirmReceiptAction
+    property string pageTitle: qsTr("Pending Receipts")
+    property string emptyMessage: qsTr("No pending receipts")
 
     implicitWidth: 900
     implicitHeight: 600
@@ -16,14 +19,12 @@ Rectangle {
     property alias cancelButton: cancelButton
     property var selectedReport: null
 
-    Button {
-        id: backAction
-        text: qsTr("Back")
-    }
     Item {
         id: popup
+        visible: false
         anchors.fill: parent
         z: 1
+
         Rectangle {
             id: background
             anchors.fill: parent
@@ -32,41 +33,147 @@ Rectangle {
 
         Rectangle {
             id: detailsPanel
-            x: 210
-            y: 140
             width: 480
             height: 320
             radius: 12
             border.color: "#E2E0EC"
             border.width: 1
+            anchors.centerIn: parent
 
-            Column {
-                id: column
-                width: 200
-                height: 400
-                anchors.margins: 20
+            GridLayout {
+                id: grid
+                rowSpacing: 9
+                columnSpacing: 24
+                columns: 2
                 anchors.fill: parent
+                anchors.leftMargin: 50
+                anchors.bottomMargin: 60
+                anchors.topMargin: 50
+
+                Label {
+                    id: label
+                    width: 99
+                    height: 35
+                    text: qsTr("Name")
+                    horizontalAlignment: Text.AlignLeft
+                    font.bold: true
+                    font.pointSize: 10
+                }
 
                 Text {
-                    id: text1
-                    width: 142
-                    height: 47
-                    text: qsTr("DETAILS")
-                    font.pixelSize: 36
+                    id: itemName
+                    width: 156
+                    height: 28
+                    text: page.selectedReport ? page.selectedReport.itemName : ""
+                }
+
+                Label {
+                    id: label1
+                    width: 99
+                    height: 35
+                    text: qsTr("ID")
+                    horizontalAlignment: Text.AlignLeft
+                    font.pointSize: 10
                     font.bold: true
                 }
-            }
-            Text {
-                text: page.selectedReport ? page.selectedReport.itemName : ""
-            }
-            Text {
-                text: page.selectedReport ? "Report #" + page.selectedReport.reportID : ""
+
+                Text {
+                    id: reportID
+                    width: 88
+                    height: 36
+                    text: page.selectedReport ? page.selectedReport.reportID : ""
+                }
+
+                Label {
+                    id: label2
+                    width: 99
+                    height: 35
+                    text: qsTr("Location")
+                    horizontalAlignment: Text.AlignLeft
+                    font.pointSize: 10
+                    font.bold: true
+                }
+
+                Text {
+                    id: location
+                    width: 49
+                    height: 16
+                    text: page.selectedReport ? page.selectedReport.location : ""
+                }
+
+                Label {
+                    id: label3
+                    width: 99
+                    height: 35
+                    text: qsTr("Reported On")
+                    horizontalAlignment: Text.AlignLeft
+                    font.pointSize: 10
+                    font.bold: true
+                }
+
+                Text {
+                    id: reportedDate
+                    width: 49
+                    height: 16
+                    text: page.selectedReport ? page.selectedReport.reportedDate : ""
+                }
+
+                Label {
+                    id: label4
+                    width: 99
+                    height: 35
+                    text: qsTr("Color")
+                    horizontalAlignment: Text.AlignLeft
+                    font.pointSize: 10
+                    font.bold: true
+                }
+
+                Text {
+                    id: itemColor
+                    width: 75
+                    height: 16
+                    text: page.selectedReport ? page.selectedReport.itemColor : ""
+                }
+
+                Label {
+                    id: label5
+                    width: 99
+                    height: 35
+                    text: qsTr("Brand")
+                    horizontalAlignment: Text.AlignLeft
+                    font.pointSize: 10
+                    font.bold: true
+                }
+
+                Text {
+                    id: brand
+                    width: 102
+                    height: 16
+                    text: page.selectedReport ? page.selectedReport.brand : ""
+                }
+
+                Label {
+                    id: label6
+                    width: 99
+                    height: 35
+                    text: qsTr("Model")
+                    horizontalAlignment: Text.AlignLeft
+                    font.pointSize: 10
+                    font.bold: true
+                }
+
+                Text {
+                    id: model
+                    width: 67
+                    height: 16
+                    text: page.selectedReport ? page.selectedReport.model : ""
+                }
             }
 
             RoundButton {
                 id: cancelButton
-                x: 418
-                y: 20
+                x: 438
+                y: 0
                 width: 42
                 height: 31
                 text: "X"
@@ -75,6 +182,20 @@ Rectangle {
                 palette.button: "#FFFFFF"
                 palette.buttonText: "#FF0000"
             }
+
+            Button {
+                id: confirmReceiptAction
+
+                text: qsTr("Confirm receipt")
+                width: 150
+                height: 40
+
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.bottom: parent.bottom
+                anchors.bottomMargin: 16
+
+                enabled: page.selectedReport !== null
+            }
         }
     }
 
@@ -82,9 +203,15 @@ Rectangle {
         anchors.fill: parent
         anchors.margins: 24
         spacing: 16
+        enabled: !popup.visible
+
+        Button {
+            id: backAction
+            text: qsTr("Back")
+        }
 
         Label {
-            text: "Pending Receipts"
+            text: page.pageTitle
             font.pixelSize: 28
             font.bold: true
             color: "#24223b"
@@ -150,7 +277,7 @@ Rectangle {
             Label {
                 anchors.centerIn: parent
                 visible: receiptsView.count === 0
-                text: "No pending receipts"
+                text: page.emptyMessage
             }
         }
     }

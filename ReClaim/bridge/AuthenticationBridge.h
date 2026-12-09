@@ -56,9 +56,7 @@ public:
     }
 
     Q_INVOKABLE bool isDepartment() const
-{
-    return auth.isUserLoggedIn()
-        && auth.getCurrentRole() == Role::Department;
-}
-
+    {
+        return auth.isUserLoggedIn() && auth.getCurrentRole() == Role::Department;
+    }
 };

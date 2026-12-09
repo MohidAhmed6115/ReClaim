@@ -256,6 +256,42 @@ Window {
             pendingReceipt.onClicked: stackView.push(pendingReceiptsPage, {
                 pendingReports: itemManager.pendingReceipts()
             })
+            inCustody.onClicked: stackView.push(activeReportsPage, {
+                activeReports: itemManager.activeReports()
+            })
+        }
+    }
+
+    Component {
+        id: activeReportsPage
+
+        InCustody {
+            id: activeScreen
+
+            backButton.onClicked: stackView.pop()
+            cancelButton.onClicked: activeScreen.popup.visible = false
+
+            MouseArea {
+                id: activeClickArea
+                parent: activeScreen.activeList
+                anchors.fill: parent
+                z: 1
+                acceptedButtons: Qt.RightButton
+
+                onClicked: function(mouse) {
+                    const list = activeScreen.activeList
+                    const point = activeClickArea.mapToItem(
+                        list.contentItem, mouse.x, mouse.y
+                    )
+                    const rowIndex = list.indexAt(point.x, point.y)
+
+                    if (rowIndex < 0)
+                        return
+
+                    activeScreen.selectedReport = activeScreen.activeReports[rowIndex]
+                    activeScreen.popup.visible = true
+                }
+            }
         }
     }
 
@@ -265,27 +301,48 @@ Window {
         PendingReceipt {
             id: receiptScreen
 
-            backButton.onClicked: stackView.pop();
+            backButton.onClicked: stackView.pop()
+            cancelButton.onClicked: receiptScreen.popup.visible = false
 
-            cancelButton.onClicked: receiptScreen.popup.visible = false;
+            confirmReceiptButton.onClicked: {
+                const report = receiptScreen.selectedReport
+                if (!report)
+                    return
+
+                const activeStatus = 1
+                const updated = itemManager.changeStatusFunc(
+                    report.reportID, report.category, activeStatus
+                )
+
+                if (!updated) {
+                    console.warn("Could not confirm receipt for report", report.reportID)
+                    return
+                }
+
+                receiptScreen.popup.visible = false
+                receiptScreen.selectedReport = null
+                receiptScreen.pendingReports = itemManager.pendingReceipts()
+            }
 
             MouseArea {
                 id: receiptClickArea
-
-                parent:receiptScreen.receiptList
-                anchors.fill:parent
+                parent: receiptScreen.receiptList
+                anchors.fill: parent
                 z: 1
                 acceptedButtons: Qt.RightButton
+
                 onClicked: function(mouse) {
                     const list = receiptScreen.receiptList
-                    const point = receiptClickArea.mapToItem(list.contentItem,mouse.x,mouse.y)
-                    const rowIndex = list.indexAt(point.x,point.y)
+                    const point = receiptClickArea.mapToItem(
+                        list.contentItem, mouse.x, mouse.y
+                    )
+                    const rowIndex = list.indexAt(point.x, point.y)
 
                     if (rowIndex < 0)
                         return
 
-                    receiptScreen.selectedReport = receiptScreen.pendingReports[rowIndex] ;
-                    receiptScreen.popup.visible = true;
+                    receiptScreen.selectedReport = receiptScreen.pendingReports[rowIndex]
+                    receiptScreen.popup.visible = true
                 }
             }
         }

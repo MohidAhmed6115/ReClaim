@@ -197,8 +197,9 @@ public:
 
                     if (temp->data.itemID == itemID)
                     {
-                        temp->data.status = status;
                         changeReportStatus(itemID, static_cast<int>(status));
+                        temp->data.status = status;
+                        return;
                     }
 
                     temp = temp->next;
@@ -214,5 +215,4 @@ public:
         current = nullptr;
         DList.clear();
     }
-
 };

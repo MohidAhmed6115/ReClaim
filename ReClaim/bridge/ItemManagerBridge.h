@@ -137,15 +137,33 @@ public:
         itemManager.clearMyReports();
     }
 
-    Q_INVOKABLE void changeStatusFunc(int itemID, int category, int status){
-        itemManager.changeStatus(itemID, static_cast<CategoryType>(category), static_cast<Status>(status));
+    Q_INVOKABLE bool changeStatusFunc(int itemID, int category, int status)
+    {
+        if (!loginBridge.isDepartment())
+        {
+            qWarning() << "Receipt confirmation rejected: department role required";
+            return false;
+        }
+
+        try
+        {
+            itemManager.changeStatus(itemID,
+                                     static_cast<CategoryType>(category),
+                                     static_cast<Status>(status));
+            return true;
+        }
+        catch (const std::exception &e)
+        {
+            qWarning() << "Could not update report" << itemID << e.what();
+            return false;
+        }
     }
 
-    Q_INVOKABLE QVariantList confirmReceipts(){
+    Q_INVOKABLE QVariantList pendingReceipts()
+    {
         QVariantList pendingReceiptReports;
         for (int i = 0; i < 8; i++)
         {
-
 
             const SingleNode<Item> *temp = itemManager.catArr[i].foundItems.getHead();
 
@@ -162,14 +180,44 @@ public:
                     row["itemColor"] = QString::fromStdString(temp->data.color);
                     row["brand"] = QString::fromStdString(temp->data.brand);
                     row["model"] = QString::fromStdString(temp->data.model);
+                    row["category"] = static_cast<int>(temp->data.category);
                     pendingReceiptReports.append(row);
                 }
                 temp = temp->next;
             }
-
         }
 
         return pendingReceiptReports;
-
     }
-};
+
+    Q_INVOKABLE QVariantList activeReports()
+    {
+        QVariantList pendingReceiptReports;
+        for (int i = 0; i < 8; i++)
+        {
+
+            const SingleNode<Item> *temp = itemManager.catArr[i].foundItems.getHead();
+
+            while (temp != nullptr)
+            {
+                if (temp->data.status == Status::Active)
+                {
+
+                    QVariantMap row;
+                    row["itemName"] = QString::fromStdString(temp->data.itemName);
+                    row["reportID"] = temp->data.itemID;
+                    row["location"] = QString::fromStdString(temp->data.location);
+                    row["reportedDate"] = QString::fromStdString(temp->data.reportDate);
+                    row["itemColor"] = QString::fromStdString(temp->data.color);
+                    row["brand"] = QString::fromStdString(temp->data.brand);
+                    row["model"] = QString::fromStdString(temp->data.model);
+                    row["category"] = static_cast<int>(temp->data.category);
+                    pendingReceiptReports.append(row);
+                }
+                temp = temp->next;
+            }
+        }
+
+        return pendingReceiptReports;
+    }
+};

@@ -10,6 +10,7 @@
         <file>ReClaimContent/App.qml</file>
         <file>ReClaimContent/Dashboard.ui.qml</file>
         <file>ReClaimContent/Department.ui.qml</file>
+        <file>ReClaimContent/InCustody.ui.qml</file>
         <file>ReClaimContent/Login.ui.qml</file>
         <file>ReClaimContent/MyReports.ui.qml</file>
         <file>ReClaimContent/PendingReceipt.ui.qml</file>

@@ -12,6 +12,7 @@ qt6_add_qml_module(ReClaimContent
         "App.qml"
         "Dashboard.ui.qml"
         "Department.ui.qml"
+        "InCustody.ui.qml"
         "Login.ui.qml"
         "MyReports.ui.qml"
         "PendingReceipt.ui.qml"

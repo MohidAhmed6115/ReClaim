@@ -212,7 +212,8 @@ void saveReport(Item item)
             << static_cast<int>(item.status) << '\n';
 }
 
-void loadReport(Category (&categories)[8]){
+void loadReport(Category (&categories)[8])
+{
 
     std::ifstream inFile("../ReClaim/data/Reports.txt", std::ios::app);
 
@@ -296,7 +297,8 @@ void loadReport(Category (&categories)[8]){
     }
 }
 
-void changeReportStatus(int id, int changedStatus){
+void changeReportStatus(int id, int changedStatus)
+{
 
     // Retrieving data
     std::ifstream inFile("../ReClaim/data/Reports.txt");
@@ -311,26 +313,29 @@ void changeReportStatus(int id, int changedStatus){
     while (getline(inFile, line))
     {
 
-        std::string itemID,status;
+        std::string itemID, status;
 
         int firstDeli = line.find('|');
-        itemID = line.substr(0,firstDeli);
+        itemID = line.substr(0, firstDeli);
 
-        if (id == std::stoi(itemID)){
-            
+        if (id == std::stoi(itemID))
+        {
+
             int lastDeli = line.rfind('|');
-            line.replace(lastDeli+1,std::string::npos,std::to_string(changedStatus));
+            line.replace(lastDeli + 1, std::string::npos, std::to_string(changedStatus));
 
             outFile << line << '\n';
         }
         else
             outFile << line << '\n';
-            
-
-
     }
 
-    std::filesystem::remove("../ReClaim/data/Reports.txt");
-    std::filesystem::rename("../ReClaim/data/temp.txt", "../ReClaim/data/Reports.txt");
+    inFile.close();
+    outFile.close();
 
+    if (!outFile)
+        throw std::runtime_error("Could not write the updated reports file");
+
+    std::filesystem::rename("../ReClaim/data/temp.txt",
+                            "../ReClaim/data/Reports.txt");
 }
