@@ -1,4 +1,21 @@
-#include "./structures/BinarySearchTree.h"
+#include <stdexcept>
+
+template <typename T>
+BinaryTree<T>::~BinaryTree()
+{
+    clearTree(root);
+}
+
+template <typename T>
+void BinaryTree<T>::clearTree(TreeNode<T> *node)
+{
+    if (node == nullptr)
+        return;
+
+    clearTree(node->left);
+    clearTree(node->right);
+    delete node;
+}
 
 template <typename T>
 void BinaryTree<T>::insert(int id, Item *location)
@@ -53,11 +70,11 @@ Item *BinaryTree<T>::search(int key)
 {
     TreeNode<T> *currentTreeNode = root;
 
-    while (currentTreeNode != nullptr && key != currentTreeNode->data)
+    while (currentTreeNode != nullptr && key != currentTreeNode->key)
     {
-        if (key > currentTreeNode->data.id)
+        if (key > currentTreeNode->key)
             currentTreeNode = currentTreeNode->right;
-        else if (key < currentTreeNode->data.itemID)
+        else if (key < currentTreeNode->key)
             currentTreeNode = currentTreeNode->left;
     }
 

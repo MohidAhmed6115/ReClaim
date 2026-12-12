@@ -31,3 +31,5 @@ public:
     void append(T data);
 
 };
+
+#include "DoubleLinkedList.c++"

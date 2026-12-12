@@ -9,19 +9,13 @@ target_sources(${CMAKE_PROJECT_NAME} PUBLIC
 
     # Models
     "../ReClaim/models/User.h"
-    "../ReClaim/models/User.c++"
     "../ReClaim/models/RegNoIndex.h"
-    "../ReClaim/models/RegNoIndex.c++"
     "../ReClaim/models/Item.h"
-    "../ReClaim/models/Item.c++"
     "../ReClaim/models/Category.h"
-    "../ReClaim/models/Category.c++"
 
     # Data Structures
     "../ReClaim/structures/DynamicArray.h"
-    "../ReClaim/structures/DynamicArray.c++"
     "../ReClaim/structures/SinglyLinkedList.h"
-    "../ReClaim/structures/SinglyLinkedList.c++"
 
     # Algorithms
     "../ReClaim/algorithms/BinarySearch.c++"

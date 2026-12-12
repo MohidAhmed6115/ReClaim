@@ -15,9 +15,9 @@
 
 // Core Imports
 #include "../core/ItemManager.h"
-#include "../core/Authentication.h"
+#include "AuthenticationBridge.h"
 
-class ItemMnagerBridge : public QObject
+class ItemManagerBridge : public QObject
 {
     Q_OBJECT
 private:
@@ -26,7 +26,7 @@ private:
     AuthenticationBridge &loginBridge;
 
 public:
-    ItemMnagerBridge(AuthenticationBridge &bridge) : loginBridge(bridge) {}
+    ItemManagerBridge(AuthenticationBridge &bridge) : loginBridge(bridge) {}
 
     Q_INVOKABLE QString reportFunc(
         QString itemName, int category, QString color, QString brand,

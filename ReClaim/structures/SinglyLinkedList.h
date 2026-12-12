@@ -29,3 +29,5 @@ public:
 
     void append(T data);
 };
+
+#include "SinglyLinkedList.c++"

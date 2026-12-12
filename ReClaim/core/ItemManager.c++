@@ -13,12 +13,12 @@ void ItemManager::buildReportIndex(){
         {
             if (foundNode != nullptr)
             {
-                binaryTree->insert(foundNode->data.itemID, &foundNode->data);
+                binaryTree.insert(foundNode->data.itemID, &foundNode->data);
                 foundNode = foundNode->next;
             }
             if (lostNode != nullptr)
             {
-                binaryTree->insert(lostNode->data.itemID, &lostNode->data);
+                binaryTree.insert(lostNode->data.itemID, &lostNode->data);
                 lostNode = lostNode->next;
             }
         }

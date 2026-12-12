@@ -21,8 +21,8 @@ class ItemManager
 private:
     Authentication auth;
     DoubleLinkedList<Item> DList;
-    DoubleNode<Item> *current;
-    BinaryTree<Item>* binaryTree;
+    DoubleNode<Item> *current = nullptr;
+    BinaryTree<Item> binaryTree;
 
     int lastInternalID;
 

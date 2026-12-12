@@ -1,5 +1,3 @@
-#include "./structures/DynamicArray.h"
-
 template <typename T>
 void DynamicArray<T>::resize()
 {

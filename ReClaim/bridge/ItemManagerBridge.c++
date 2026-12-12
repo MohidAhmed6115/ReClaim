@@ -1,4 +1,5 @@
 #include "ItemManagerBridge.h"
+#include <QDebug>
 
     Q_INVOKABLE QString ItemManagerBridge::reportFunc(
         QString itemName, int category, QString color, QString brand,

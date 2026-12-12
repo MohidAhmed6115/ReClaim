@@ -38,3 +38,5 @@ public:
 
     int getCapacity() const;
 };
+
+#include "DynamicArray.c++"

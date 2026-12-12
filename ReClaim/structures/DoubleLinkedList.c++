@@ -1,5 +1,3 @@
-#include "./structures/DoubleLinkedList.h"
-
 template <typename T>
 void DoubleLinkedList<T>::clear()
 {

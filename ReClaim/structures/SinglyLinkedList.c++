@@ -1,5 +1,3 @@
-#include "./structures/SinglyLinkedList.h"
-
 template <typename T>
 const SingleNode<T> *SingleLinkedList<T>::getHead() const
 {
