@@ -8,6 +8,7 @@ Rectangle {
     property var activeReports: []
     property alias backButton: backAction
     property alias activeList: activeView
+    property alias potentialMatchesButton: matchesAction
 
     implicitWidth: 900
     implicitHeight: 600
@@ -178,6 +179,13 @@ Rectangle {
                 font.pointSize: 16
                 palette.button: "#FFFFFF"
                 palette.buttonText: "#FF0000"
+            }
+            Button {
+                id: matchesAction
+                text: qsTr("Potential Matches")
+                anchors.right: parent.right
+                anchors.bottom: parent.bottom
+                anchors.margins: 16
             }
         }
     }

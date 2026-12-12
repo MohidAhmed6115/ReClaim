@@ -21,7 +21,9 @@ qt_standard_project_setup()
 
 qt_add_executable(${CMAKE_PROJECT_NAME}
   ReClaim/structures/DoubleLinkedList.h
-  ReClaim/structures/BinarySearchTree.h)
+  ReClaim/structures/BinarySearchTree.h
+  ReClaim/util/utils.h
+  ReClaim/util/utils.c++)
 qt_add_resources(${CMAKE_PROJECT_NAME} "configuration"
     PREFIX "/"
     FILES

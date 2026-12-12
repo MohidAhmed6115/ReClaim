@@ -271,6 +271,20 @@ Window {
             backButton.onClicked: stackView.pop()
             cancelButton.onClicked: activeScreen.popup.visible = false
 
+            potentialMatchesButton.onClicked: {
+                const report = activeScreen.selectedReport
+                if (!report)
+                    return
+
+                const reportID = report.reportID
+                activeScreen.popup.visible = false
+
+                stackView.push(potentialMatchesPage, {
+                    foundReportID: reportID,
+                    matches: itemManager.potentialMatches(reportID)
+                })
+            }
+
             MouseArea {
                 id: activeClickArea
                 parent: activeScreen.activeList
@@ -292,6 +306,14 @@ Window {
                     activeScreen.popup.visible = true
                 }
             }
+        }
+    }
+
+    Component {
+        id: potentialMatchesPage
+
+        PotentialMatches {
+            backButton.onClicked: stackView.pop()
         }
     }
 

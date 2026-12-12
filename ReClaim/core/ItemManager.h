@@ -16,6 +16,12 @@
 // Core Imports
 #include "Authentication.h"
 
+struct MatchResult
+{
+    int reportID;
+    double matchPercent;
+};
+
 class ItemManager
 {
 private:
@@ -57,4 +63,6 @@ public:
 
     void changeStatus(int itemID, CategoryType category, Status status);
     void clearMyReports();
+
+    void findPotentialMatches(int foundReportID, DynamicArray<MatchResult> &matches);
 };

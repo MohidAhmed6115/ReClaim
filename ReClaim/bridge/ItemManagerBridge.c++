@@ -193,3 +193,30 @@
 
         return pendingReceiptReports;
     }
+
+    Q_INVOKABLE QVariantList ItemManagerBridge::potentialMatches(int foundReportID){
+        
+        QVariantList rows;
+
+        if (!loginBridge.isDepartment())
+            return rows;
+
+        DynamicArray<MatchResult> matches;
+
+        try {
+            itemManager.findPotentialMatches(foundReportID, matches);
+        }
+        catch (const std::exception &e){
+            qWarning() << "Could not find matches for report" << foundReportID << e.what();
+            return rows;
+        }
+        for (int i = 0; i < matches.getSize(); i++) {
+            QVariantMap row;
+            row["reportID"] = matches[i].reportID;
+            row["matchPercent"] = matches[i]. matchPercent;
+            rows.append(row);
+        }
+
+        return rows;
+
+    }

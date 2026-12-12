@@ -48,4 +48,7 @@ public:
     Q_INVOKABLE QVariantList pendingReceipts();
 
     Q_INVOKABLE QVariantList activeReports();
+
+    Q_INVOKABLE QVariantList potentialMatches(int foundReportID);
+
 };

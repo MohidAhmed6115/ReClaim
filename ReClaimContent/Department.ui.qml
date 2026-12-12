@@ -14,7 +14,6 @@ Rectangle {
     width: 1920
     height: 1080
     property alias claimsReturns: claimsReturns
-    property alias potentialMatches: potentialMatches
     property alias inCustody: inCustody
     property alias pendingReceipt: pendingReceipt
 
@@ -34,15 +33,6 @@ Rectangle {
         width: 289
         height: 116
         text: qsTr("In Custody")
-    }
-
-    Button {
-        id: potentialMatches
-        x: 1041
-        y: 247
-        width: 289
-        height: 116
-        text: "Potential Matches"
     }
 
     Button {

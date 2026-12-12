@@ -6,13 +6,12 @@ add_subdirectory(ReClaimContent)
 add_subdirectory(App)
 add_subdirectory(Dependencies)
 
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/.vscode/c_cpp_properties.json")
-    qt6_add_resources(${CMAKE_PROJECT_NAME} MainResource
-        PREFIX "/qt/qml"
-        VERSION 1.0
-        FILES ".vscode/c_cpp_properties.json"
-    )
-endif()
+qt6_add_resources(${CMAKE_PROJECT_NAME} MainResource
+    PREFIX "/qt/qml"
+    VERSION 1.0
+    FILES 
+        ".vscode/c_cpp_properties.json"
+)
 
 target_link_libraries(${CMAKE_PROJECT_NAME} PRIVATE
     ReClaimplugin

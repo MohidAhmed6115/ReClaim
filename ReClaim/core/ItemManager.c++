@@ -1,44 +1,28 @@
-#include "./core/ItemManager.h"
 #include <stdexcept>
+
+#include "./core/ItemManager.h"
+
 #include "../util/FileManager.h"
+#include "../util/utils.h"
 
-void ItemManager::buildReportIndex(){
-    for (int i = 0; i < 8; i++)
-    {
-        SingleNode<Item> *foundNode = catArr[i].foundItems.getHead();
-        SingleNode<Item> *lostNode = catArr[i].lostItems.getHead();
-        catArr[i].lostItems.getHead();
-
-        while (foundNode != nullptr || lostNode != nullptr)
-        {
-            if (foundNode != nullptr)
-            {
-                binaryTree.insert(foundNode->data.itemID, &foundNode->data);
-                foundNode = foundNode->next;
-            }
-            if (lostNode != nullptr)
-            {
-                binaryTree.insert(lostNode->data.itemID, &lostNode->data);
-                lostNode = lostNode->next;
-            }
-        }
-    }
-}
-
-int ItemManager::generateLastInternalID(){
+int ItemManager::generateLastInternalID()
+{
     return ++lastInternalID;
 }
 
-bool ItemManager::hasCurrentReport() const{
+bool ItemManager::hasCurrentReport() const
+{
     return current != nullptr;
 }
 
-void ItemManager::setCurrent(){
+void ItemManager::setCurrent()
+{
     current = nullptr;
     DList.clear();
 }
 
-void ItemManager::submitReport(Item item){
+void ItemManager::submitReport(Item item)
+{
 
     item.itemID = generateLastInternalID();
 
@@ -69,7 +53,8 @@ void ItemManager::submitReport(Item item){
     saveReport(item);
 }
 
-void ItemManager::buildMyReports(int userID){
+void ItemManager::buildMyReports(int userID)
+{
 
     clearMyReports();
 
@@ -107,11 +92,13 @@ void ItemManager::buildMyReports(int userID){
     current = DList.getHead();
 }
 
-Item ItemManager::getCurrentReport() const{
+Item ItemManager::getCurrentReport() const
+{
     return current->data;
 }
 
-void ItemManager::next(){
+void ItemManager::next()
+{
     if (current != nullptr && current->next != nullptr)
     {
         current = current->next;
@@ -119,14 +106,16 @@ void ItemManager::next(){
     return;
 }
 
-void ItemManager::prev(){
+void ItemManager::prev()
+{
     if (current != nullptr && current->prev != nullptr)
     {
         current = current->prev;
     }
 }
 
-Item ItemManager::findReports(int itemID, CategoryType category, ReportType reportType){
+Item ItemManager::findReports(int itemID, CategoryType category, ReportType reportType)
+{
 
     for (int i = 0; i < 8; i++)
     {
@@ -166,7 +155,8 @@ Item ItemManager::findReports(int itemID, CategoryType category, ReportType repo
     }
 }
 
-void ItemManager::changeStatus(int itemID, CategoryType category, Status status){
+void ItemManager::changeStatus(int itemID, CategoryType category, Status status)
+{
 
     for (int i = 0; i < 8; i++)
     {
@@ -194,7 +184,94 @@ void ItemManager::changeStatus(int itemID, CategoryType category, Status status)
     }
 }
 
-void ItemManager::clearMyReports(){
+void ItemManager::clearMyReports()
+{
     current = nullptr;
     DList.clear();
+}
+
+void ItemManager::buildReportIndex()
+{
+    for (int i = 0; i < 8; i++)
+    {
+        SingleNode<Item> *foundNode = catArr[i].foundItems.getHead();
+        SingleNode<Item> *lostNode = catArr[i].lostItems.getHead();
+        catArr[i].lostItems.getHead();
+
+        while (foundNode != nullptr || lostNode != nullptr)
+        {
+            if (foundNode != nullptr)
+            {
+                binaryTree.insert(foundNode->data.itemID, &foundNode->data);
+                foundNode = foundNode->next;
+            }
+            if (lostNode != nullptr)
+            {
+                binaryTree.insert(lostNode->data.itemID, &lostNode->data);
+                lostNode = lostNode->next;
+            }
+        }
+    }
+}
+
+void ItemManager::findPotentialMatches(int foundReportID,
+                                       DynamicArray<MatchResult> &matches)
+{
+    Item *item = binaryTree.search(foundReportID);
+    if (item == nullptr || item->reportType != ReportType::Found ||
+        item->status != Status::Active)
+        return;
+
+    int category = static_cast<int>(item->category);
+    if (category < 1 || category > 8)
+        throw std::runtime_error("Invalid category");
+
+    SingleNode<Item> *temp = catArr[category - 1].lostItems.getHead();
+
+    while (temp != nullptr)
+    {
+        if (temp->data.status == Status::Active)
+        {
+            int availablePoints = 0;
+            int earnedPoints = 0;
+
+            if (!temp->data.itemName.empty() && !item->itemName.empty())
+            {
+                availablePoints += 30;
+                if (toUpper(temp->data.itemName) == toUpper(item->itemName))
+                    earnedPoints += 30;
+            }
+
+            if (!temp->data.color.empty() && !item->color.empty())
+            {
+                availablePoints += 15;
+                if (toUpper(temp->data.color) == toUpper(item->color))
+                    earnedPoints += 15;
+            }
+
+            if (!temp->data.brand.empty() && !item->brand.empty())
+            {
+                availablePoints += 20;
+                if (toUpper(temp->data.brand) == toUpper(item->brand))
+                    earnedPoints += 20;
+            }
+
+            if (!temp->data.model.empty() && !item->model.empty())
+            {
+                availablePoints += 35;
+                if (toUpper(temp->data.model) == toUpper(item->model))
+                    earnedPoints += 35;
+            }
+
+            if (earnedPoints > 0 && availablePoints > 0)
+            {
+                MatchResult result;
+                result.reportID = temp->data.itemID;
+                result.matchPercent = 100.0 * earnedPoints / availablePoints;
+                matches.append(result);
+            }
+        }
+
+        temp = temp->next;
+    }
 }

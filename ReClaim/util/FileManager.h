@@ -1,17 +1,17 @@
 #pragma once
 
-
 #include <filesystem>
-
+#include <cstdint>
 #include <cstdint>
 
-#include <cstdint>
-
+// Strcutre Imports
 #include "../structures/DynamicArray.h"
+
+// Model Imports
 #include "../models/User.h"
 #include "../models/Item.h"
 #include "../models/Category.h"
-
+#include "../models/Claim.h"
 
 // Passing array as reference
 void loadUsers(DynamicArray<User> &arrUser); 
@@ -35,3 +35,7 @@ void saveReport(Item item);
 void loadReport(Category (&categories)[8]);
 
 void changeReportStatus(int index, int status);
+
+void loadClaims();
+
+void saveClaims(const DynamicArray<Claim>& claims);
