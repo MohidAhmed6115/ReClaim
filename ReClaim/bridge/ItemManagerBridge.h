@@ -24,6 +24,7 @@ private:
     ItemManager itemManager;
     Item item{};
     AuthenticationBridge &loginBridge;
+    QVariantMap claimMap(const Claim &claim);
 
 public:
     ItemManagerBridge(AuthenticationBridge &bridge) : loginBridge(bridge) {}
@@ -50,5 +51,10 @@ public:
     Q_INVOKABLE QVariantList activeReports();
 
     Q_INVOKABLE QVariantList potentialMatches(int foundReportID);
+    Q_INVOKABLE bool createClaimFunc(int foundReportID, int lostReportID);
+    Q_INVOKABLE QVariantMap getNextPendingClaim();
+    Q_INVOKABLE bool reviewClaimFunc(int claimID, bool approved);
+    Q_INVOKABLE QVariantList approvedClaims();
+    Q_INVOKABLE bool confirmReturnFunc(int claimID);
 
 };

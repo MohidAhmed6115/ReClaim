@@ -1,6 +1,5 @@
 <RCC>
     <qresource>
-        <file>.vscode/c_cpp_properties.json</file>
         <file>qtquickcontrols2.conf</file>
         <file>ReClaim.qmlproject</file>
         <file>ReClaim/Constants.qml</file>
@@ -15,6 +14,7 @@
         <file>ReClaimContent/MyReports.ui.qml</file>
         <file>ReClaimContent/PendingReceipt.ui.qml</file>
         <file>ReClaimContent/PotentialMatches.ui.qml</file>
+        <file>ReClaimContent/ClaimsReturns.ui.qml</file>
         <file>ReClaimContent/Register.ui.qml</file>
         <file>ReClaimContent/ReportFoundItem.ui.qml</file>
         <file>ReClaimContent/ReportLostItem.qml</file>

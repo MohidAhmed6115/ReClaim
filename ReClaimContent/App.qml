@@ -259,6 +259,9 @@ Window {
             inCustody.onClicked: stackView.push(activeReportsPage, {
                 activeReports: itemManager.activeReports()
             })
+            claimsReturns.onClicked: stackView.push(claimsReturnsPage, {
+                approvedClaims: itemManager.approvedClaims()
+            })
         }
     }
 
@@ -313,7 +316,95 @@ Window {
         id: potentialMatchesPage
 
         PotentialMatches {
+            id: matchesScreen
+
             backButton.onClicked: stackView.pop()
+
+            Connections {
+                target: matchesScreen.claimButtons
+
+                function onClicked(button) {
+                    if (itemManager.createClaimFunc(matchesScreen.foundReportID, button.lostReportID)) {
+                        matchesScreen.claimMessage = qsTr("Pending claim created.")
+                        matchesScreen.matches = itemManager.potentialMatches(matchesScreen.foundReportID)
+                    } else {
+                        matchesScreen.claimMessage = qsTr("Could not create the claim.")
+                    }
+                }
+            }
+        }
+    }
+
+    Component {
+        id: claimsReturnsPage
+
+        ClaimsReturns {
+            id: claimsScreen
+
+            function showNextClaim() {
+                const claim = itemManager.getNextPendingClaim()
+                claimsScreen.pendingClaim = claim.claimID === undefined ? null : claim
+            }
+
+            function decideClaim(approved) {
+                if (!claimsScreen.hasPendingClaim)
+                    return
+
+                const claimID = claimsScreen.pendingClaim.claimID
+                if (itemManager.reviewClaimFunc(claimID, approved)) {
+                    claimsScreen.message = approved ? qsTr("Claim approved.") : qsTr("Claim rejected.")
+                    claimsScreen.approvedClaims = itemManager.approvedClaims()
+                } else {
+                    claimsScreen.message = qsTr("Could not save the decision.")
+                }
+                claimsScreen.showNextClaim()
+            }
+
+            backButton.onClicked: stackView.pop()
+
+            reviewNextButton.onClicked: {
+                claimsScreen.showNextClaim()
+                claimsScreen.message = claimsScreen.hasPendingClaim ? "" : qsTr("No pending claims.")
+            }
+
+            approveButton.onClicked: claimsScreen.decideClaim(true)
+            rejectButton.onClicked: claimsScreen.decideClaim(false)
+
+            Connections {
+                target: claimsScreen.returnButtons
+
+                function onClicked(button) {
+                    returnDialog.claimID = button.claimID
+                    returnDialog.open()
+                }
+            }
+
+            Dialog {
+                id: returnDialog
+                property int claimID: 0
+
+                parent: claimsScreen
+                anchors.centerIn: parent
+                width: 400
+                title: qsTr("Confirm Return")
+                modal: true
+                standardButtons: Dialog.Ok | Dialog.Cancel
+
+                Label {
+                    width: parent.width
+                    text: qsTr("Confirm that the item has been handed to the claimant.")
+                    wrapMode: Text.WordWrap
+                }
+
+                onAccepted: {
+                    if (itemManager.confirmReturnFunc(claimID)) {
+                        claimsScreen.message = qsTr("Return recorded. Both reports are recovered.")
+                        claimsScreen.approvedClaims = itemManager.approvedClaims()
+                    } else {
+                        claimsScreen.message = qsTr("Could not record the return.")
+                    }
+                }
+            }
         }
     }
 

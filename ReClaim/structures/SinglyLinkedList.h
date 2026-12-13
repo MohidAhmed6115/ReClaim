@@ -27,7 +27,7 @@ public:
 
     bool isEmpty();
 
-    void append(T data);
+    T *append(T data);
 };
 
 #include "SinglyLinkedList.c++"

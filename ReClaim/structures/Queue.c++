@@ -22,7 +22,7 @@ void Queue<T>::enQueue(T data) {
 template <typename T>
 void Queue<T>::deQueue() {
 
-    if (size == 0) throw std::runtime_error("Queue is underflow")
+    if (size == 0) throw std::runtime_error("Queue is underflow");
 
     SingleNode<T>* currentNode = top;
     top = top->next;
@@ -76,5 +76,7 @@ void Queue<T>::clear() {
 
     }
 
+    top = nullptr;
+    size = 0;
 }
 

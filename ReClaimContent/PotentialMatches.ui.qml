@@ -8,10 +8,17 @@ Rectangle {
     property int foundReportID: 0
     property var matches: []
     property alias backButton: backAction
+    property alias claimButtons: claimGroup
+    property string claimMessage: ""
 
     implicitWidth: 900
     implicitHeight: 600
     color: "#f6f6fb"
+
+    ButtonGroup {
+        id: claimGroup
+        exclusive: false
+    }
 
     ColumnLayout {
         anchors.fill: parent
@@ -34,6 +41,13 @@ Rectangle {
             visible: page.foundReportID > 0
             text: qsTr("Found report #%1").arg(page.foundReportID)
             color: "#59566f"
+        }
+
+        Label {
+            Layout.fillWidth: true
+            visible: page.claimMessage !== ""
+            text: page.claimMessage
+            wrapMode: Text.WordWrap
         }
 
         ListView {
@@ -74,6 +88,12 @@ Rectangle {
                                   matchRow.modelData.matchPercent.toFixed(1))
                         font.bold: true
                         color: "#5144a5"
+                    }
+
+                    Button {
+                        property int lostReportID: matchRow.modelData.reportID
+                        text: qsTr("Create Claim")
+                        ButtonGroup.group: claimGroup
                     }
                 }
             }

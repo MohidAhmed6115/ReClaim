@@ -37,6 +37,11 @@ void loadReport(Category (&categories)[8]);
 
 void changeReportStatus(int index, int status);
 
-void loadClaims(Queue<Claim> claims);
+int loadLastClaimInternalID();
+void saveLastClaimInternalID(int lastID);
+
+int loadClaims(DynamicArray<Claim> &claimArr, Queue<Claim> &claims);
 
 void saveClaims(const Claim& claim);
+void updateClaimStatus(int claimID, ClaimStatus status);
+void markReportsRecovered(int foundReportID, int lostReportID);

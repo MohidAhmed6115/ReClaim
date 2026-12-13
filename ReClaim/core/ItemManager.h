@@ -31,6 +31,7 @@ private:
     DoubleNode<Item> *current = nullptr;
     BinaryTree<Item> binaryTree;
     Queue<Claim> claims;
+    DynamicArray<Claim> claimArr;
 
     int lastReportInternalID, lastClaimInternalID;
 
@@ -39,6 +40,8 @@ private:
 
 
     void buildReportIndex();
+    int findClaimIndex(int claimID) const;
+    bool hasOpenClaim(int foundReportID, int lostReportID) const;
 
 public:
     Category catArr[8];
@@ -46,7 +49,9 @@ public:
     ItemManager() : lastReportInternalID(loadLastReportInternalID()), lastClaimInternalID(loadLastClaimInternalID())
     {
         loadReport(catArr);
-        loadClaims(claims);
+        int lastSavedClaimID = loadClaims(claimArr, claims);
+        if (lastSavedClaimID > lastClaimInternalID)
+            lastClaimInternalID = lastSavedClaimID;
         buildReportIndex();
     }
 
@@ -71,6 +76,11 @@ public:
 
     void findPotentialMatches(int foundReportID, DynamicArray<MatchResult> &matches);
 
-    void createClaim(int foundReportID, int lostReportID);
+    bool createClaim(int foundReportID, int lostReportID);
+    bool getNextPendingClaim(Claim &claim);
+    bool reviewClaim(int claimID, bool approved);
+    void getApprovedClaims(DynamicArray<Claim> &approvedClaims) const;
+    bool getClaimReports(const Claim &claim, Item &found, Item &lost);
+    bool confirmReturn(int claimID);
 
 };

@@ -17,7 +17,7 @@ bool SingleLinkedList<T>::isEmpty()
 }
 
 template <typename T>
-void SingleLinkedList<T>::append(T data)
+T *SingleLinkedList<T>::append(T data)
 {
     // Insert At End function
 
@@ -27,7 +27,7 @@ void SingleLinkedList<T>::append(T data)
     {
         head = newSingleNode;
         size++;
-        return;
+        return &newSingleNode->data;
     }
 
     SingleNode<T> *currentSingleNode = head;
@@ -38,4 +38,5 @@ void SingleLinkedList<T>::append(T data)
 
     currentSingleNode->next = newSingleNode;
     size++;
+    return &newSingleNode->data;
 }

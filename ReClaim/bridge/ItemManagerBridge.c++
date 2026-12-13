@@ -220,3 +220,99 @@
         return rows;
 
     }
+
+QVariantMap ItemManagerBridge::claimMap(const Claim &claim)
+{
+    QVariantMap row;
+    row["claimID"] = claim.claimID;
+    row["foundReportID"] = claim.foundReportID;
+    row["lostReportID"] = claim.lostReportID;
+    row["claimantID"] = claim.claimantID;
+    row["foundName"] = QString();
+    row["lostName"] = QString();
+    row["foundDescription"] = QString();
+    row["lostDescription"] = QString();
+
+    Item found;
+    Item lost;
+    if (itemManager.getClaimReports(claim, found, lost))
+    {
+        row["foundName"] = QString::fromStdString(found.itemName);
+        row["lostName"] = QString::fromStdString(lost.itemName);
+        row["foundDescription"] = QString::fromStdString(found.privateDescription);
+        row["lostDescription"] = QString::fromStdString(lost.privateDescription);
+    }
+
+    return row;
+}
+
+bool ItemManagerBridge::createClaimFunc(int foundReportID, int lostReportID)
+{
+    if (!loginBridge.isDepartment())
+        return false;
+
+    try
+    {
+        return itemManager.createClaim(foundReportID, lostReportID);
+    }
+    catch (const std::exception &e)
+    {
+        qWarning() << "Could not create claim:" << e.what();
+        return false;
+    }
+}
+
+QVariantMap ItemManagerBridge::getNextPendingClaim()
+{
+    Claim claim;
+    if (loginBridge.isDepartment() && itemManager.getNextPendingClaim(claim))
+        return claimMap(claim);
+
+    return QVariantMap();
+}
+
+bool ItemManagerBridge::reviewClaimFunc(int claimID, bool approved)
+{
+    if (!loginBridge.isDepartment())
+        return false;
+
+    try
+    {
+        return itemManager.reviewClaim(claimID, approved);
+    }
+    catch (const std::exception &e)
+    {
+        qWarning() << "Could not review claim" << claimID << e.what();
+        return false;
+    }
+}
+
+QVariantList ItemManagerBridge::approvedClaims()
+{
+    QVariantList rows;
+    if (!loginBridge.isDepartment())
+        return rows;
+
+    DynamicArray<Claim> claims;
+    itemManager.getApprovedClaims(claims);
+    for (int i = 0; i < claims.getSize(); i++)
+        rows.append(claimMap(claims[i]));
+
+    return rows;
+}
+
+bool ItemManagerBridge::confirmReturnFunc(int claimID)
+{
+    if (!loginBridge.isDepartment())
+        return false;
+
+    try
+    {
+        return itemManager.confirmReturn(claimID);
+    }
+    catch (const std::exception &e)
+    {
+        qWarning() << "Could not confirm return for claim" << claimID << e.what();
+        return false;
+    }
+}
