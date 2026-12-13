@@ -16,4 +16,5 @@ struct User {
     std::string passwordHash;
     Role role;
     uint64_t salt;
+    std::string contactNumber;
 };

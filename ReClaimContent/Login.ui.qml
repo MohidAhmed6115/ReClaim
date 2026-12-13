@@ -8,67 +8,91 @@ Check out https://doc.qt.io/qtcreator/creator-quick-ui-forms.html for details on
 */
 import QtQuick
 import QtQuick.Controls
-import ReClaim
+import QtQuick.Layouts
 
 Rectangle {
-    id: rectangle
-    width: Constants.width
-    height: Constants.height
+    id: root
+    implicitWidth: 900
+    implicitHeight: 600
+    color: "#f6f6fb"
 
-    color: Constants.backgroundColor
+    property alias registerButton: secondaryAction
+    property alias dashboardButton: primaryAction
+    property alias regNo: registrationNumber
+    property alias password: passwordField
+    property alias error: errorLabel
 
-    property alias registerButton: registerButton
-    property alias dashboardButton: dashbaordButton
-    property alias regNo: regNo
-    property alias password: password
-    property alias error: error
+    Rectangle {
+        width: Math.min(parent.width - 48, 440)
+        height: form.implicitHeight + 48
+        anchors.centerIn: parent
+        radius: 10
+        color: "white"
+        border.color: "#ddd9e8"
 
-    TextField {
-        id: regNo
-        x: 781
-        y: 246
-        width: 544
-        height: 103
-        placeholderText: qsTr("Enter your Register Number here")
-    }
+        ColumnLayout {
+            id: form
+            anchors.fill: parent
+            anchors.margins: 24
+            spacing: 8
 
-    TextField {
-        id: password
-        x: 781
-        y: 396
-        width: 544
-        height: 103
-        placeholderText: qsTr("Enter Your Password Here")
-    }
+            Label {
+                Layout.bottomMargin: 12
+                text: qsTr("ReClaim")
+                font.pixelSize: 28
+                font.bold: true
+                color: "#24223b"
+            }
 
-    RoundButton {
-        id: dashbaordButton
-        x: 932
-        y: 575
-        width: 243
-        height: 63
-        text: "Login"
-    }
+            Label {
+                text: qsTr("Registration number")
+                font.bold: true
+            }
 
-    Button {
-        id: registerButton
-        x: 773
-        y: 524
-        width: 187
-        height: 19
-        text: qsTr("Don't have an account? Sign Up")
-    }
+            TextField {
+                id: registrationNumber
+                Layout.fillWidth: true
+                Layout.preferredHeight: 40
+                inputMethodHints: Qt.ImhDigitsOnly
+                validator: IntValidator { bottom: 1 }
+                selectByMouse: true
+            }
 
-    Label {
-        id: error
-        x: 781
-        y: 505
-        width: 528
-        height: 16
-    }
-    states: [
-        State {
-            name: "clicked"
+            Label {
+                text: qsTr("Password")
+                font.bold: true
+            }
+
+            TextField {
+                id: passwordField
+                Layout.fillWidth: true
+                Layout.preferredHeight: 40
+                echoMode: TextInput.Password
+            }
+
+            Label {
+                id: errorLabel
+                Layout.fillWidth: true
+                visible: text !== ""
+                color: "#9a3642"
+                wrapMode: Text.WordWrap
+            }
+
+            ReClaimButton {
+                id: primaryAction
+                Layout.fillWidth: true
+                Layout.topMargin: 8
+                Layout.preferredHeight: 40
+                text: qsTr("Sign in")
+                highlighted: true
+            }
+
+            ReClaimButton {
+                id: secondaryAction
+                Layout.alignment: Qt.AlignHCenter
+                text: qsTr("Create an account")
+                flat: true
+            }
         }
-    ]
+    }
 }

@@ -26,7 +26,8 @@
 ==========================================================================
 */
 
-void saveUser(int internalID, int regNo, std::string name, std::string passwordHash, uint64_t salt, Role role)
+void saveUser(int internalID, int regNo, std::string name, std::string passwordHash,
+              uint64_t salt, Role role, const std::string &contactNumber)
 {
     // For Saving users to the txt file
     std::ofstream outFile("../ReClaim/data/Users.txt", std::ios::app);
@@ -41,9 +42,15 @@ void saveUser(int internalID, int regNo, std::string name, std::string passwordH
             << name << "|"
             << passwordHash << "|"
             << salt << "|"
-            << static_cast<int>(role) << "\n";
+            << static_cast<int>(role);
+
+    if (!contactNumber.empty())
+        outFile << "|" << contactNumber;
+    outFile << '\n';
 
     outFile.close();
+    if (!outFile)
+        throw std::runtime_error("Could not save the user");
 }
 
 void loadUsers(DynamicArray<User> &arrUser)
@@ -77,6 +84,11 @@ void loadUsers(DynamicArray<User> &arrUser)
             currentUser.regNo = std::stoi(regNo);
             currentUser.role = static_cast<Role>(std::stoi(role));
             currentUser.salt = std::stoull(salt);
+
+            // Older records end with the role and have no contact number.
+            std::getline(ss, currentUser.contactNumber, '|');
+            if (!currentUser.contactNumber.empty() && currentUser.contactNumber.back() == '\r')
+                currentUser.contactNumber.pop_back();
         }
         else
         {

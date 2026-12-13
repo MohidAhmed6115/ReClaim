@@ -8,60 +8,74 @@ Check out https://doc.qt.io/qtcreator/creator-quick-ui-forms.html for details on
 */
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Layouts
 
 Rectangle {
     id: root
-    width: 1920
-    height: 1080
-    property alias logoutButton: logoutButton
-    property alias myReports: myReports
-    property alias foundItemReport: foundItemReport
+    implicitWidth: 900
+    implicitHeight: 600
+    color: "#f6f6fb"
+
+    property alias logoutButton: logoutAction
     property alias lostItemReport: lostItemReport
+    property alias foundItemReport: foundItemReport
+    property alias myReports: myReports
 
-    RoundButton {
-        id: logoutButton
-        x: 1720
-        y: 22
-        width: 143
-        height: 53
-        text: "Logout"
-        icon.color: "#ff0000"
-        icon.cache: false
-    }
+    ColumnLayout {
+        width: Math.min(parent.width - 48, 1040)
+        anchors.top: parent.top
+        anchors.topMargin: 32
+        anchors.horizontalCenter: parent.horizontalCenter
+        spacing: 24
 
-    RoundButton {
-        id: lostItemReport
-        x: 205
-        y: 121
-        width: 615
-        height: 662
-        radius: 79
-        text: "REPORT LOST ITEM"
-        font.family: "Arial"
-        font.pointSize: 30
-        icon.width: 30
-    }
+        RowLayout {
+            Layout.fillWidth: true
 
-    RoundButton {
-        id: foundItemReport
-        x: 936
-        y: 121
-        width: 611
-        height: 662
-        radius: 79
-        text: "REPORT FOUND ITEM"
-        font.family: "Arial"
-        font.pointSize: 30
-    }
+            Label {
+                Layout.fillWidth: true
+                text: qsTr("ReClaim")
+                font.pixelSize: 30
+                font.bold: true
+                color: "#24223b"
+            }
 
-    RoundButton {
-        id: myReports
-        x: 198
-        y: 812
-        width: 1339
-        height: 156
-        radius: 50
-        text: "My Reports"
-        font.pointSize: 43
+            ReClaimButton {
+                id: logoutAction
+                text: qsTr("Log out")
+            }
+        }
+
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 14
+
+                ReClaimButton {
+                    id: lostItemReport
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: 1
+                    Layout.preferredHeight: 110
+                    text: qsTr("Report Lost Item")
+                    font.pixelSize: 16
+                    font.bold: true
+                }
+                ReClaimButton {
+                    id: foundItemReport
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: 1
+                    Layout.preferredHeight: 110
+                    text: qsTr("Report Found Item")
+                    font.pixelSize: 16
+                    font.bold: true
+                }
+                ReClaimButton {
+                    id: myReports
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: 1
+                    Layout.preferredHeight: 110
+                    text: qsTr("My Reports")
+                    font.pixelSize: 16
+                    font.bold: true
+                }
+        }
     }
 }

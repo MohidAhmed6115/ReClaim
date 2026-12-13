@@ -17,7 +17,10 @@ public:
 
     int getCurrentUserID() const;
 
-    Q_INVOKABLE QString registrationFunc(int regNo, QString fullName, QString Password);
+    Q_INVOKABLE QString registrationFunc(int regNo, QString fullName, QString password,
+                                         QString contactNumber = QString());
+
+    QString contactNumberForUser(int internalID);
 
     Q_INVOKABLE void logoutFunc();
 

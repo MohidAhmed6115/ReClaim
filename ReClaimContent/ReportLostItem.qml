@@ -8,128 +8,178 @@ Check out https://doc.qt.io/qtcreator/creator-quick-ui-forms.html for details on
 */
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Layouts
 
 Rectangle {
     id: root
-    width: 1920
-    height: 1080
-    property alias error: error
-    property alias submitButton: submitButton
-    property alias incidentDate: incidentDate
-    property alias description: description
-    property alias categoryType: categoryType
-    property alias model: model
-    property alias brand: brand
-    property alias location: location
-    property alias itemColor: itemColor
-    property alias itemName: itemName
-    property alias backButton: backButton
+    implicitWidth: 900
+    implicitHeight: 600
+    color: "#f6f6fb"
 
-    RoundButton {
-        id: backButton
-        x: 78
-        y: 50
-        width: 83
-        height: 48
-        text: "<- BACK"
-    }
+    property alias error: errorLabel
+    property alias submitButton: submitAction
+    property alias incidentDate: incidentDateField
+    property alias description: descriptionField
+    property alias categoryType: categoryField
+    property alias model: modelField
+    property alias brand: brandField
+    property alias location: locationField
+    property alias itemColor: colorField
+    property alias itemName: itemField
+    property alias backButton: backAction
 
-    TextField {
-        id: itemName
-        x: 556
-        y: 200
-        width: 464
-        height: 62
-        placeholderText: qsTr("Item Name")
-    }
+    ScrollView {
+        id: formScroll
+        anchors.fill: parent
+        anchors.margins: 24
+        contentWidth: availableWidth
+        contentHeight: formContent.implicitHeight
+        clip: true
 
-    TextField {
-        id: itemColor
-        x: 556
-        y: 298
-        width: 464
-        height: 62
-        placeholderText: qsTr("Color")
-    }
+        ScrollBar.vertical: ScrollBar {
+            policy: formScroll.contentHeight > formScroll.availableHeight
+                    ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
+        }
 
-    TextField {
-        id: location
-        x: 556
-        y: 396
-        width: 464
-        height: 62
-        placeholderText: qsTr("Location")
-    }
+        Item {
+            width: formScroll.availableWidth
+            implicitHeight: formContent.implicitHeight
 
-    TextField {
-        id: brand
-        x: 556
-        y: 476
-        width: 464
-        height: 62
-        placeholderText: qsTr("Brand (Optional)")
-    }
+            ColumnLayout {
+                id: formContent
+                width: Math.min(parent.width, 720)
+                anchors.horizontalCenter: parent.horizontalCenter
+                spacing: 16
 
-    TextField {
-        id: model
-        x: 556
-        y: 551
-        width: 464
-        height: 62
-        placeholderText: qsTr("Model(Optional)")
-    }
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 14
 
-    ComboBox {
-        id: categoryType
-        x: 556
-        y: 804
-        width: 464
-        height: 40
-        textRole: "text"
-        valueRole: "value"
-        model: [{text:"Electornics", value: 1},
-                {text:"Documents", value: 2,},
-                {text:"Accessories", value: 3},
-                {text:"Bags", value: 3},
-                {text:"Stationery", value: 3},
-                {text:"Clothing", value: 3},
-                {text:"Keys", value: 3},
-                {text:"Others", value: 3}]
-    }
+                    ReClaimButton {
+                        id: backAction
+                        text: qsTr("Back")
+                    }
 
-    TextArea {
-        id: description
-        x: 556
-        y: 629
-        width: 464
-        height: 74
-        placeholderText: qsTr("Description")
-    }
+                    Label {
+                        Layout.fillWidth: true
+                        text: qsTr("Report Lost Item")
+                        font.pixelSize: 28
+                        font.bold: true
+                        color: "#24223b"
+                    }
+                }
 
-    Button {
-        id: submitButton
-        x: 673
-        y: 915
-        width: 200
-        height: 58
-        text: qsTr("Submit")
-    }
+                Rectangle {
+                    Layout.fillWidth: true
+                    implicitHeight: fields.implicitHeight + 40
+                    radius: 10
+                    color: "white"
+                    border.color: "#ddd9e8"
 
-    TextField {
-        id: incidentDate
-        x: 556
-        y: 716
-        width: 464
-        height: 58
-        placeholderText: qsTr("Incidence Date (YYYY-MM-DD)")
-    }
+                    ColumnLayout {
+                        id: fields
+                        anchors.fill: parent
+                        anchors.margins: 20
+                        spacing: 9
 
-    Label {
-        id: error
-        x: 556
-        y: 866
-        width: 464
-        height: 27
-        text: qsTr("")
+                        GridLayout {
+                            Layout.fillWidth: true
+                            columns: 2
+                            uniformCellWidths: true
+                            columnSpacing: 16
+                            rowSpacing: 6
+
+                            Label { text: qsTr("Item name") }
+                            Label { text: qsTr("Category") }
+
+                            TextField {
+                                id: itemField
+                                Layout.fillWidth: true
+                            }
+
+                            ComboBox {
+                                id: categoryField
+                                Layout.fillWidth: true
+                                textRole: "text"
+                                valueRole: "value"
+                                model: [
+                                    { text: qsTr("Electronics"), value: 1 },
+                                    { text: qsTr("Documents"), value: 2 },
+                                    { text: qsTr("Accessories"), value: 3 },
+                                    { text: qsTr("Bags"), value: 4 },
+                                    { text: qsTr("Stationery"), value: 5 },
+                                    { text: qsTr("Clothing"), value: 6 },
+                                    { text: qsTr("Keys"), value: 7 },
+                                    { text: qsTr("Others"), value: 8 }
+                                ]
+                            }
+
+                            Label { text: qsTr("Color") }
+                            Label { text: qsTr("Last seen at") }
+
+                            TextField {
+                                id: colorField
+                                Layout.fillWidth: true
+                            }
+
+                            TextField {
+                                id: locationField
+                                Layout.fillWidth: true
+                            }
+
+                            Label { text: qsTr("Brand (optional)") }
+                            Label { text: qsTr("Model (optional)") }
+
+                            TextField {
+                                id: brandField
+                                Layout.fillWidth: true
+                            }
+
+                            TextField {
+                                id: modelField
+                                Layout.fillWidth: true
+                            }
+                        }
+
+                        Label { text: qsTr("Date lost") }
+
+                        TextField {
+                            id: incidentDateField
+                            Layout.fillWidth: true
+                            placeholderText: qsTr("YYYY-MM-DD")
+                        }
+
+                        Label { text: qsTr("Private description") }
+
+                        TextArea {
+                            id: descriptionField
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: 64
+                            wrapMode: TextEdit.Wrap
+
+                            background: Rectangle {
+                                color: "white"
+                                border.color: descriptionField.activeFocus ? "#48408a" : "#d8d5e5"
+                            }
+                        }
+
+                        Label {
+                            id: errorLabel
+                            Layout.fillWidth: true
+                            visible: text !== ""
+                            wrapMode: Text.WordWrap
+                            color: "#9a3642"
+                        }
+
+                        ReClaimButton {
+                            id: submitAction
+                            Layout.alignment: Qt.AlignRight
+                            text: qsTr("Submit report")
+                            highlighted: true
+                        }
+                    }
+                }
+            }
+        }
     }
 }

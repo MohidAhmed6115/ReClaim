@@ -18,7 +18,8 @@
 void loadUsers(DynamicArray<User> &arrUser); 
 
 
-void saveUser(int internalID, int regNo, std::string name, std::string passwordHash, uint64_t salt, Role role);
+void saveUser(int internalID, int regNo, std::string name, std::string passwordHash,
+              uint64_t salt, Role role, const std::string &contactNumber = "");
 
 
 int loadLastUserInternalID();

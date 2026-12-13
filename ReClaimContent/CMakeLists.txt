@@ -22,6 +22,7 @@ qt6_add_qml_module(ReClaimContent
         "Screen01.ui.qml"
         "PotentialMatches.ui.qml"
         "ClaimsReturns.ui.qml"
+        "ReClaimButton.qml"
 )
 
 

@@ -8,72 +8,150 @@ Check out https://doc.qt.io/qtcreator/creator-quick-ui-forms.html for details on
 */
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Layouts
 
 Rectangle {
     id: root
-    width: 1920
-    height: 1080
+    implicitWidth: 900
+    implicitHeight: 600
+    color: "#f6f6fb"
 
-    property alias loginButton: loginButton
-    property alias regNo: regNo
-    property alias fullName: fullName
-    property alias password: password
-    property alias error: error
-    property alias signUpButton: signUpButton
+    property alias loginButton: secondaryAction
+    property alias regNo: registrationNumber
+    property alias fullName: nameField
+    property alias password: passwordField
+    property alias contactNumber: contactField
+    property alias error: errorLabel
+    property alias signUpButton: primaryAction
 
-    TextField {
-        id: regNo
-        x: 790
-        y: 324
-        width: 358
-        height: 56
-        placeholderText: qsTr("Register Number")
-    }
+    ScrollView {
+        id: registrationScroll
+        anchors.fill: parent
+        anchors.margins: 16
+        contentWidth: formArea.width
+        contentHeight: formCard.implicitHeight + 16
+        clip: true
 
-    TextField {
-        id: fullName
-        x: 790
-        y: 396
-        width: 358
-        height: 56
-        placeholderText: qsTr("Name")
-    }
+        ScrollBar.vertical: ScrollBar {
+            policy: registrationScroll.contentHeight > registrationScroll.height
+                    ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
+        }
 
-    TextField {
-        id: password
-        x: 790
-        y: 479
-        width: 358
-        height: 56
-        placeholderText: qsTr("Password")
-    }
+        Item {
+            id: formArea
+            width: registrationScroll.width - 16
+            height: Math.max(registrationScroll.height, formCard.implicitHeight + 16)
 
-    RoundButton {
-        id: signUpButton
-        x: 873
-        y: 591
-        width: 175
-        height: 50
-        text: "Sign Up"
-    }
+            Rectangle {
+                id: formCard
+                width: Math.min(parent.width - 16, 440)
+                height: implicitHeight
+                implicitHeight: form.implicitHeight + 48
+                anchors.horizontalCenter: parent.horizontalCenter
+                y: Math.max(8, Math.floor((registrationScroll.height - height) / 2))
+                radius: 10
+                color: "white"
+                border.color: "#ddd9e8"
 
-    Button {
-        id: loginButton
-        x: 780
-        y: 562
-        width: 193
-        height: 16
-        opacity: 0.6
-        text: qsTr("Already have an account? Log In")
-        icon.color: "#ffffff"
-    }
+                ColumnLayout {
+                    id: form
+                    anchors.top: parent.top
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.margins: 24
+                    spacing: 8
 
-    Label {
-        id: error
-        x: 790
-        y: 541
-        width: 358
-        height: 16
-        text: qsTr("Label")
+                    Label {
+                        Layout.bottomMargin: 12
+                        text: qsTr("Create your account")
+                        font.pixelSize: 28
+                        font.bold: true
+                        color: "#24223b"
+                    }
+
+                    Label {
+                        text: qsTr("Full name")
+                        font.bold: true
+                    }
+
+                    TextField {
+                        id: nameField
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 40
+                        selectByMouse: true
+                    }
+
+                    Label {
+                        text: qsTr("Registration number")
+                        font.bold: true
+                    }
+
+                    TextField {
+                        id: registrationNumber
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 40
+                        inputMethodHints: Qt.ImhDigitsOnly
+                        validator: IntValidator { bottom: 1 }
+                        selectByMouse: true
+                    }
+
+                    Label {
+                        text: qsTr("Password")
+                        font.bold: true
+                    }
+
+                    TextField {
+                        id: passwordField
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 40
+                        echoMode: TextInput.Password
+                    }
+
+                    Label {
+                        text: qsTr("Contact number (optional)")
+                        font.bold: true
+                    }
+
+                    TextField {
+                        id: contactField
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 40
+                        inputMethodHints: Qt.ImhDialableCharactersOnly
+                        selectByMouse: true
+                    }
+
+                    Label {
+                        Layout.fillWidth: true
+                        text: qsTr("Department staff may use this number to arrange pickup.")
+                        wrapMode: Text.WordWrap
+                        color: "#59566f"
+                    }
+
+                    Label {
+                        id: errorLabel
+                        Layout.fillWidth: true
+                        visible: text !== ""
+                        color: "#9a3642"
+                        wrapMode: Text.WordWrap
+                    }
+
+                    ReClaimButton {
+                        id: primaryAction
+                        Layout.fillWidth: true
+                        Layout.topMargin: 8
+                        Layout.preferredHeight: 40
+                        text: qsTr("Create account")
+                        highlighted: true
+                    }
+
+                    ReClaimButton {
+                        id: secondaryAction
+                        Layout.alignment: Qt.AlignHCenter
+                        text: qsTr("Back to sign in")
+                        flat: true
+                    }
+                }
+            }
+        }
     }
 }

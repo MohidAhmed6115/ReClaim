@@ -25,7 +25,7 @@ Rectangle {
         anchors.margins: 24
         spacing: 16
 
-        Button {
+        ReClaimButton {
             id: backAction
             text: qsTr("Back")
         }
@@ -59,13 +59,15 @@ Rectangle {
             spacing: 8
             clip: true
 
-            ScrollBar.vertical: ScrollBar {}
+            ScrollBar.vertical: ScrollBar {
+                id: matchesScrollBar
+            }
 
             delegate: Rectangle {
                 id: matchRow
                 required property var modelData
 
-                width: matchesView.width
+                width: matchesView.width - matchesScrollBar.width - 4
                 height: 64
                 radius: 8
                 color: "white"
@@ -90,9 +92,10 @@ Rectangle {
                         color: "#5144a5"
                     }
 
-                    Button {
+                    ReClaimButton {
                         property int lostReportID: matchRow.modelData.reportID
                         text: qsTr("Create Claim")
+                        highlighted: true
                         ButtonGroup.group: claimGroup
                     }
                 }

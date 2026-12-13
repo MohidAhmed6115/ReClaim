@@ -5,10 +5,24 @@ import ReClaim
 Window {
     id: app
 
-    width: 1920
-    height: 1080
+    width: Math.min(1240, Screen.desktopAvailableWidth)
+    height: Math.min(800, Screen.desktopAvailableHeight)
+    minimumWidth: 720
+    minimumHeight: 520
     visible: true
     title: "ReClaim"
+
+    palette.window: "#f6f6fb"
+    palette.windowText: "#24223b"
+    palette.text: "#24223b"
+    palette.buttonText: "#24223b"
+    palette.button: "#eeedf5"
+    palette.base: "#ffffff"
+    palette.dark: "#48408a"
+    palette.brightText: "#ffffff"
+    palette.highlight: "#48408a"
+    palette.highlightedText: "#ffffff"
+    palette.mid: "#d8d5e5"
 
     function signIn(screen) {
         const regNo = Number(screen.regNo.text)
@@ -31,6 +45,32 @@ Window {
         stackView.replace(loginPage)
     }
 
+    function submitReport(screen, reportType) {
+        const itemName = screen.itemName.text.trim()
+        const itemColor = screen.itemColor.text.trim()
+        const brand = screen.brand.text.trim()
+        const model = screen.model.text.trim()
+        const location = screen.location.text.trim()
+        const date = screen.incidentDate.text.trim()
+        // Each report occupies one line in Reports.txt.
+        const description = screen.description.text.trim().replace(/[\r\n]+/g, " ")
+        const fields = [itemName, itemColor, brand, model, location, date, description]
+        for (var i = 0; i < fields.length; i++) {
+            if (fields[i].indexOf("|") !== -1) {
+                screen.error.text = qsTr("Remove the | character from your report.")
+                return
+            }
+        }
+
+        const result = itemManager.reportFunc(itemName, screen.categoryType.currentValue,
+                                              itemColor, brand, model, location,
+                                              date, description, reportType)
+        if (result === "")
+            stackView.pop()
+        else
+            screen.error.text = result
+    }
+
     StackView {
         id: stackView
         anchors.fill: parent
@@ -42,6 +82,8 @@ Window {
 
         Login {
             id: loginScreen
+
+            password.onAccepted: app.signIn(loginScreen)
 
             Connections {
                 target: loginScreen.registerButton
@@ -80,9 +122,18 @@ Window {
 
                 function onClicked() {
                     const regNo = Number(registerScreen.regNo.text)
-                    const name = registerScreen.fullName.text
+                    const name = registerScreen.fullName.text.trim()
                     const password = registerScreen.password.text
-                    const result = auth.registrationFunc(regNo, name, password)
+                    if (!registerScreen.regNo.acceptableInput) {
+                        registerScreen.error.text = qsTr("Enter a valid registration number.")
+                        return
+                    }
+                    if (name.indexOf("|") !== -1) {
+                        registerScreen.error.text = qsTr("Remove the | character from your name.")
+                        return
+                    }
+                    const result = auth.registrationFunc(regNo, name, password,
+                                                         registerScreen.contactNumber.text)
 
                     if (result === "") {
                         stackView.pop()
@@ -153,23 +204,7 @@ Window {
                 target: lostScreen.submitButton
 
                 function onClicked() {
-                    const result = itemManager.reportFunc(
-                        lostScreen.itemName.text,
-                        lostScreen.categoryType.currentValue,
-                        lostScreen.itemColor.text,
-                        lostScreen.brand.text,
-                        lostScreen.model.text,
-                        lostScreen.location.text,
-                        lostScreen.incidentDate.text,
-                        lostScreen.description.text,
-                        1
-                    )
-
-                    if (result === "") {
-                        stackView.pop()
-                    } else {
-                        lostScreen.error.text = result
-                    }
+                    app.submitReport(lostScreen, 1)
                 }
             }
         }
@@ -193,23 +228,7 @@ Window {
                 target: foundScreen.submitButton
 
                 function onClicked() {
-                    const result = itemManager.reportFunc(
-                        foundScreen.itemName.text,
-                        foundScreen.categoryType.currentValue,
-                        foundScreen.itemColor.text,
-                        foundScreen.brand.text,
-                        foundScreen.model.text,
-                        foundScreen.location.text,
-                        foundScreen.incidentDate.text,
-                        foundScreen.description.text,
-                        2
-                    )
-
-                    if (result === "") {
-                        stackView.pop()
-                    } else {
-                        foundScreen.error.text = result
-                    }
+                    app.submitReport(foundScreen, 2)
                 }
             }
         }
@@ -251,7 +270,7 @@ Window {
         id: departmentPage
 
         Department {
-            // logoutButton.onClicked: app.signOut()
+            logoutButton.onClicked: app.signOut()
 
             pendingReceipt.onClicked: stackView.push(pendingReceiptsPage, {
                 pendingReports: itemManager.pendingReceipts()
@@ -273,6 +292,15 @@ Window {
 
             backButton.onClicked: stackView.pop()
             cancelButton.onClicked: activeScreen.popup.visible = false
+
+            Connections {
+                target: activeScreen.inspectButtons
+
+                function onClicked(button) {
+                    activeScreen.selectedReport = button.report
+                    activeScreen.popup.visible = true
+                }
+            }
 
             potentialMatchesButton.onClicked: {
                 const report = activeScreen.selectedReport
@@ -384,7 +412,23 @@ Window {
                 width: 400
                 title: qsTr("Confirm Return")
                 modal: true
-                standardButtons: Dialog.Ok | Dialog.Cancel
+
+                footer: DialogButtonBox {
+                    alignment: Qt.AlignRight
+                    spacing: 8
+                    padding: 12
+
+                    ReClaimButton {
+                        text: qsTr("Cancel")
+                        DialogButtonBox.buttonRole: DialogButtonBox.RejectRole
+                    }
+
+                    ReClaimButton {
+                        text: qsTr("Confirm return")
+                        highlighted: true
+                        DialogButtonBox.buttonRole: DialogButtonBox.AcceptRole
+                    }
+                }
 
                 Label {
                     width: parent.width
@@ -411,13 +455,17 @@ Window {
             id: receiptScreen
 
             backButton.onClicked: stackView.pop()
-            cancelButton.onClicked: receiptScreen.popup.visible = false
+            cancelButton.onClicked: {
+                receiptScreen.receiptError = ""
+                receiptScreen.popup.visible = false
+            }
 
             Connections {
                 target: receiptScreen.receiptButtons
 
                 function onClicked(button) {
                     receiptScreen.selectedReport = button.report
+                    receiptScreen.receiptError = ""
                     receiptScreen.popup.visible = true
                 }
             }
@@ -433,7 +481,7 @@ Window {
                 )
 
                 if (!updated) {
-                    console.warn("Could not confirm receipt for report", report.reportID)
+                    receiptScreen.receiptError = qsTr("Could not confirm receipt. Please try again.")
                     return
                 }
 
@@ -460,6 +508,7 @@ Window {
                         return
 
                     receiptScreen.selectedReport = receiptScreen.pendingReports[rowIndex]
+                    receiptScreen.receiptError = ""
                     receiptScreen.popup.visible = true
                 }
             }

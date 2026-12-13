@@ -296,7 +296,11 @@ QVariantList ItemManagerBridge::approvedClaims()
     DynamicArray<Claim> claims;
     itemManager.getApprovedClaims(claims);
     for (int i = 0; i < claims.getSize(); i++)
-        rows.append(claimMap(claims[i]));
+    {
+        QVariantMap row = claimMap(claims[i]);
+        row["contactNumber"] = loginBridge.contactNumberForUser(claims[i].claimantID);
+        rows.append(row);
+    }
 
     return rows;
 }

@@ -77,7 +77,7 @@ public:
     }
 
     void registerUser(int regNo, std::string name,
-                      std::string password, Role role);
+                      std::string password, Role role, const std::string &contactNumber = "");
 
     bool loginUser(int regNo, std::string password);
 
@@ -86,6 +86,8 @@ public:
     bool isUserLoggedIn() const;
 
     int getCurrentUserID() const;
+
+    std::string getDepartmentContactNumber(int internalID);
 
     Role getCurrentRole() const;
 };

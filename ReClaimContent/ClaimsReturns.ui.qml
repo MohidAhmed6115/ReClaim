@@ -29,7 +29,7 @@ Rectangle {
         anchors.margins: 24
         spacing: 16
 
-        Button {
+        ReClaimButton {
             id: backAction
             text: qsTr("Back")
         }
@@ -124,12 +124,13 @@ Rectangle {
                     RowLayout {
                         visible: page.hasPendingClaim
 
-                        Button {
+                        ReClaimButton {
                             id: approveAction
                             text: qsTr("Approve")
+                            highlighted: true
                         }
 
-                        Button {
+                        ReClaimButton {
                             id: rejectAction
                             text: qsTr("Reject")
                         }
@@ -170,18 +171,22 @@ Rectangle {
                         clip: true
                         spacing: 8
 
-                        ScrollBar.vertical: ScrollBar {}
+                        ScrollBar.vertical: ScrollBar {
+                            id: approvedScrollBar
+                        }
 
                         delegate: Rectangle {
                             id: approvedRow
                             required property var modelData
+                            readonly property string contactNumber: modelData.contactNumber || ""
 
-                            width: approvedView.width
-                            height: 78
+                            width: approvedView.width - approvedScrollBar.width - 4
+                            height: Math.max(84, approvedDetails.implicitHeight + 20)
                             radius: 8
                             color: "#f6f6fb"
 
                             RowLayout {
+                                id: approvedDetails
                                 anchors.fill: parent
                                 anchors.margins: 10
                                 spacing: 8
@@ -201,11 +206,39 @@ Rectangle {
                                                                          .arg(approvedRow.modelData.lostReportID)
                                         elide: Text.ElideRight
                                     }
+
+                                    RowLayout {
+                                        Layout.fillWidth: true
+                                        visible: approvedRow.contactNumber !== ""
+
+                                        Label {
+                                            text: qsTr("Phone")
+                                            color: "#59566f"
+                                        }
+
+                                        TextInput {
+                                            Layout.fillWidth: true
+                                            text: approvedRow.contactNumber
+                                            readOnly: true
+                                            selectByMouse: true
+                                            color: "#24223b"
+                                            Accessible.name: qsTr("Claimant phone number")
+                                        }
+                                    }
+
+                                    Label {
+                                        Layout.fillWidth: true
+                                        visible: approvedRow.contactNumber === ""
+                                        text: qsTr("No contact number on file")
+                                        color: "#59566f"
+                                        elide: Text.ElideRight
+                                    }
                                 }
 
-                                Button {
+                                ReClaimButton {
                                     property int claimID: approvedRow.modelData.claimID
                                     text: qsTr("Confirm Return")
+                                    highlighted: true
                                     ButtonGroup.group: returnGroup
                                 }
                             }

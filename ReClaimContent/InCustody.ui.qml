@@ -9,6 +9,7 @@ Rectangle {
     property alias backButton: backAction
     property alias activeList: activeView
     property alias potentialMatchesButton: matchesAction
+    property alias inspectButtons: inspectGroup
 
     implicitWidth: 900
     implicitHeight: 600
@@ -16,6 +17,11 @@ Rectangle {
     property alias popup: popup
     property alias cancelButton: cancelButton
     property var selectedReport: null
+
+    ButtonGroup {
+        id: inspectGroup
+        exclusive: false
+    }
 
     Item {
         id: popup
@@ -31,7 +37,7 @@ Rectangle {
 
         Rectangle {
             id: detailsPanel
-            width: 480
+            width: Math.min(480, page.width - 32)
             height: 320
             radius: 12
             border.color: "#E2E0EC"
@@ -45,6 +51,7 @@ Rectangle {
                 columns: 2
                 anchors.fill: parent
                 anchors.leftMargin: 50
+                anchors.rightMargin: 24
                 anchors.bottomMargin: 60
                 anchors.topMargin: 50
 
@@ -168,21 +175,23 @@ Rectangle {
                 }
             }
 
-            RoundButton {
+            ReClaimButton {
                 id: cancelButton
-                x: 438
-                y: 0
+                anchors.right: parent.right
+                anchors.top: parent.top
                 width: 42
-                height: 31
-                text: "X"
-                font.bold: true
-                font.pointSize: 16
-                palette.button: "#FFFFFF"
-                palette.buttonText: "#FF0000"
+                height: 36
+                horizontalPadding: 6
+                verticalPadding: 4
+                text: qsTr("×")
+                Accessible.name: qsTr("Close details")
+                font.pixelSize: 22
+                flat: true
             }
-            Button {
+            ReClaimButton {
                 id: matchesAction
                 text: qsTr("Potential Matches")
+                highlighted: true
                 anchors.right: parent.right
                 anchors.bottom: parent.bottom
                 anchors.margins: 16
@@ -196,7 +205,7 @@ Rectangle {
         spacing: 16
         enabled: !popup.visible
 
-        Button {
+        ReClaimButton {
             id: backAction
             text: qsTr("Back")
         }
@@ -217,25 +226,29 @@ Rectangle {
             spacing: 8
             clip: true
 
-            ScrollBar.vertical: ScrollBar {}
+            ScrollBar.vertical: ScrollBar {
+                id: activeScrollBar
+            }
 
             delegate: Rectangle {
                 id: activeRow
                 required property var modelData
 
-                width: activeView.width
+                width: activeView.width - activeScrollBar.width - 4
                 height: 76
                 radius: 8
                 color: "white"
                 border.color: "#e2e0ec"
 
-                RowLayout {
+                Item {
                     anchors.fill: parent
                     anchors.margins: 14
-                    spacing: 16
 
                     ColumnLayout {
-                        Layout.fillWidth: true
+                        id: itemColumn
+                        anchors.left: parent.left
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: Math.floor(parent.width * 0.32)
 
                         Label {
                             Layout.fillWidth: true
@@ -245,22 +258,39 @@ Rectangle {
                         }
 
                         Label {
-                            text: "Report #" + activeRow.modelData.reportID
+                            text: qsTr("Report #%1").arg(activeRow.modelData.reportID)
+                            color: "#59566f"
                         }
                     }
 
                     ColumnLayout {
-                        Layout.fillWidth: true
+                        anchors.left: itemColumn.right
+                        anchors.leftMargin: 16
+                        anchors.right: inspectAction.left
+                        anchors.rightMargin: 16
+                        anchors.verticalCenter: parent.verticalCenter
 
                         Label {
                             Layout.fillWidth: true
-                            text: "Found at " + activeRow.modelData.location
+                            text: qsTr("Found at %1").arg(activeRow.modelData.location)
                             elide: Text.ElideRight
                         }
 
                         Label {
-                            text: "Reported on " + activeRow.modelData.reportedDate
+                            Layout.fillWidth: true
+                            text: qsTr("Reported on %1").arg(activeRow.modelData.reportedDate)
+                            elide: Text.ElideRight
+                            color: "#59566f"
                         }
+                    }
+
+                    ReClaimButton {
+                        id: inspectAction
+                        property var report: activeRow.modelData
+                        anchors.right: parent.right
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: qsTr("Review item")
+                        ButtonGroup.group: inspectGroup
                     }
                 }
             }

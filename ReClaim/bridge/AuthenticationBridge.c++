@@ -10,12 +10,14 @@ Q_INVOKABLE bool AuthenticationBridge::loginFunc(int regNo, QString password)
         return auth.getCurrentUserID();
     }
 
-Q_INVOKABLE QString AuthenticationBridge::registrationFunc(int regNo, QString fullName, QString Password)
+Q_INVOKABLE QString AuthenticationBridge::registrationFunc(int regNo, QString fullName, QString password,
+                                                            QString contactNumber)
     {
 
         try
         {
-            auth.registerUser(regNo, fullName.toStdString(), Password.toStdString(), Role::Student);
+            auth.registerUser(regNo, fullName.toStdString(), password.toStdString(), Role::Student,
+                              contactNumber.trimmed().toStdString());
         }
         catch (const WeakPassword &e)
         {
@@ -35,6 +37,11 @@ Q_INVOKABLE QString AuthenticationBridge::registrationFunc(int regNo, QString fu
         }
 
         return "";
+    }
+
+    QString AuthenticationBridge::contactNumberForUser(int internalID)
+    {
+        return QString::fromStdString(auth.getDepartmentContactNumber(internalID));
     }
 
     Q_INVOKABLE void AuthenticationBridge::logoutFunc()

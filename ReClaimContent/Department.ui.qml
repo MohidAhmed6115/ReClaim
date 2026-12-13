@@ -8,48 +8,74 @@ Check out https://doc.qt.io/qtcreator/creator-quick-ui-forms.html for details on
 */
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Layouts
 
 Rectangle {
     id: root
-    width: 1920
-    height: 1080
-    property alias claimsReturns: claimsReturns
-    property alias inCustody: inCustody
+    implicitWidth: 900
+    implicitHeight: 600
+    color: "#f6f6fb"
+
+    property alias logoutButton: logoutAction
     property alias pendingReceipt: pendingReceipt
+    property alias inCustody: inCustody
+    property alias claimsReturns: claimsReturns
 
-    Button {
-        id: pendingReceipt
-        x: 142
-        y: 247
-        width: 289
-        height: 116
-        text: qsTr("Pending Receipts")
-    }
+    ColumnLayout {
+        width: Math.min(parent.width - 48, 1040)
+        anchors.top: parent.top
+        anchors.topMargin: 32
+        anchors.horizontalCenter: parent.horizontalCenter
+        spacing: 24
 
-    Button {
-        id: inCustody
-        x: 593
-        y: 247
-        width: 289
-        height: 116
-        text: qsTr("In Custody")
-    }
+        RowLayout {
+            Layout.fillWidth: true
 
-    Button {
-        id: claimsReturns
-        x: 1485
-        y: 247
-        width: 289
-        height: 116
-        text: qsTr("Claims & Returns")
-    }
+            Label {
+                Layout.fillWidth: true
+                text: qsTr("Department")
+                font.pixelSize: 30
+                font.bold: true
+                color: "#24223b"
+            }
 
-    RoundButton {
-        id: logoutButton
-        x: 1707
-        y: 44
-        width: 154
-        height: 47
-        text: "Logout"
+            ReClaimButton {
+                id: logoutAction
+                text: qsTr("Log out")
+            }
+        }
+
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 14
+
+                ReClaimButton {
+                    id: pendingReceipt
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: 1
+                    Layout.preferredHeight: 110
+                    text: qsTr("Pending Receipts")
+                    font.pixelSize: 16
+                    font.bold: true
+                }
+                ReClaimButton {
+                    id: inCustody
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: 1
+                    Layout.preferredHeight: 110
+                    text: qsTr("In Custody")
+                    font.pixelSize: 16
+                    font.bold: true
+                }
+                ReClaimButton {
+                    id: claimsReturns
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: 1
+                    Layout.preferredHeight: 110
+                    text: qsTr("Claims & Returns")
+                    font.pixelSize: 16
+                    font.bold: true
+                }
+        }
     }
 }

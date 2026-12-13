@@ -8,136 +8,107 @@ Check out https://doc.qt.io/qtcreator/creator-quick-ui-forms.html for details on
 */
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Layouts
 
 Rectangle {
     id: root
-    width: 1920
-    height: 1080
+    implicitWidth: 900
+    implicitHeight: 600
+    color: "#f6f6fb"
 
     property var currentReport: null
-    property alias previousButton: previousButton
-    property alias nextButton: nextButton
-    property alias backButton: backButton
+    readonly property bool hasReport: currentReport !== null
+                                      && currentReport.itemName !== undefined
+    property alias previousButton: previousAction
+    property alias nextButton: nextAction
+    property alias backButton: backAction
 
-    RoundButton {
-        id: backButton
-        x: 34
-        y: 32
-        width: 206
-        height: 76
-        text: "<- BACK"
-    }
+    ColumnLayout {
+        width: Math.min(parent.width - 48, 720)
+        anchors.top: parent.top
+        anchors.topMargin: 24
+        anchors.horizontalCenter: parent.horizontalCenter
+        spacing: 16
 
-    Rectangle {
-        id: currentReport
-        x: 528
-        y: 346
-        width: 792
-        height: 274
-        color: "#efbcbc"
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 14
 
-        Label {
-            id: itemName
-            x: 16
-            y: 24
-            width: 416
-            height: 89
-            font.pointSize: 25
-            text: root.currentReport
-                  && root.currentReport.itemName ? root.currentReport.itemName : ""
+            ReClaimButton {
+                id: backAction
+                text: qsTr("Back")
+            }
+
+            Label {
+                Layout.fillWidth: true
+                text: qsTr("My Reports")
+                font.pixelSize: 28
+                font.bold: true
+                color: "#24223b"
+            }
         }
 
         Label {
-            id: label1
-            x: 16
-            y: 136
-            width: 213
-            height: 47
-            text: qsTr("REPORT TYPE")
-            font.pointSize: 25
+            visible: !root.hasReport
+            text: qsTr("You haven’t submitted any reports.")
+            color: "#59566f"
         }
 
-        Label {
-            id: reportType
-            x: 16
-            y: 189
-            width: 323
-            height: 37
-            font.pointSize: 22
-            text: root.currentReport
-                  && root.currentReport.reportType ? root.currentReport.reportType : ""
+        Rectangle {
+            Layout.fillWidth: true
+            visible: root.hasReport
+            implicitHeight: reportDetails.implicitHeight + 40
+            color: "white"
+            border.color: "#ddd9e8"
+            radius: 10
+
+            ColumnLayout {
+                id: reportDetails
+                anchors.fill: parent
+                anchors.margins: 20
+                spacing: 10
+
+                Label {
+                    Layout.fillWidth: true
+                    text: root.hasReport ? root.currentReport.itemName : ""
+                    color: "#24223b"
+                    font.pixelSize: 22
+                    font.bold: true
+                    wrapMode: Text.WordWrap
+                }
+
+                Label {
+                    Layout.fillWidth: true
+                    text: root.hasReport
+                          ? qsTr("%1 report · %2").arg(root.currentReport.reportType)
+                                                   .arg(root.currentReport.status)
+                          : ""
+                    wrapMode: Text.WordWrap
+                }
+
+                Label {
+                    text: root.hasReport
+                          ? qsTr("Submitted %1").arg(root.currentReport.reportDate) : ""
+                    color: "#59566f"
+                }
+            }
         }
 
-        Label {
-            id: label3
-            x: 464
-            y: 136
-            width: 213
-            height: 47
-            text: qsTr("Submitted")
-            font.pointSize: 25
-        }
+        RowLayout {
+            Layout.fillWidth: true
+            visible: root.hasReport
 
-        Label {
-            id: reportDate
-            x: 464
-            y: 189
-            width: 312
-            height: 39
-            font.pointSize: 22
-            text: root.currentReport
-                  && root.currentReport.reportDate ? root.currentReport.reportDate : ""
-        }
+            ReClaimButton {
+                id: previousAction
+                text: qsTr("Previous")
+            }
 
-        Label {
-            id: status
-            x: 464
-            y: 24
-            width: 307
-            height: 46
-            text: root.currentReport
-                  && root.currentReport.status ? root.currentReport.status : ""
-            font.pointSize: 25
-        }
-    }
+            Item { Layout.fillWidth: true }
 
-    Rectangle {
-        id: rectangle1
-        x: 528
-        y: 652
-        width: 792
-        height: 74
-        color: "#ffffff"
-
-        Button {
-            id: previousButton
-            x: 16
-            y: 8
-            width: 153
-            height: 58
-            text: qsTr("Previous")
-        }
-
-        Button {
-            id: nextButton
-            x: 596
-            y: 8
-            width: 153
-            height: 58
-            text: qsTr("Next")
-        }
-
-        Label {
-            id: reportNo
-            x: 237
-            y: 8
-            width: 303
-            height: 58
-            horizontalAlignment: Text.AlignHCenter
-            verticalAlignment: Text.AlignVCenter
-            font.pointSize: 24
-            text: root.currentReport
-                  && root.currentReport.reportType ? root.currentReport.reportType : ""
+            ReClaimButton {
+                id: nextAction
+                text: qsTr("Next")
+            }
         }
     }
 }

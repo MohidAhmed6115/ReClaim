@@ -12,6 +12,7 @@ Rectangle {
     property alias receiptButtons: receiptGroup
     property string pageTitle: qsTr("Pending Receipts")
     property string emptyMessage: qsTr("No pending receipts")
+    property string receiptError: ""
 
     implicitWidth: 900
     implicitHeight: 600
@@ -40,7 +41,7 @@ Rectangle {
         Rectangle {
             id: detailsPanel
             width: Math.min(480, page.width - 32)
-            height: 320
+            height: errorLabel.visible ? 360 : 320
             radius: 12
             border.color: "#E2E0EC"
             border.width: 1
@@ -54,7 +55,7 @@ Rectangle {
                 anchors.fill: parent
                 anchors.leftMargin: 50
                 anchors.rightMargin: 24
-                anchors.bottomMargin: 60
+                anchors.bottomMargin: errorLabel.visible ? 100 : 60
                 anchors.topMargin: 50
 
                 Label {
@@ -177,20 +178,21 @@ Rectangle {
                 }
             }
 
-            RoundButton {
+            ReClaimButton {
                 id: cancelButton
                 anchors.top: parent.top
                 anchors.right: parent.right
                 width: 42
-                height: 31
-                text: "X"
-                font.bold: true
-                font.pointSize: 16
-                palette.button: "#FFFFFF"
-                palette.buttonText: "#FF0000"
+                height: 36
+                horizontalPadding: 6
+                verticalPadding: 4
+                text: qsTr("×")
+                Accessible.name: qsTr("Close details")
+                font.pixelSize: 22
+                flat: true
             }
 
-            Button {
+            ReClaimButton {
                 id: confirmReceiptAction
 
                 text: qsTr("Confirm receipt")
@@ -202,6 +204,20 @@ Rectangle {
                 anchors.bottomMargin: 16
 
                 enabled: page.selectedReport !== null
+                highlighted: true
+            }
+
+            Label {
+                id: errorLabel
+                visible: page.receiptError !== ""
+                text: page.receiptError
+                color: "#9a3642"
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.bottom: confirmReceiptAction.top
+                anchors.margins: 12
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.WordWrap
             }
         }
     }
@@ -212,7 +228,7 @@ Rectangle {
         spacing: 16
         enabled: !popup.visible
 
-        Button {
+        ReClaimButton {
             id: backAction
             text: qsTr("Back")
         }
@@ -268,6 +284,7 @@ Rectangle {
                             Layout.fillWidth: true
                             text: qsTr("Report #%1").arg(receiptRow.modelData.reportID)
                             elide: Text.ElideRight
+                            color: "#59566f"
                         }
                     }
 
@@ -288,10 +305,11 @@ Rectangle {
                             Layout.fillWidth: true
                             text: qsTr("Reported on %1").arg(receiptRow.modelData.reportedDate)
                             elide: Text.ElideRight
+                            color: "#59566f"
                         }
                     }
 
-                    Button {
+                    ReClaimButton {
                         id: reviewReceiptAction
                         property var report: receiptRow.modelData
                         anchors.right: parent.right

@@ -5,6 +5,34 @@
 #include "../models/User.h"
 #include "../models/RegNoIndex.h"
 
+static std::string normalizeContactNumber(const std::string &contactNumber)
+{
+    if (contactNumber.empty())
+        return "";
+
+    const char *message = "Enter a phone number with 7 to 15 digits or leave it blank.";
+    std::string number;
+    int digits = 0;
+
+    for (char character : contactNumber)
+    {
+        if (character >= '0' && character <= '9')
+        {
+            number += character;
+            digits++;
+        }
+        else if (character == '+' && number.empty())
+            number += character;
+        else if (character != ' ' && character != '-' && character != '(' && character != ')')
+            throw std::runtime_error(message);
+    }
+
+    if (digits < 7 || digits > 15)
+        throw std::runtime_error(message);
+
+    return number;
+}
+
 int Authentication::generateInternalID()
 {
     return ++lastInternalID;
@@ -34,7 +62,7 @@ bool Authentication::isSaltUnique(uint64_t salt)
     return true;
 }
 void Authentication::registerUser(int regNo, std::string name,
-                  std::string password, Role role)
+                  std::string password, Role role, const std::string &contactNumber)
 {
 
     if (name.empty())
@@ -45,6 +73,8 @@ void Authentication::registerUser(int regNo, std::string name,
 
     if (binarySearch(sArrUser, regNo) != -1)
         throw alreadyExists("RegNo already exists");
+
+    const std::string number = normalizeContactNumber(contactNumber);
 
     uint64_t salt;
 
@@ -58,6 +88,7 @@ void Authentication::registerUser(int regNo, std::string name,
     newUser.regNo = regNo;
     newUser.name = name;
     newUser.role = role;
+    newUser.contactNumber = number;
     newUser.salt = salt;
     newUser.passwordHash = hashing(password, salt);
     newUser.internalID = generateInternalID();
@@ -72,7 +103,8 @@ void Authentication::registerUser(int regNo, std::string name,
         newUser.name,
         newUser.passwordHash,
         newUser.salt,
-        newUser.role);
+        newUser.role,
+        newUser.contactNumber);
 
     // Updating primary array
     pArrUser.append(newUser);
@@ -136,6 +168,23 @@ bool Authentication::isUserLoggedIn() const
 int Authentication::getCurrentUserID() const
 {
     return currentUserID;
+}
+
+std::string Authentication::getDepartmentContactNumber(int internalID)
+{
+    if (!isLoggedIn || currentRole != Role::Department)
+        return "";
+
+    try
+    {
+        int index = binarySearch(pArrUser, internalID);
+        return pArrUser[index].contactNumber;
+    }
+    catch (const std::runtime_error &)
+    {
+        // A saved claim can refer to a user record that has since been removed.
+        return "";
+    }
 }
 
 Role Authentication::getCurrentRole() const
