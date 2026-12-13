@@ -6,6 +6,7 @@
 
 // Strcutre Imports
 #include "../structures/DynamicArray.h"
+#include "../structures/Queue.h"
 
 // Model Imports
 #include "../models/User.h"
@@ -36,6 +37,6 @@ void loadReport(Category (&categories)[8]);
 
 void changeReportStatus(int index, int status);
 
-void loadClaims();
+void loadClaims(Queue<Claim> claims);
 
-void saveClaims(const DynamicArray<Claim>& claims);
+void saveClaims(const Claim& claim);

@@ -23,8 +23,6 @@ public:
     }
 
     // Prevent unsafe shalslow copying
-    DynamicArray(const DynamicArray&) = delete;
-    DynamicArray& operator=(const DynamicArray&) = delete;
 
     // Append an element
     void append(const T& data);

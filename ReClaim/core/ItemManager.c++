@@ -5,9 +5,13 @@
 #include "../util/FileManager.h"
 #include "../util/utils.h"
 
-int ItemManager::generateLastInternalID()
+int ItemManager::generateLastReportInternalID()
 {
-    return ++lastInternalID;
+    return ++lastReportInternalID;
+}
+
+int ItemManager::generateLastClaimInternalID() {
+    return ++lastClaimInternalID;
 }
 
 bool ItemManager::hasCurrentReport() const
@@ -24,7 +28,7 @@ void ItemManager::setCurrent()
 void ItemManager::submitReport(Item item)
 {
 
-    item.itemID = generateLastInternalID();
+    item.itemID = generateLastReportInternalID();
 
     std::time_t now = std::time(nullptr);
     std::tm *localTime = std::localtime(&now);
@@ -274,4 +278,22 @@ void ItemManager::findPotentialMatches(int foundReportID,
 
         temp = temp->next;
     }
+}
+
+void ItemManager::createClaim(int foundReportID, int lostReportID) {
+    Claim claim;
+
+    Item *item;
+    item = binaryTree.search(lostReportID);
+    int claimantID = item->reporterID;
+
+    claim.claimID = generateLastClaimInternalID();
+    claim.foundReportID = foundReportID;
+    claim.lostReportID = lostReportID;
+    claim.claimantID = claimantID;
+    claim.status = ClaimStatus::Pending;
+
+    saveClaims(claim);
+    claims.enQueue(claim);
+
 }

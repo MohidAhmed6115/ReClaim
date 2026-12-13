@@ -16,6 +16,8 @@ target_sources(${CMAKE_PROJECT_NAME} PUBLIC
     # Data Structures
     "../ReClaim/structures/DynamicArray.h"
     "../ReClaim/structures/SinglyLinkedList.h"
+    "../ReClaim/structures/Queue.h"
+    "../ReClaim/structures/BinarySearchTree.h"
 
     # Algorithms
     "../ReClaim/algorithms/BinarySearch.c++"

@@ -107,9 +107,11 @@ void saveLastReportInternalID(int lastID)
         throw std::runtime_error("Error Opening the file");
 
     int userID = loadLastUserInternalID();
+    int claimID = loadLastClaimInternalID();
 
     file << "userInternalID=" << userID;
     file << "\nreportInternalID=" << lastID;
+    file << "\nclaimInternalID=" << claimID;
 }
 
 // Loading last report Internal ID
@@ -149,9 +151,11 @@ void saveLastUserInternalID(int lastID)
         throw std::runtime_error("Error Opening the file");
 
     int reportID = loadLastReportInternalID();
+    int claimID = loadLastClaimInternalID();
 
     file << "userInternalID=" << lastID;
     file << "\nreportInternalID=" << reportID;
+    file << "\nclaimInternalID=" << claimID;
 }
 
 // Loading last User Internal ID
@@ -167,6 +171,47 @@ int loadLastUserInternalID()
         std::stringstream ss(line);
         std::string internalID;
         std::string txt = "userInternalID";
+        std::string txtID;
+        std::getline(ss, txtID, '=');
+
+        if (txtID == txt)
+        {
+            std::getline(ss, internalID, '=');
+
+            return std::stoi(internalID);
+        }
+    }
+
+    return 0;
+}
+
+// Saving last Claim Internal ID
+void saveLastClaimInternalID(int lastID)
+{
+    std::fstream file("../ReClaim/data/metadata.txt");
+
+    if (!file.is_open())
+        throw std::runtime_error("Error Opening the file");
+
+    int userID = loadLastUserInternalID();
+    int reportID = loadLastReportInternalID();
+
+    file << "userInternalID=" << userID;
+    file << "\nreportInternalID=" << reportID;
+    file << "\nclaimInternalID=" << lastID;
+}
+
+int loadLastClaimInternalID() {
+    
+    std::ifstream inFile("../ReClaim/data/metadata.txt");
+
+    std::string line;
+
+    while (std::getline(inFile, line))
+    {
+        std::stringstream ss(line);
+        std::string internalID;
+        std::string txt = "claimInternalID";
         std::string txtID;
         std::getline(ss, txtID, '=');
 
@@ -338,4 +383,61 @@ void changeReportStatus(int id, int changedStatus)
 
     std::filesystem::rename("../ReClaim/data/temp.txt",
                             "../ReClaim/data/Reports.txt");
+}
+
+/*
+==========================================================================
+
+                Claims File Functions
+
+==========================================================================
+*/
+
+void saveClaims(const Claim &claim)
+{
+    std::ofstream outFile("../ReClaim/data/Reports.txt", std::ios::app);
+
+    if (!outFile.is_open())
+        throw std::runtime_error("Error Opening the file");
+
+    outFile << claim.claimID << '|'
+            << claim.claimantID << '|'
+            << claim.foundReportID << '|'
+            << claim.lostReportID << '|'
+            << static_cast<int>(claim.status);
+}
+
+void loadClaims(Queue<Claim> claims)
+{
+    std::ifstream inFile("../ReClaim/data/Reports.txt", std::ios::app);
+
+    if (!inFile.is_open())
+        throw std::runtime_error("Error Opening the File");
+
+    std::string line;
+
+    Claim claim;
+
+    while (std::getline(inFile, line))
+    {
+        std::stringstream ss(line);
+
+        std::string claimID, foundReportID, lostReportID, claimantID, status;
+        std::getline(ss, claimID, '|');
+        std::getline(ss, foundReportID, '|');
+        std::getline(ss, lostReportID, '|');
+        std::getline(ss, claimantID, '|');
+        std::getline(ss, status, '|');
+
+        if (claimID.empty() || foundReportID.empty() || lostReportID.empty() || claimantID.empty() || status.empty())
+            throw std::runtime_error("Problem With data");
+
+        claim.claimID = std::stoi(claimID);
+        claim.foundReportID = std::stoi(foundReportID);
+        claim.lostReportID = std::stoi(lostReportID);
+        claim.claimantID = std::stoi(claimantID);
+        claim.status = static_cast<ClaimStatus>(std::stoi(status));
+
+        claims.enQueue(claim);
+    }
 }

@@ -2,13 +2,14 @@
 #include <ctime>
 
 // Structures Imports
-#include "../structures/SinglyLinkedList.h"
 #include "../structures/DoubleLinkedList.h"
 #include "../structures/BinarySearchTree.h"
+#include "../structures/Queue.h"
 
 // Model Imports
 #include "../models/Item.h"
 #include "../models/Category.h"
+#include "../models/Claim.h"
 
 // Util Imports
 #include "../util/FileManager.h"
@@ -29,19 +30,23 @@ private:
     DoubleLinkedList<Item> DList;
     DoubleNode<Item> *current = nullptr;
     BinaryTree<Item> binaryTree;
+    Queue<Claim> claims;
 
-    int lastInternalID;
+    int lastReportInternalID, lastClaimInternalID;
 
-    int generateLastInternalID();
+    int generateLastReportInternalID();
+    int generateLastClaimInternalID();
+
 
     void buildReportIndex();
 
 public:
     Category catArr[8];
 
-    ItemManager() : lastInternalID(loadLastReportInternalID())
+    ItemManager() : lastReportInternalID(loadLastReportInternalID()), lastClaimInternalID(loadLastClaimInternalID())
     {
         loadReport(catArr);
+        loadClaims(claims);
         buildReportIndex();
     }
 
@@ -65,4 +70,7 @@ public:
     void clearMyReports();
 
     void findPotentialMatches(int foundReportID, DynamicArray<MatchResult> &matches);
+
+    void createClaim(int foundReportID, int lostReportID);
+
 };
