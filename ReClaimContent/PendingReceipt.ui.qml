@@ -9,6 +9,7 @@ Rectangle {
     property alias backButton: backAction
     property alias receiptList: receiptsView
     property alias confirmReceiptButton: confirmReceiptAction
+    property alias receiptButtons: receiptGroup
     property string pageTitle: qsTr("Pending Receipts")
     property string emptyMessage: qsTr("No pending receipts")
 
@@ -18,6 +19,11 @@ Rectangle {
     property alias popup: popup
     property alias cancelButton: cancelButton
     property var selectedReport: null
+
+    ButtonGroup {
+        id: receiptGroup
+        exclusive: false
+    }
 
     Item {
         id: popup
@@ -33,7 +39,7 @@ Rectangle {
 
         Rectangle {
             id: detailsPanel
-            width: 480
+            width: Math.min(480, page.width - 32)
             height: 320
             radius: 12
             border.color: "#E2E0EC"
@@ -47,6 +53,7 @@ Rectangle {
                 columns: 2
                 anchors.fill: parent
                 anchors.leftMargin: 50
+                anchors.rightMargin: 24
                 anchors.bottomMargin: 60
                 anchors.topMargin: 50
 
@@ -172,8 +179,8 @@ Rectangle {
 
             RoundButton {
                 id: cancelButton
-                x: 438
-                y: 0
+                anchors.top: parent.top
+                anchors.right: parent.right
                 width: 42
                 height: 31
                 text: "X"
@@ -226,25 +233,29 @@ Rectangle {
             spacing: 8
             clip: true
 
-            ScrollBar.vertical: ScrollBar {}
+            ScrollBar.vertical: ScrollBar {
+                id: receiptScrollBar
+            }
 
             delegate: Rectangle {
                 id: receiptRow
                 required property var modelData
 
-                width: receiptsView.width
+                width: receiptsView.width - receiptScrollBar.width - 4
                 height: 76
                 radius: 8
                 color: "white"
                 border.color: "#e2e0ec"
 
-                RowLayout {
+                Item {
                     anchors.fill: parent
                     anchors.margins: 14
-                    spacing: 16
 
                     ColumnLayout {
-                        Layout.fillWidth: true
+                        id: itemColumn
+                        anchors.left: parent.left
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: Math.floor(parent.width * 0.32)
 
                         Label {
                             Layout.fillWidth: true
@@ -254,22 +265,39 @@ Rectangle {
                         }
 
                         Label {
-                            text: "Report #" + receiptRow.modelData.reportID
+                            Layout.fillWidth: true
+                            text: qsTr("Report #%1").arg(receiptRow.modelData.reportID)
+                            elide: Text.ElideRight
                         }
                     }
 
                     ColumnLayout {
-                        Layout.fillWidth: true
+                        anchors.left: itemColumn.right
+                        anchors.leftMargin: 16
+                        anchors.right: reviewReceiptAction.left
+                        anchors.rightMargin: 16
+                        anchors.verticalCenter: parent.verticalCenter
 
                         Label {
                             Layout.fillWidth: true
-                            text: "Found at " + receiptRow.modelData.location
+                            text: qsTr("Found at %1").arg(receiptRow.modelData.location)
                             elide: Text.ElideRight
                         }
 
                         Label {
-                            text: "Reported on " + receiptRow.modelData.reportedDate
+                            Layout.fillWidth: true
+                            text: qsTr("Reported on %1").arg(receiptRow.modelData.reportedDate)
+                            elide: Text.ElideRight
                         }
+                    }
+
+                    Button {
+                        id: reviewReceiptAction
+                        property var report: receiptRow.modelData
+                        anchors.right: parent.right
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: qsTr("Review receipt")
+                        ButtonGroup.group: receiptGroup
                     }
                 }
             }

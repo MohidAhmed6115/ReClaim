@@ -11,7 +11,6 @@ Rectangle {
     readonly property bool hasPendingClaim: pendingClaim !== null
                                             && pendingClaim.claimID !== undefined
     property alias backButton: backAction
-    property alias reviewNextButton: reviewNextAction
     property alias approveButton: approveAction
     property alias rejectButton: rejectAction
     property alias returnButtons: returnGroup
@@ -64,6 +63,7 @@ Rectangle {
                 color: "white"
 
                 ColumnLayout {
+                    id: pendingLayout
                     anchors.fill: parent
                     anchors.margins: 16
                     spacing: 10
@@ -75,9 +75,12 @@ Rectangle {
                         color: "#24223b"
                     }
 
-                    Button {
-                        id: reviewNextAction
-                        text: qsTr("Review Next")
+                    Label {
+                        Layout.fillWidth: true
+                        visible: !page.hasPendingClaim
+                        text: qsTr("No pending claims")
+                        color: "#59566f"
+                        wrapMode: Text.WordWrap
                     }
 
                     Label {
@@ -92,13 +95,18 @@ Rectangle {
                     }
 
                     ScrollView {
+                        id: claimDetails
+                        visible: page.hasPendingClaim
                         Layout.fillWidth: true
-                        Layout.fillHeight: true
+                        Layout.preferredHeight: claimDescription.implicitHeight
+                        Layout.maximumHeight: Math.max(0, pendingLayout.height - 130)
                         contentWidth: availableWidth
+                        contentHeight: claimDescription.implicitHeight
                         clip: true
 
                         Label {
-                            width: parent.width
+                            id: claimDescription
+                            width: claimDetails.availableWidth
                             wrapMode: Text.WordWrap
                             color: "#59566f"
                             text: page.hasPendingClaim
@@ -125,6 +133,10 @@ Rectangle {
                             id: rejectAction
                             text: qsTr("Reject")
                         }
+                    }
+
+                    Item {
+                        Layout.fillHeight: true
                     }
                 }
             }

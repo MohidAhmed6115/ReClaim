@@ -343,7 +343,7 @@ Window {
 
             function showNextClaim() {
                 const claim = itemManager.getNextPendingClaim()
-                claimsScreen.pendingClaim = claim.claimID === undefined ? null : claim
+                claimsScreen.pendingClaim = claim && claim.claimID > 0 ? claim : null
             }
 
             function decideClaim(approved) {
@@ -361,11 +361,7 @@ Window {
             }
 
             backButton.onClicked: stackView.pop()
-
-            reviewNextButton.onClicked: {
-                claimsScreen.showNextClaim()
-                claimsScreen.message = claimsScreen.hasPendingClaim ? "" : qsTr("No pending claims.")
-            }
+            Component.onCompleted: claimsScreen.showNextClaim()
 
             approveButton.onClicked: claimsScreen.decideClaim(true)
             rejectButton.onClicked: claimsScreen.decideClaim(false)
@@ -416,6 +412,15 @@ Window {
 
             backButton.onClicked: stackView.pop()
             cancelButton.onClicked: receiptScreen.popup.visible = false
+
+            Connections {
+                target: receiptScreen.receiptButtons
+
+                function onClicked(button) {
+                    receiptScreen.selectedReport = button.report
+                    receiptScreen.popup.visible = true
+                }
+            }
 
             confirmReceiptButton.onClicked: {
                 const report = receiptScreen.selectedReport
