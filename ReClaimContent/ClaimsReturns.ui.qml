@@ -7,6 +7,7 @@ Rectangle {
 
     property var pendingClaim: null
     property var approvedClaims: []
+    property var returnedClaims: []
     property string message: ""
     readonly property bool hasPendingClaim: pendingClaim !== null
                                             && pendingClaim.claimID !== undefined
@@ -155,11 +156,16 @@ Rectangle {
                     anchors.margins: 16
                     spacing: 10
 
-                    Label {
-                        text: qsTr("Approved claims")
-                        font.pixelSize: 20
-                        font.bold: true
-                        color: "#24223b"
+                    TabBar {
+                        id: claimsTabs
+                        Layout.fillWidth: true
+                        palette.window: "#48408a"
+                        palette.windowText: "white"
+                        palette.dark: "#f0edf8"
+                        palette.brightText: "#382e65"
+
+                        TabButton { text: qsTr("Approved claims") }
+                        TabButton { text: qsTr("Return History") }
                     }
 
                     ListView {
@@ -168,6 +174,7 @@ Rectangle {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
                         model: page.approvedClaims
+                        visible: claimsTabs.currentIndex === 0
                         clip: true
                         spacing: 8
 
@@ -248,6 +255,67 @@ Rectangle {
                             anchors.centerIn: parent
                             visible: approvedView.count === 0
                             text: qsTr("No approved claims")
+                            color: "#59566f"
+                        }
+                    }
+
+                    ListView {
+                        id: historyView
+
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        model: page.returnedClaims
+                        visible: claimsTabs.currentIndex === 1
+                        clip: true
+                        spacing: 8
+
+                        ScrollBar.vertical: ScrollBar {
+                            id: historyScrollBar
+                        }
+
+                        delegate: Rectangle {
+                            id: historyRow
+                            required property var modelData
+
+                            width: historyView.width - historyScrollBar.width - 4
+                            height: historyDetails.implicitHeight + 20
+                            radius: 8
+                            color: "#f6f6fb"
+
+                            ColumnLayout {
+                                id: historyDetails
+                                anchors.fill: parent
+                                anchors.margins: 10
+                                spacing: 4
+
+                                Label {
+                                    Layout.fillWidth: true
+                                    text: historyRow.modelData.foundName
+                                    visible: text !== ""
+                                    font.bold: true
+                                    elide: Text.ElideRight
+                                }
+
+                                Label {
+                                    Layout.fillWidth: true
+                                    text: qsTr("Claim #%1 · Returned").arg(historyRow.modelData.claimID)
+                                }
+
+                                Label {
+                                    Layout.fillWidth: true
+                                    text: qsTr("Found report #%1 · Lost report #%2")
+                                          .arg(historyRow.modelData.foundReportID)
+                                          .arg(historyRow.modelData.lostReportID)
+                                    color: "#59566f"
+                                    elide: Text.ElideRight
+                                }
+                            }
+                        }
+
+                        Label {
+                            anchors.centerIn: parent
+                            visible: historyView.count === 0
+                            text: qsTr("No confirmed returns yet")
                             color: "#59566f"
                         }
                     }

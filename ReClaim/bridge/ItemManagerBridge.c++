@@ -373,6 +373,25 @@ QVariantList ItemManagerBridge::approvedClaims()
 
     return rows;
 }
+
+/**
+ * @brief Builds department history rows for claims with a confirmed return.
+ * @return Returned claims with their linked report details. Access requires
+ *         a department session.
+ */
+QVariantList ItemManagerBridge::returnedClaims()
+{
+    QVariantList rows;
+    if (!loginBridge.isDepartment())
+        return rows;
+
+    DynamicArray<Claim> claims;
+    itemManager.getClaimsByStatus(ClaimStatus::Returned, claims);
+    for (int i = 0; i < claims.getSize(); i++)
+        rows.append(claimMap(claims[i]));
+
+    return rows;
+}
 /**
  * @brief Confirms that the department handed the item back to the claimant.
  * @param claimID ID of the claim being returned.

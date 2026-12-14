@@ -279,7 +279,8 @@ Window {
                 activeReports: itemManager.activeReports()
             })
             claimsReturns.onClicked: stackView.push(claimsReturnsPage, {
-                approvedClaims: itemManager.approvedClaims()
+                approvedClaims: itemManager.approvedClaims(),
+                returnedClaims: itemManager.returnedClaims()
             })
         }
     }
@@ -440,6 +441,7 @@ Window {
                     if (itemManager.confirmReturnFunc(claimID)) {
                         claimsScreen.message = qsTr("Return recorded. Both reports are recovered.")
                         claimsScreen.approvedClaims = itemManager.approvedClaims()
+                        claimsScreen.returnedClaims = itemManager.returnedClaims()
                     } else {
                         claimsScreen.message = qsTr("Could not record the return.")
                     }

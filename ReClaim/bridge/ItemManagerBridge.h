@@ -55,6 +55,7 @@ public:
     Q_INVOKABLE QVariantMap getNextPendingClaim();
     Q_INVOKABLE bool reviewClaimFunc(int claimID, bool approved);
     Q_INVOKABLE QVariantList approvedClaims();
+    Q_INVOKABLE QVariantList returnedClaims();
     Q_INVOKABLE bool confirmReturnFunc(int claimID);
 
 };

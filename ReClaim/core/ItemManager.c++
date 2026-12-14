@@ -453,10 +453,20 @@ bool ItemManager::reviewClaim(int claimID, bool approved)
 
 void ItemManager::getApprovedClaims(DynamicArray<Claim> &approvedClaims) const
 {
+    getClaimsByStatus(ClaimStatus::Approved, approvedClaims);
+}
+
+/**
+ * @brief Collects claims with the requested status from the claim history.
+ * @param status Status to match.
+ * @param[in,out] matchingClaims Array to which matching claims are appended.
+ */
+void ItemManager::getClaimsByStatus(ClaimStatus status, DynamicArray<Claim> &matchingClaims) const
+{
     for (int i = 0; i < claimArr.getSize(); i++)
     {
-        if (claimArr[i].status == ClaimStatus::Approved)
-            approvedClaims.append(claimArr[i]);
+        if (claimArr[i].status == status)
+            matchingClaims.append(claimArr[i]);
     }
 }
 /**

@@ -80,6 +80,7 @@ public:
     bool getNextPendingClaim(Claim &claim);
     bool reviewClaim(int claimID, bool approved);
     void getApprovedClaims(DynamicArray<Claim> &approvedClaims) const;
+    void getClaimsByStatus(ClaimStatus status, DynamicArray<Claim> &matchingClaims) const;
     bool getClaimReports(const Claim &claim, Item &found, Item &lost);
     bool confirmReturn(int claimID);
 };
