@@ -5,26 +5,36 @@
 #include "../util/FileManager.h"
 #include "../util/utils.h"
 
+/**
+ * @brief It takes last report id and post-increment it to get a newer ID
+ * @return It return the post-incremented ID
+ */
 int ItemManager::generateLastReportInternalID()
 {
     return ++lastReportInternalID;
 }
-
-int ItemManager::generateLastClaimInternalID() {
+/**
+ * @brief It takes last claim id and post-increment it to get a newer ID
+ * @return It return the post-incremented ID
+ */
+int ItemManager::generateLastClaimInternalID()
+{
     return ++lastClaimInternalID;
 }
 
+/**
+ * @brief It checks the current for My reports module isn't nullptr
+ * @return It returns true if curent report isn't null or false if current report is null
+ */
 bool ItemManager::hasCurrentReport() const
 {
     return current != nullptr;
 }
 
-void ItemManager::setCurrent()
-{
-    current = nullptr;
-    DList.clear();
-}
-
+/**
+ * @brief It saves the report in a singleLinkedList according to it's ReportType in a corresponding category index of an array
+ * @param item gets the item as the param which is an object Item struct in models
+ */
 void ItemManager::submitReport(Item item)
 {
     const int categoryNumber = static_cast<int>(item.category);
@@ -57,7 +67,10 @@ void ItemManager::submitReport(Item item)
 
     binaryTree.insert(savedItem->itemID, savedItem);
 }
-
+/**
+ * @brief It filters the reports according to a user ID and also make sure that user always start from the first Report therefore assigning the current the head of     Double Linked List
+ * @param userID takes userID (Internal ID) for filtering the reports
+ */
 void ItemManager::buildMyReports(int userID)
 {
 
@@ -97,11 +110,17 @@ void ItemManager::buildMyReports(int userID)
     current = DList.getHead();
 }
 
+/**
+ * @brief This function returns the current report and make sure nobody can make change inside this function
+ * @return It returns the data (DoubleNode (User-Defined data type))
+ */
 Item ItemManager::getCurrentReport() const
 {
     return current->data;
 }
-
+/**
+ * @brief Move the current to next report and also have check to make sure that next isn't a nullptr
+ */
 void ItemManager::next()
 {
     if (current != nullptr && current->next != nullptr)
@@ -110,7 +129,9 @@ void ItemManager::next()
     }
     return;
 }
-
+/**
+ * @brief Move the current to previous report and also have check to make sure that previous isn't a nullptr
+ */
 void ItemManager::prev()
 {
     if (current != nullptr && current->prev != nullptr)
@@ -119,6 +140,12 @@ void ItemManager::prev()
     }
 }
 
+/**
+ * @brief Finds a report by ID, category and Report Type it's now depreciated but a proof reading is still required that there is function calling
+ * @param itemID get's the internal ID of the item so that we can access the propert item
+ * @param category get's the category of the item so we don't have to go through each linkedlist inside an array
+ * @param reportType get's the reportType (Lost or Found) so that we don't have go through both linkedList of any category
+ */
 Item ItemManager::findReports(int itemID, CategoryType category, ReportType reportType)
 {
 
@@ -162,6 +189,12 @@ Item ItemManager::findReports(int itemID, CategoryType category, ReportType repo
     throw std::runtime_error("Invalid Category");
 }
 
+/**
+ * @brief Change a status of report by ID, category and Report Type to reduce the time complexity
+ * @param itemID get's the internal ID of the item so that we can access the propert item
+ * @param category get's the category of the item so we don't have to go through each linkedlist inside an array
+ * @param reportType get's the reportType (Lost or Found) so that we don't have go through both linkedList of any category
+ */
 void ItemManager::changeStatus(int itemID, CategoryType category, Status status)
 {
 
@@ -190,13 +223,20 @@ void ItemManager::changeStatus(int itemID, CategoryType category, Status status)
         }
     }
 }
-
+/**
+ * @brief It resets the current to the head of the list and also clear the Double Linked List so that another can't be able to access other user report
+ */
 void ItemManager::clearMyReports()
 {
     current = nullptr;
     DList.clear();
 }
 
+/**
+ * @brief It inserts the report into a binary Tree but only includes the itemID and pointer to the data
+ * @pre The report lists are loaded and the BST is empty.
+ * @throws std::runtime_error If two reports have the same ID.
+ */
 void ItemManager::buildReportIndex()
 {
     for (int i = 0; i < 8; i++)
@@ -219,7 +259,12 @@ void ItemManager::buildReportIndex()
         }
     }
 }
-
+/**
+ * @brief Scores active lost reports in the same category as a found report in custody.
+ * @param foundReportID ID of the found report to match.
+ * @param[in,out] matches Array to which scored candidates are appended.
+ * @throws std::runtime_error If the found report has an invalid category.
+ */
 void ItemManager::findPotentialMatches(int foundReportID,
                                        DynamicArray<MatchResult> &matches)
 {
@@ -282,7 +327,11 @@ void ItemManager::findPotentialMatches(int foundReportID,
         temp = temp->next;
     }
 }
-
+/**
+ * @brief Searches the claim array for a claim ID.
+ * @param claimID ID of the claim to find.
+ * @return The claim's zero-based array index, or -1 if it is missing.
+ */
 int ItemManager::findClaimIndex(int claimID) const
 {
     for (int i = 0; i < claimArr.getSize(); i++)
@@ -292,7 +341,12 @@ int ItemManager::findClaimIndex(int claimID) const
     }
     return -1;
 }
-
+/**
+ * @brief Checks whether a report pair already has a pending or approved claim.
+ * @param foundReportID ID of the found report.
+ * @param lostReportID ID of the lost report.
+ * @return true if an open claim exists for that pair.
+ */
 bool ItemManager::hasOpenClaim(int foundReportID, int lostReportID) const
 {
     for (int i = 0; i < claimArr.getSize(); i++)
@@ -305,7 +359,13 @@ bool ItemManager::hasOpenClaim(int foundReportID, int lostReportID) const
     }
     return false;
 }
-
+/**
+ * @brief Saves and queues a pending claim for an active found and lost report pair.
+ * @param foundReportID ID of the found report in custody.
+ * @param lostReportID ID of the lost report in the same category.
+ * @return true if created, or false if the pair is invalid or already has an open claim.
+ * @throws std::runtime_error If saving the claim or its ID counter fails.
+ */
 bool ItemManager::createClaim(int foundReportID, int lostReportID)
 {
     const Item *found = binaryTree.search(foundReportID);
@@ -329,7 +389,11 @@ bool ItemManager::createClaim(int foundReportID, int lostReportID)
     claims.enQueue(claim);
     return true;
 }
-
+/**
+ * @brief Reads the oldest pending claim while leaving it in the queue.
+ * @param[out] claim Receives the claim when one is available.
+ * @return true if a pending claim was copied.
+ */
 bool ItemManager::getNextPendingClaim(Claim &claim)
 {
     if (claims.getSize() == 0)
@@ -342,7 +406,13 @@ bool ItemManager::getNextPendingClaim(Claim &claim)
     claim = claimArr[index];
     return true;
 }
-
+/**
+ * @brief Saves a decision for the front claim, then removes it from the queue.
+ * @param claimID ID of the pending claim under review.
+ * @param approved true to approve the claim, false to reject it.
+ * @return true if the decision is saved, or false if validation fails.
+ * @throws std::runtime_error If saving the decision fails.
+ */
 bool ItemManager::reviewClaim(int claimID, bool approved)
 {
     if (claims.getSize() == 0 || claims.peekFront().claimID != claimID)
@@ -376,6 +446,10 @@ bool ItemManager::reviewClaim(int claimID, bool approved)
     claims.deQueue();
     return true;
 }
+/**
+ * @brief Collects approved claims awaiting handover.
+ * @param[in,out] approvedClaims Array to which approved claims are appended.
+ */
 
 void ItemManager::getApprovedClaims(DynamicArray<Claim> &approvedClaims) const
 {
@@ -385,7 +459,13 @@ void ItemManager::getApprovedClaims(DynamicArray<Claim> &approvedClaims) const
             approvedClaims.append(claimArr[i]);
     }
 }
-
+/**
+ * @brief Looks up the found and lost reports linked to a claim.
+ * @param claim Claim containing the two report IDs.
+ * @param[out] found Receives a copy of the found report when both lookups succeed.
+ * @param[out] lost Receives a copy of the lost report when both lookups succeed.
+ * @return true if both reports were found.
+ */
 bool ItemManager::getClaimReports(const Claim &claim, Item &found, Item &lost)
 {
     const Item *foundReport = binaryTree.search(claim.foundReportID);
@@ -397,7 +477,12 @@ bool ItemManager::getClaimReports(const Claim &claim, Item &found, Item &lost)
     lost = *lostReport;
     return true;
 }
-
+/**
+ * @brief Records the handover and marks both reports as recovered.
+ * @param claimID ID of the claim to mark as returned.
+ * @return true if the return succeeds or was already recorded.
+ * @throws std::runtime_error If saving a report or claim status fails.
+ */
 bool ItemManager::confirmReturn(int claimID)
 {
     int index = findClaimIndex(claimID);

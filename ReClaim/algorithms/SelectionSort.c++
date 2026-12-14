@@ -1,5 +1,9 @@
 #include "SelectionSort.h"
 
+/**
+ * @brief Sorts the registration index by registration number in ascending order.
+ * @param[in,out] sArrUser Registration index to sort in place.
+ */
 void selectionSort(DynamicArray<RegNoIndex> &sArrUser){
     for (int i = 0; i < sArrUser.getSize() - 1; i++ ){
         int min_index = i;

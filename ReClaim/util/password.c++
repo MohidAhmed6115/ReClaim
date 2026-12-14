@@ -3,6 +3,11 @@
 #include <cstdint>
 #include <regex>
 
+/**
+ * @brief Converts a number to decimal text and pads it with leading zeros.
+ * @param hash Numeric hash component to format.
+ * @return The decimal string with at least 10 characters.
+ */
 std::string pad(uint64_t hash) 
 {
     std::string result = std::to_string(hash);
@@ -14,6 +19,11 @@ std::string pad(uint64_t hash)
     return result;
 
 }
+/**
+ * @brief Generates a random salt candidate for password hashing.
+ * @return A random integer from 0 through 1000000006, inclusive.
+ */
+
 uint64_t generateSalt() 
 {
     static std::random_device rd;
@@ -24,6 +34,12 @@ uint64_t generateSalt()
 
     return distribution(generator);
 }
+/**
+ * @brief Computes ReClaim's password hash using the supplied salt.
+ * @param password Password to hash.
+ * @param salt Salt associated with the account.
+ * @return A 20-character string made from two padded hash components.
+ */
 std::string hashing(std::string password, uint64_t salt)
 
  {
@@ -52,10 +68,25 @@ std::string hashing(std::string password, uint64_t salt)
     return finalHash;
 
 }
+/**
+ * @brief Hashes the entered password with the account's stored salt
+ *        and compares the result with the stored hash.
+ * @param password Password entered at login.
+ * @param salt Salt saved with the account.
+ * @param storedHash Password hash saved with the account.
+ * @return true if the computed hash matches the stored hash.
+ */
+
 bool verifyPassword(std::string password, uint64_t salt, std::string storedHash) 
 {
     return hashing(password, salt) == storedHash;
 }
+/**
+ * @brief Checks whether a password meets the registration rules.
+ * @param password Password to check.
+ * @return true if it has at least eight characters, one letter, one digit,
+ *         and at least one symbol from !@#$%^&*.
+ */
 bool checkPassword (std::string password)
 {
 

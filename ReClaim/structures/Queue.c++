@@ -1,5 +1,9 @@
 #pragma once
 #include "./structures/Queue.h"
+/**
+ * @brief Adds a value to the back of the queue.
+ * @param data Value to store in the new node.
+ */
 
 template <typename T>
 void Queue<T>::enQueue(T data) {
@@ -19,6 +23,11 @@ void Queue<T>::enQueue(T data) {
     size++;
 
 }
+/**
+ * @brief Removes the front node from the queue.
+ * @throws std::runtime_error If the queue is empty.
+ */
+
 template <typename T>
 void Queue<T>::deQueue() {
 
@@ -31,6 +40,11 @@ void Queue<T>::deQueue() {
     size--;
 
 }
+/**
+ * @brief Reads the oldest queued value while leaving it in the queue.
+ * @return A copy of the front value.
+ * @throws std::runtime_error If the queue is empty.
+ */
 
 template <typename T>
 T Queue<T>::peekFront() {
@@ -40,6 +54,11 @@ T Queue<T>::peekFront() {
     return top->data;
 
 }
+/**
+ * @brief Reads the newest queued value while leaving it in the queue.
+ * @return A copy of the back value.
+ * @throws std::runtime_error If the queue is empty.
+ */
 
 template <typename T>
 T Queue<T>::peekEnd() {
@@ -54,14 +73,17 @@ T Queue<T>::peekEnd() {
     return currentNode->data;
 
 }
-
+/**
+ * @brief Gets the number of values currently queued.
+ * @return The number of queued values.
+ */
 template <typename T>
 int Queue<T>::getSize() {
 
     return size;
 
 }
-
+/** @brief Deletes all queued nodes and resets the front pointer and size. */
 template <typename T>
 void Queue<T>::clear() {
 

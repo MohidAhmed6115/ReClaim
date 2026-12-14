@@ -4,7 +4,14 @@
 #include "../util/FileManager.h"
 #include "../models/User.h"
 #include "../models/RegNoIndex.h"
-
+/**
+ * @brief Removes phone number formatting while preserving leading zeros
+ *        and an optional leading plus sign.
+ * @param contactNumber Optional phone number entered by the user.
+ * @return The normalized phone number or an empty string if no number was supplied.
+ * @throws std::runtime_error If the number contains unsupported characters
+ *                            or has fewer than 7 or more than 15 digits.
+ */
 static std::string normalizeContactNumber(const std::string &contactNumber)
 {
     if (contactNumber.empty())
@@ -32,12 +39,19 @@ static std::string normalizeContactNumber(const std::string &contactNumber)
 
     return number;
 }
-
+/**
+ * @brief Increments the in-memory user ID counter.
+ * @return The newly assigned internal user ID.
+ */
 int Authentication::generateInternalID()
 {
     return ++lastInternalID;
 }
-
+/**
+ * @brief Appends each loaded user's registration number and internal ID
+ *        to the registration index.
+ * @pre The registration index is empty.
+ */
 void Authentication::buildRegNoIndex()
 {
     for (int i = 0; i < pArrUser.getSize(); i++)
@@ -50,7 +64,11 @@ void Authentication::buildRegNoIndex()
         sArrUser.append(reg);
     }
 }
-
+/**
+ * @brief Checks whether a salt is unused by existing accounts.
+ * @param salt Candidate salt to check.
+ * @return true if no existing user has this salt.
+ */
 bool Authentication::isSaltUnique(uint64_t salt)
 {
     for (int i = 0; i < pArrUser.getSize(); i++)
@@ -61,8 +79,20 @@ bool Authentication::isSaltUnique(uint64_t salt)
 
     return true;
 }
+/**
+ * @brief Validates and saves a new account, then updates both user arrays.
+ * @param regNo Registration number used for sign-in.
+ * @param name User's full name.
+ * @param password Plain-text password to validate and hash.
+ * @param role Role assigned to the new account.
+ * @param contactNumber Optional phone number to validate and store.
+ * @throws emptyField If the name is empty.
+ * @throws WeakPassword If the password fails validation.
+ * @throws alreadyExists If the registration number is already registered.
+ * @throws std::runtime_error If the contact number is invalid or saving fails.
+ */
 void Authentication::registerUser(int regNo, std::string name,
-                  std::string password, Role role, const std::string &contactNumber)
+                                  std::string password, Role role, const std::string &contactNumber)
 {
 
     if (name.empty())
@@ -120,7 +150,14 @@ void Authentication::registerUser(int regNo, std::string name,
     // Temporary until sorted insertion is implemented
     selectionSort(sArrUser);
 }
-
+/**
+ * @brief Verifies the user's credentials and starts a session.
+ * @param regNo Registration number entered at sign-in.
+ * @param password Password entered at sign-in.
+ * @return true if sign-in succeeds, or false if a session already exists
+ *         or the credentials fail verification.
+ * @throws std::runtime_error If the registration index refers to a missing user.
+ */
 bool Authentication::loginUser(int regNo, std::string password)
 {
 
@@ -152,24 +189,36 @@ bool Authentication::loginUser(int regNo, std::string password)
 
     return isVerified;
 }
-
+/** @brief Ends the current session and resets the user ID and role. */
 void Authentication::logoutUser()
 {
     isLoggedIn = false;
     currentRole = Role::None;
     currentUserID = -1;
 }
+/**
+ * @brief Checks whether a session is active.
+ * @return true if a user is signed in.
+ */
 
 bool Authentication::isUserLoggedIn() const
 {
     return isLoggedIn;
 }
-
+/**
+ * @brief Retrieves the signed-in user's internal ID.
+ * @return The internal user ID, or -1 when signed out.
+ */
 int Authentication::getCurrentUserID() const
 {
     return currentUserID;
 }
-
+/**
+ * @brief Looks up a user's contact number for a signed-in department user.
+ * @param internalID Internal ID of the user whose number is requested.
+ * @return The contact number, or an empty string if access is denied,
+ *         the user is missing, or no number is stored.
+ */
 std::string Authentication::getDepartmentContactNumber(int internalID)
 {
     if (!isLoggedIn || currentRole != Role::Department)
@@ -186,7 +235,10 @@ std::string Authentication::getDepartmentContactNumber(int internalID)
         return "";
     }
 }
-
+/**
+ * @brief Retrieves the role of the current session.
+ * @return The signed-in user's role, or Role::None when signed out.
+ */
 Role Authentication::getCurrentRole() const
 {
     return currentRole;

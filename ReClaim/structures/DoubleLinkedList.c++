@@ -1,3 +1,6 @@
+
+
+/** @brief Deletes all nodes and resets the head, tail, and size. */
 template <typename T>
 void DoubleLinkedList<T>::clear()
 {
@@ -12,11 +15,19 @@ void DoubleLinkedList<T>::clear()
     head = tail = nullptr;
     size = 0;
 }
+/**
+ * @brief Gets the first node of the list.
+ * @return A pointer to the first node, or nullptr if the list is empty.
+ */
 template <typename T>
 DoubleNode<T> *DoubleLinkedList<T>::getHead() const
 {
     return head;
 }
+/**
+ * @brief Adds a new node at the end of the list.
+ * @param data Value to store in the new node.
+ */
 template <typename T>
 void DoubleLinkedList<T>::append(T data)
 {

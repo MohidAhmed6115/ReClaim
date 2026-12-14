@@ -1,6 +1,19 @@
 #include "ItemManagerBridge.h"
 #include <QDebug>
-
+/**
+ * @brief Validates report details from QML and submits the report.
+ * @param itemName Name of the lost or found item.
+ * @param category Category ID from 1 to 8.
+ * @param color Color of the item.
+ * @param brand Optional brand.
+ * @param model Optional model.
+ * @param location Where the item was lost or found.
+ * @param incidenceDate Date the item was lost or found.
+ * @param privateDescription Details used by the department to verify a match.
+ * @param reportType Numeric report type, 1 for lost or 2 for found.
+ * @return An empty string on success, or a validation message for QML.
+ * @throws std::runtime_error If saving the report fails.
+ */
     Q_INVOKABLE QString ItemManagerBridge::reportFunc(
         QString itemName, int category, QString color, QString brand,
         QString model, QString location, QString incidenceDate,
@@ -45,7 +58,11 @@
         itemManager.submitReport(report);
         return "";
     }
-
+/**
+ * @brief Converts the selected report into fields for My Reports.
+ * @return A map with the item name, report type, report date, and status,
+ *         or an empty map if no report is selected.
+ */
     Q_INVOKABLE QVariantMap ItemManagerBridge::currentReportMap()
     {
         if (!itemManager.hasCurrentReport())
@@ -85,31 +102,48 @@
             {"reportDate", date},
             {"status", status}};
     }
-
+/**
+ * @brief Builds the signed-in user's My Reports list and selects its first report.
+ * @return The first report's display fields, or an empty map if the list is empty.
+ */
     Q_INVOKABLE QVariantMap ItemManagerBridge::myReportFunc()
     {
 
         itemManager.buildMyReports(loginBridge.getCurrentUserID());
         return currentReportMap();
     }
+/**
+ * @brief Moves to the next report when one is available.
+ * @return The resulting selection's display fields, or an empty map if there is no selection.
+ */
 
     Q_INVOKABLE QVariantMap ItemManagerBridge::nextReport()
     {
         itemManager.next();
         return currentReportMap();
     }
-
+/**
+ * @brief Moves to the previous report when one is available.
+ * @return The resulting selection's display fields, or an empty map if there is no selection.
+ */
     Q_INVOKABLE QVariantMap ItemManagerBridge::prevReport()
     {
         itemManager.prev();
         return currentReportMap();
     }
-
+/** @brief Clears the cached My Reports list and resets its selection. */
     Q_INVOKABLE void ItemManagerBridge::clearMyReport()
     {
         itemManager.clearMyReports();
     }
-
+/**
+ * @brief Applies a found report's status change for a department user.
+ * @param itemID ID of the found report.
+ * @param category Numeric category ID for the report.
+ * @param status Numeric status value to apply.
+ * @pre category and status are valid enum values.
+ * @return true if the update completes, or false if access is denied or an error occurs.
+ */
     Q_INVOKABLE bool ItemManagerBridge::changeStatusFunc(int itemID, int category, int status)
     {
         if (!loginBridge.isDepartment())
@@ -131,7 +165,10 @@
             return false;
         }
     }
-
+/**
+ * @brief Collects found reports awaiting receipt from all eight categories.
+ * @return A list of display rows for the Pending Receipts screen.
+ */
     Q_INVOKABLE QVariantList ItemManagerBridge::pendingReceipts()
     {
         QVariantList pendingReceiptReports;
@@ -162,7 +199,10 @@
 
         return pendingReceiptReports;
     }
-
+/**
+ * @brief Collects active found reports from all eight categories.
+ * @return A list of display rows for the In Custody screen.
+ */
     Q_INVOKABLE QVariantList ItemManagerBridge::activeReports()
     {
         QVariantList pendingReceiptReports;
@@ -193,7 +233,12 @@
 
         return pendingReceiptReports;
     }
-
+/**
+ * @brief Gets candidate lost-report matches for a department user.
+ * @param foundReportID ID of the selected found report.
+ * @return A list of lost report IDs and match percentages. The list is empty
+ *         if no matches are available, access is denied, or the search fails.
+ */
     Q_INVOKABLE QVariantList ItemManagerBridge::potentialMatches(int foundReportID){
         
         QVariantList rows;
@@ -220,6 +265,12 @@
         return rows;
 
     }
+/**
+ * @brief Converts a claim and its linked report details into a display row.
+ * @param claim Claim to convert.
+ * @return A map containing the claim, report, and claimant IDs, plus the
+ *         report names and private descriptions when both reports are found.
+ */
 
 QVariantMap ItemManagerBridge::claimMap(const Claim &claim)
 {
@@ -245,7 +296,12 @@ QVariantMap ItemManagerBridge::claimMap(const Claim &claim)
 
     return row;
 }
-
+/**
+ * @brief Requests a new pending claim for the department.
+ * @param foundReportID ID of the found report in custody.
+ * @param lostReportID ID of the selected lost report.
+ * @return true if the claim is created, or false if the request fails.
+ */
 bool ItemManagerBridge::createClaimFunc(int foundReportID, int lostReportID)
 {
     if (!loginBridge.isDepartment())
@@ -261,7 +317,11 @@ bool ItemManagerBridge::createClaimFunc(int foundReportID, int lostReportID)
         return false;
     }
 }
-
+/**
+ * @brief Reads the oldest pending claim for department review while leaving it in the queue.
+ * @return A map for the front claim, or an empty map if it is unavailable
+ *         or access is denied.
+ */
 QVariantMap ItemManagerBridge::getNextPendingClaim()
 {
     Claim claim;
@@ -270,7 +330,12 @@ QVariantMap ItemManagerBridge::getNextPendingClaim()
 
     return QVariantMap();
 }
-
+/**
+ * @brief Submits the department's decision for a pending claim.
+ * @param claimID ID of the claim at the front of the review queue.
+ * @param approved true to approve the claim, false to reject it.
+ * @return true if the decision is saved, or false if the request fails.
+ */
 bool ItemManagerBridge::reviewClaimFunc(int claimID, bool approved)
 {
     if (!loginBridge.isDepartment())
@@ -286,7 +351,11 @@ bool ItemManagerBridge::reviewClaimFunc(int claimID, bool approved)
         return false;
     }
 }
-
+/**
+ * @brief Collects approved claims awaiting handover for the department.
+ * @return A list of approved claim rows, including the claimant's contact
+ *         number when available. The list is empty if access is denied.
+ */
 QVariantList ItemManagerBridge::approvedClaims()
 {
     QVariantList rows;
@@ -304,7 +373,12 @@ QVariantList ItemManagerBridge::approvedClaims()
 
     return rows;
 }
-
+/**
+ * @brief Confirms that the department handed the item back to the claimant.
+ * @param claimID ID of the claim being returned.
+ * @return true if the return is recorded or was already recorded,
+ *         or false if the request fails.
+ */
 bool ItemManagerBridge::confirmReturnFunc(int claimID)
 {
     if (!loginBridge.isDepartment())

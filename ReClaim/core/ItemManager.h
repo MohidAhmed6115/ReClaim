@@ -82,5 +82,4 @@ public:
     void getApprovedClaims(DynamicArray<Claim> &approvedClaims) const;
     bool getClaimReports(const Claim &claim, Item &found, Item &lost);
     bool confirmReturn(int claimID);
-
 };

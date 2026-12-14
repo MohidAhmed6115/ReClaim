@@ -25,7 +25,17 @@
 
 ==========================================================================
 */
-
+/**
+ * @brief Appends a user record to Users.txt.
+ * @param internalID Internal ID assigned to the user.
+ * @param regNo Registration number used to sign in.
+ * @param name User's full name.
+ * @param passwordHash Stored hash of the user's password.
+ * @param salt Salt used to compute the password hash.
+ * @param role Role assigned to the user.
+ * @param contactNumber Optional phone number. An empty value is omitted.
+ * @throws std::runtime_error If the file cannot be opened or written.
+ */
 void saveUser(int internalID, int regNo, std::string name, std::string passwordHash,
               uint64_t salt, Role role, const std::string &contactNumber)
 {
@@ -52,7 +62,13 @@ void saveUser(int internalID, int regNo, std::string name, std::string passwordH
     if (!outFile)
         throw std::runtime_error("Could not save the user");
 }
-
+/**
+ * @brief Reads user records from Users.txt, including contact numbers when present.
+ * @param[in,out] arrUser Array to which the loaded users are appended.
+ * @throws std::runtime_error If a required field is missing.
+ * @throws std::invalid_argument If a numeric field cannot be converted.
+ * @throws std::out_of_range If a numeric field exceeds its destination type.
+ */
 void loadUsers(DynamicArray<User> &arrUser)
 {
     // For Loading users from the txt file
@@ -109,7 +125,11 @@ void loadUsers(DynamicArray<User> &arrUser)
 ==========================================================================
 */
 
-// Saving last report Internal ID
+/**
+ * @brief Updates the report ID counter in metadata.txt.
+ * @param lastID Most recently assigned report ID.
+ * @throws std::runtime_error If metadata.txt cannot be opened.
+ */
 void saveLastReportInternalID(int lastID)
 {
 
@@ -126,7 +146,12 @@ void saveLastReportInternalID(int lastID)
     file << "\nclaimInternalID=" << claimID;
 }
 
-// Loading last report Internal ID
+/**
+ * @brief Reads the report ID counter from metadata.txt.
+ * @return The saved report ID, or 0 if the entry cannot be read.
+ * @throws std::invalid_argument If the saved value cannot be converted.
+ * @throws std::out_of_range If the saved value exceeds the range of int.
+ */
 int loadLastReportInternalID()
 {
 
@@ -153,7 +178,12 @@ int loadLastReportInternalID()
     return 0;
 }
 
-// Saving last User Internal ID
+/**
+ * @brief Updates the user ID counter in metadata.txt.
+ * @param lastID Most recently assigned internal user ID.
+ * @throws std::runtime_error If metadata.txt cannot be opened.
+ */
+
 void saveLastUserInternalID(int lastID)
 {
     // saving last id to the txt file
@@ -170,7 +200,12 @@ void saveLastUserInternalID(int lastID)
     file << "\nclaimInternalID=" << claimID;
 }
 
-// Loading last User Internal ID
+/**
+ * @brief Reads the user ID counter from metadata.txt.
+ * @return The saved user ID, or 0 if the entry cannot be read.
+ * @throws std::invalid_argument If the saved value cannot be converted.
+ * @throws std::out_of_range If the saved value exceeds the range of int.
+ */
 int loadLastUserInternalID()
 {
     // getting last id from the txt file
@@ -197,7 +232,11 @@ int loadLastUserInternalID()
     return 0;
 }
 
-// Saving last Claim Internal ID
+/**
+ * @brief Updates the claim ID counter in metadata.txt.
+ * @param lastID Most recently assigned claim ID.
+ * @throws std::runtime_error If metadata.txt cannot be opened or written.
+ */
 void saveLastClaimInternalID(int lastID)
 {
     int userID = loadLastUserInternalID();
@@ -215,7 +254,12 @@ void saveLastClaimInternalID(int lastID)
     if (!file)
         throw std::runtime_error("Could not save the claim counter");
 }
-
+/**
+ * @brief Reads the claim ID counter from metadata.txt.
+ * @return The saved claim ID, or 0 if the entry cannot be read.
+ * @throws std::invalid_argument If the saved value cannot be converted.
+ * @throws std::out_of_range If the saved value exceeds the range of int.
+ */
 int loadLastClaimInternalID() {
     
     std::ifstream inFile("../ReClaim/data/metadata.txt");
@@ -248,7 +292,11 @@ int loadLastClaimInternalID() {
 
 ==========================================================================
 */
-
+/**
+ * @brief Appends a lost or found report to Reports.txt.
+ * @param item Report to save.
+ * @throws std::runtime_error If the file cannot be opened or written.
+ */
 void saveReport(Item item)
 {
 
@@ -275,7 +323,14 @@ void saveReport(Item item)
     if (!outFile)
         throw std::runtime_error("Could not save the report");
 }
-
+/**
+ * @brief Loads saved reports into their category's lost or found list.
+ * @param[in,out] categories Array of eight categories to populate.
+ * @throws std::runtime_error If the file cannot be opened or a row has
+ *                            missing fields, an invalid category, or an invalid report type.
+ * @throws std::invalid_argument If a numeric field cannot be converted.
+ * @throws std::out_of_range If a numeric field exceeds the range of int.
+ */
 void loadReport(Category (&categories)[8])
 {
 
@@ -360,6 +415,13 @@ void loadReport(Category (&categories)[8])
         }
     }
 }
+/**
+ * @brief Uses a temporary file to update the saved status of one or two reports.
+ * @param firstID ID of the first report to update.
+ * @param secondID ID of the second report, or 0 to update only the first.
+ * @param status Numeric status value to write.
+ * @throws std::runtime_error If a requested report is missing or a file operation fails.
+ */
 
 static void changeReportStatuses(int firstID, int secondID, int status)
 {
@@ -397,12 +459,22 @@ static void changeReportStatuses(int firstID, int secondID, int status)
 
     std::filesystem::rename("../ReClaim/data/Reports.tmp", "../ReClaim/data/Reports.txt");
 }
-
+/**
+ * @brief Updates the saved status of a single report.
+ * @param id ID of the report to update.
+ * @param changedStatus Numeric value of the new status.
+ * @throws std::runtime_error If the report is missing or a file operation fails.
+ */
 void changeReportStatus(int id, int changedStatus)
 {
     changeReportStatuses(id, 0, changedStatus);
 }
-
+/**
+ * @brief Marks the found and lost reports as Recovered in the same file update.
+ * @param foundReportID ID of the found report.
+ * @param lostReportID ID of the lost report.
+ * @throws std::runtime_error If either report is missing or a file operation fails.
+ */
 void markReportsRecovered(int foundReportID, int lostReportID)
 {
     changeReportStatuses(foundReportID, lostReportID, static_cast<int>(Status::Recovered));
@@ -415,6 +487,11 @@ void markReportsRecovered(int foundReportID, int lostReportID)
 
 ==========================================================================
 */
+/**
+ * @brief Writes one pipe-separated claim record to an open output stream.
+ * @param outFile Stream to write the record to.
+ * @param claim Claim to write.
+ */
 
 static void writeClaim(std::ofstream &outFile, const Claim &claim)
 {
@@ -424,7 +501,13 @@ static void writeClaim(std::ofstream &outFile, const Claim &claim)
             << claim.claimantID << '|'
             << static_cast<int>(claim.status) << '\n';
 }
-
+/**
+ * @brief Parses a saved claim record and validates its status.
+ * @param line One line from Claims.txt.
+ * @return The claim built from the saved fields.
+ * @throws std::runtime_error If a field is missing, a number is invalid,
+ *                            or the claim status is outside the valid range.
+ */
 static Claim readClaim(const std::string &line)
 {
     std::stringstream ss(line);
@@ -458,7 +541,11 @@ static Claim readClaim(const std::string &line)
     claim.status = static_cast<ClaimStatus>(statusValue);
     return claim;
 }
-
+/**
+ * @brief Appends a claim record to Claims.txt.
+ * @param claim Claim to save.
+ * @throws std::runtime_error If the file cannot be opened or written.
+ */
 void saveClaims(const Claim &claim)
 {
     std::ofstream outFile("../ReClaim/data/Claims.txt", std::ios::app);
@@ -470,7 +557,13 @@ void saveClaims(const Claim &claim)
     if (!outFile)
         throw std::runtime_error("Could not save the claim");
 }
-
+/**
+ * @brief Loads the claim history and queues pending claims in file order.
+ * @param[in,out] claimArr Array to which all saved claims are appended.
+ * @param[in,out] claims Queue to which pending claims are appended.
+ * @return The highest saved claim ID, or 0 if there are no saved claims.
+ * @throws std::runtime_error If the file cannot be read or a claim row is invalid.
+ */
 int loadClaims(DynamicArray<Claim> &claimArr, Queue<Claim> &claims)
 {
     if (!std::filesystem::exists("../ReClaim/data/Claims.txt"))
@@ -499,7 +592,13 @@ int loadClaims(DynamicArray<Claim> &claimArr, Queue<Claim> &claims)
         throw std::runtime_error("Could not read Claims.txt");
     return lastID;
 }
-
+/**
+ * @brief Rewrites Claims.txt with the new status for an existing claim.
+ * @param claimID ID of the claim to update.
+ * @param status New status to save.
+ * @throws std::runtime_error If the claim is missing, a row is invalid,
+ *                            or a file operation fails.
+ */
 void updateClaimStatus(int claimID, ClaimStatus status)
 {
     std::ifstream inFile("../ReClaim/data/Claims.txt");
